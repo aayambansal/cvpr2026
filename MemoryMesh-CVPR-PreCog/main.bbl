@@ -1,0 +1,166 @@
+\begin{thebibliography}{22}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Burgard et~al.(2005)Burgard, Moors, Stachniss, and
+  Schneider]{burgard2005coordinated}
+Wolfram Burgard, Mark Moors, Cyrill Stachniss, and Frank~E. Schneider.
+\newblock Coordinated multi-robot exploration.
+\newblock \emph{IEEE Transactions on Robotics}, 21\penalty0 (3):\penalty0
+  376--386, 2005.
+
+\bibitem[Chang et~al.(2023)Chang, Gervet, Khanna, Yenamandra, Shah, Min, Shah,
+  Paxton, Gupta, Batra, and Mottaghi]{chang2023goat}
+Matthew Chang, Th{\'e}ophile Gervet, Mukul Khanna, Sriram Yenamandra, Dhruv
+  Shah, So~Yeon Min, Kavit Shah, Chris Paxton, Saurabh Gupta, Dhruv Batra, and
+  Roozbeh Mottaghi.
+\newblock {GOAT}: {GO} to any thing.
+\newblock In \emph{arXiv preprint arXiv:2311.06430}, 2023.
+
+\bibitem[Chaplot et~al.(2020)Chaplot, Gandhi, Gupta, Gupta, and
+  Salakhutdinov]{chaplot2020learning}
+Devendra~Singh Chaplot, Dhiraj Gandhi, Saurabh Gupta, Abhinav Gupta, and Ruslan
+  Salakhutdinov.
+\newblock Learning to explore using active neural {SLAM}.
+\newblock In \emph{Proc.\ Int.\ Conf.\ Learning Representations (ICLR)}, 2020.
+
+\bibitem[Corah et~al.(2019)Corah, O'Meadhra, Goel, and
+  Michael]{corah2019communication}
+Micah Corah, Cormac O'Meadhra, Kshitij Goel, and Nathan Michael.
+\newblock Communication-efficient planning and mapping for multi-robot
+  exploration in large environments.
+\newblock \emph{IEEE Robotics and Automation Letters}, 4\penalty0 (2):\penalty0
+  1715--1721, 2019.
+
+\bibitem[Das et~al.(2019)Das, Gervet, Romoff, Batra, Parikh, Rabbat, and
+  Pineau]{das2019tarmac}
+Abhishek Das, Th{\'e}ophile Gervet, Joshua Romoff, Dhruv Batra, Devi Parikh,
+  Mike Rabbat, and Joelle Pineau.
+\newblock {TarMAC}: Targeted multi-agent communication.
+\newblock In \emph{Proc.\ Int.\ Conf.\ Machine Learning (ICML)}, pages
+  1538--1546, 2019.
+
+\bibitem[Dias et~al.(2006)Dias, Zlot, Kalra, and Stentz]{dias2006market}
+M.~Bernardine Dias, Robert Zlot, Nidhi Kalra, and Anthony Stentz.
+\newblock Market-based multirobot coordination: A survey and analysis.
+\newblock \emph{Proc.\ IEEE}, 94\penalty0 (7):\penalty0 1257--1270, 2006.
+
+\bibitem[Drew(2021)]{drew2021multiagent}
+Daniel~S. Drew.
+\newblock Multi-agent systems for search and rescue applications.
+\newblock \emph{Current Robotics Reports}, 2\penalty0 (2):\penalty0 189--200,
+  2021.
+
+\bibitem[Hu et~al.(2020)Hu, Niu, Carrasco, Lennox, and Arvin]{hu2020voronoi}
+Junhao Hu, Hanlin Niu, Joaquin Carrasco, Barry Lennox, and Farshad Arvin.
+\newblock Voronoi-based multi-robot autonomous exploration in unknown
+  environments via deep reinforcement learning.
+\newblock \emph{IEEE Transactions on Vehicular Technology}, 69\penalty0
+  (12):\penalty0 14413--14423, 2020.
+
+\bibitem[Jiang et~al.(2020)Jiang, Dun, Huang, and Lu]{jiang2020graph}
+Jiechuan Jiang, Chen Dun, Tiejun Huang, and Zongqing Lu.
+\newblock Graph convolutional reinforcement learning for multi-agent
+  cooperation.
+\newblock In \emph{Proc.\ Int.\ Conf.\ Learning Representations (ICLR)}, 2020.
+
+\bibitem[Kim et~al.(2019)Kim, Cho, and Sung]{kim2019message}
+Woojun Kim, Myungsik Cho, and Youngchul Sung.
+\newblock Message-dropout: An efficient training method for multi-agent deep
+  reinforcement learning.
+\newblock In \emph{Proc.\ AAAI Conf.\ Artificial Intelligence}, pages
+  6079--6086, 2019.
+
+\bibitem[Liu et~al.(2020)Liu, Tian, Glaser, and Kira]{liu2020when2com}
+Yen-Cheng Liu, Junjiao Tian, Nathaniel Glaser, and Zsolt Kira.
+\newblock {When2com}: Multi-agent perception via communication graph grouping.
+\newblock In \emph{Proc.\ IEEE/CVF Conf.\ Computer Vision and Pattern
+  Recognition (CVPR)}, pages 4106--4115, 2020.
+
+\bibitem[Murphy(2014)]{murphy2016disaster}
+Robin~R. Murphy.
+\newblock \emph{Disaster Robotics}.
+\newblock MIT Press, 2014.
+
+\bibitem[Park et~al.(2023)Park, O'Brien, Cai, Morris, Liang, and
+  Bernstein]{park2023generative}
+Joon~Sung Park, Joseph~C. O'Brien, Carrie~J. Cai, Meredith~Ringel Morris, Percy
+  Liang, and Michael~S. Bernstein.
+\newblock Generative agents: Interactive simulacra of human behavior.
+\newblock \emph{Proc.\ ACM Symp.\ User Interface Software and Technology
+  (UIST)}, 2023.
+
+\bibitem[Queralta et~al.(2020)Queralta, Taipalmaa, Pullinen, Sarker, Gia,
+  Tenhunen, Gabbouj, Raitoharju, and Westerlund]{queralta2020collaborative}
+Jorge~Pe{\~n}a Queralta, Jussi Taipalmaa, Bilge~Can Pullinen, Victor~Kathan
+  Sarker, Tuan~Nguyen Gia, Hannu Tenhunen, Moncef Gabbouj, Jenni Raitoharju,
+  and Tomi Westerlund.
+\newblock Collaborative multi-robot search and rescue: Planning, coordination,
+  perception, and active vision.
+\newblock \emph{IEEE Access}, 8:\penalty0 191617--191643, 2020.
+
+\bibitem[Ramrakhya et~al.(2022)Ramrakhya, Undersander, Batra, and
+  Das]{ramrakhya2022habitat}
+Ram Ramrakhya, Eric Undersander, Dhruv Batra, and Abhishek Das.
+\newblock {Habitat-Web}: Learning embodied object-search strategies from human
+  demonstrations at scale.
+\newblock In \emph{Proc.\ IEEE/CVF Conf.\ Computer Vision and Pattern
+  Recognition (CVPR)}, pages 5173--5183, 2022.
+
+\bibitem[Savva et~al.(2019)Savva, Kadian, Maksymets, Zhao, Wijmans, Jain,
+  Straub, Liu, Koltun, Malik, Parikh, and Batra]{savva2019habitat}
+Manolis Savva, Abhishek Kadian, Oleksandr Maksymets, Yili Zhao, Erik Wijmans,
+  Bhavana Jain, Julian Straub, Jia Liu, Vladlen Koltun, Jitendra Malik, Devi
+  Parikh, and Dhruv Batra.
+\newblock Habitat: A platform for embodied {AI} research.
+\newblock In \emph{Proc.\ IEEE/CVF Int.\ Conf.\ Computer Vision (ICCV)}, pages
+  9339--9347, 2019.
+
+\bibitem[Tian et~al.(2022)Tian, Chang, Herrera~Arias, Nieto-Granda, How, and
+  Carlone]{tian2022kimera}
+Yulun Tian, Yun Chang, Fernando Herrera~Arias, Carlos Nieto-Granda, Jonathan~P.
+  How, and Luca Carlone.
+\newblock {Kimera-Multi}: Robust, distributed, dense metric-semantic {SLAM} for
+  multi-robot systems.
+\newblock \emph{IEEE Transactions on Robotics}, 38\penalty0 (4):\penalty0
+  2022--2038, 2022.
+
+\bibitem[Tian et~al.(2020)Tian, Wen, Gong, Punber, Zhang, and
+  Wang]{tian2020learning}
+Ziluo Tian, Ying Wen, Zhiwei Gong, Faiz Punber, Shihao Zhang, and Jun Wang.
+\newblock Learning individually inferred communication for multi-agent
+  cooperation.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, pages 22069--22079, 2020.
+
+\bibitem[Tulving(1972)]{tulving1972episodic}
+Endel Tulving.
+\newblock Episodic and semantic memory.
+\newblock In \emph{Organization of Memory}, pages 381--403. Academic Press,
+  1972.
+
+\bibitem[Yamauchi(1997)]{yamauchi1997frontier}
+Brian Yamauchi.
+\newblock A frontier-based approach for autonomous exploration.
+\newblock In \emph{Proc.\ IEEE Int.\ Symp.\ Computational Intelligence in
+  Robotics and Automation (CIRA)}, pages 146--151. IEEE, 1997.
+
+\bibitem[Zhang et~al.(2024)Zhang, Du, Shan, Zhou, Du, Tenenbaum, Shu, and
+  Gan]{zhang2024building}
+Hongxin Zhang, Weihua Du, Jiaming Shan, Qinhong Zhou, Yilun Du, Joshua~B.
+  Tenenbaum, Tianmin Shu, and Chuang Gan.
+\newblock Building cooperative embodied agents modularly with large language
+  models.
+\newblock \emph{Proc.\ Int.\ Conf.\ Learning Representations (ICLR)}, 2024.
+
+\bibitem[Zhou et~al.(2021)Zhou, Zhang, Chen, and Shen]{zhou2021fuel}
+Boyu Zhou, Yichen Zhang, Xinyi Chen, and Shaojie Shen.
+\newblock {FUEL}: Fast {UAV} exploration using incremental frontier structure
+  and hierarchical planning.
+\newblock \emph{IEEE Robotics and Automation Letters}, 6\penalty0 (2):\penalty0
+  779--786, 2021.
+
+\end{thebibliography}

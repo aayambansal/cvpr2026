@@ -1,0 +1,24 @@
+**Key papers include the original Chain-of-Thought (CoT) paper, Tree of Thoughts (ToT) as a multi-stage extension, and surveys comparing CoT to variants like multi-stage, step-by-step, and progressive reasoning in LLMs.** [1]
+
+These works highlight how ToT and related approaches build on linear CoT by introducing branching and evaluation for better exploration in complex tasks. [2][7]
+
+## Original Chain-of-Thought Paper
+Jason Wei, Xuezhi Wang, Dale Schuurmans, Maarten Bosma, Brian Ichter, Fei Xia, Ed Chi, Quoc Le, Denny Zhou. "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models." 2022. arXiv:2201.11903. [1]
+
+This seminal work shows CoT improves LLM reasoning on arithmetic, commonsense, and symbolic tasks by generating intermediate steps, emerging in models over 100B parameters. [9][5]
+
+## Tree of Thoughts
+Shunyu Yao, Dian Yu, Jeffrey Zhao, Izhak Shafran, Thomas L. Griffiths, Yuan Cao, Karthik Narasimhan. "Tree of Thoughts: Deliberate Problem Solving with Large Language Models." 2023. NeurIPS. arXiv:2305.10601. [2][2]
+
+ToT generalizes CoT into a tree structure for multi-path exploration, self-evaluation, backtracking, outperforming CoT on tasks like Game of 24 (74% vs. 4%). [6][10]
+
+## Comparison and Survey Papers
+- Long Ouyang et al. "Multi-Step Reasoning with Large Language Models, a Survey." 2024. arXiv:2407.11511. [3]
+
+  Surveys CoT against multi-stage methods (e.g., Tree-of-Thoughts, ReAct), using a generate-evaluate-control taxonomy for reasoning in math, logic, and robotics. [7]
+
+- Bosheng Qin, Linyi Yang, Zhiyuan Hu, Tianle Han, Lei Li, Jiawei Han, Marie-Francine Moens, Philip S. Yu. "Beyond Chain-of-Thought: A Survey of Chain-of-X Paradigms for LLMs." 2024. arXiv:2404.15676. 
+
+  Compares CoT to Chain-of-X variants (e.g., progressive chains), categorizing by nodes/tasks beyond linear step-by-step prompting. 
+
+Other related works include "Demystifying Chains, Trees, and Graphs of Thoughts" (arXiv:2401.14295), contrasting CoT linearity with ToT branching. 

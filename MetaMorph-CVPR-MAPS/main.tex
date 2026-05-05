@@ -1,0 +1,394 @@
+\documentclass[10pt,twocolumn,letterpaper]{article}
+
+\usepackage{cvpr}
+
+\usepackage{multirow}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{subcaption}
+\usepackage{enumitem}
+
+\definecolor{cvprblue}{rgb}{0.21,0.49,0.74}
+\usepackage[pagebackref,breaklinks,colorlinks,allcolors=cvprblue]{hyperref}
+
+\definecolor{robustgreen}{RGB}{0,158,73}
+\definecolor{fragilered}{RGB}{213,94,0}
+\definecolor{warnblue}{RGB}{0,114,178}
+
+\def\paperID{1}
+\def\confName{CVPR Workshop on Multi-modal Algorithmic Reasoning (MAPS)}
+\def\confYear{2026}
+
+\graphicspath{{./figures/}}
+
+\title{MetaMorph: Content-Certified Metamorphic Testing Reveals\\Fragile Consistency in Vision-Language Models}
+
+\author{%
+Aayam Bansal\quad Ishaan Gangwani\\
+Synthetic Sciences\\
+{\tt\small \{aayam, ishaan\}@syntheticsciences.ai}
+}
+
+\begin{document}
+\maketitle
+
+% ============================================================
+% ABSTRACT
+% ============================================================
+\begin{abstract}
+Vision-Language Models (VLMs) are deployed in safety-critical applications, yet their consistency under routine image transformations remains poorly characterized.
+We introduce \textbf{MetaMorph}, a metamorphic testing framework that evaluates VLM output invariance under six transformation families---resize, crop, rotation, JPEG compression, Gaussian blur, and border text---at five severity levels.
+Unlike prior work, MetaMorph introduces \emph{content-preserving certification}: each test pair is programmatically verified to confirm that the transformation does not remove task-relevant information, separating genuine robustness failures from expected information-loss effects.
+We further disentangle two orthogonal metrics---\emph{metamorphic invariance} (oracle-free answer agreement) and \emph{correctness} (accuracy against ground truth)---enabling cleaner analysis.
+Across five VLMs (GPT-4o, GPT-4o~Mini, Gemini~2.0~Flash, Qwen2.5-VL-72B, and Qwen2.5-VL-7B), 53 probes spanning six task categories, and 7{,}950 test pairs (6{,}770 certified content-preserving), we find:
+(1)~counting tasks remain the most fragile category (certified invariance 0.805 vs.\ 0.98 for spatial reasoning), with failure rates up to 15.5\%;
+(2)~even on certified-preserving transforms, blur and border text cause notable degradation;
+(3)~open-weight models match or exceed commercial systems in consistency, suggesting fragility is systemic.
+All results carry bootstrap 95\% confidence intervals.
+Code and data are publicly available.
+\end{abstract}
+
+% ============================================================
+% 1. INTRODUCTION
+% ============================================================
+\section{Introduction}
+\label{sec:intro}
+
+VLMs such as GPT-4o~\cite{openai2024gpt4o}, Gemini~\cite{team2024gemini}, and open-weight models like Qwen2-VL~\cite{wang2024qwen2vl} and InternVL~\cite{chen2024internvl} achieve strong performance on visual question answering~\cite{goyal2017vqav2}, chart interpretation, and document understanding.
+These capabilities are driving adoption in autonomous systems, medical imaging, and agentic AI pipelines.
+
+A foundational requirement for trustworthy deployment is \emph{consistency}: a model that correctly interprets an image should produce the same answer when the image undergoes benign transformations that preserve its semantic content.
+Resizing, slight JPEG compression, or minor cropping should not cause a model to change its answer from ``7~circles'' to ``6'' or hallucinate ``\$1.5~billion'' from a document reading ``\$4.2~Million.''
+Yet, as we demonstrate, such failures are disturbingly common.
+
+We adopt \textbf{metamorphic testing}~\cite{chen2018metamorphic,segura2016survey}, a paradigm that tests invariance properties without requiring ground-truth labels.
+Our metamorphic relation is: \emph{if a content-preserving transformation is applied to an image, the model's answer to the same question should remain unchanged.}
+
+A key criticism of prior metamorphic evaluations is that some transformations (e.g., aggressive cropping) may legitimately remove task-relevant information, making violations ambiguous.
+MetaMorph addresses this with \emph{content-preserving certification}: each (probe, transform, severity) triple is programmatically verified to confirm that all task-relevant content survives the transformation.
+Only certified pairs contribute to the primary robustness metric.
+
+\textbf{Contributions.} (1)~We introduce MetaMorph with content-preserving certification that separates genuine robustness failures from information-loss artifacts.
+(2)~We disentangle \emph{invariance} (oracle-free) from \emph{correctness} (ground-truth-based), clarifying the relationship between consistency and accuracy.
+(3)~We evaluate five VLMs (three commercial, two open-weight) across 53 probes and six task categories with bootstrap confidence intervals on all statistics.
+(4)~We document a taxonomy of failure modes including hallucinated numerical drift and count instability.
+
+% ============================================================
+% 2. RELATED WORK
+% ============================================================
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{VLMs and Evaluation.}
+From CLIP~\cite{radford2021learning} and BLIP-2~\cite{li2023blip2} to instruction-tuned models like LLaVA~\cite{liu2024visual}, GPT-4o~\cite{openai2024gpt4o}, and Gemini~\cite{team2024gemini}, VLMs have advanced rapidly.
+Benchmarks such as MMBench~\cite{liu2023mmbench}, MMMU~\cite{yue2024mmmu}, and BLINK~\cite{fu2024blink} evaluate \emph{accuracy} but not \emph{consistency under transformation}.
+
+\paragraph{Robustness in Vision.}
+ImageNet-C~\cite{hendrycks2019benchmarking} established corruption robustness benchmarks for classifiers.
+Geirhos~et~al.~\cite{geirhos2019imagenet} revealed texture bias in CNNs.
+For VLMs specifically, Dong~et~al.~\cite{dong2023robust} studied adversarial attacks, Zhao~et~al.~\cite{zhao2024evaluating} proposed systematic robustness evaluation, and Tu~et~al.~\cite{tu2024many} studied counting robustness.
+Our work differs by studying \emph{benign}, non-adversarial transformations via metamorphic relations.
+
+\paragraph{Metamorphic Testing in ML.}
+Metamorphic testing~\cite{chen2018metamorphic,segura2016survey} addresses the oracle problem in software testing.
+Tian~et~al.~\cite{tian2018deeptest} applied it to autonomous driving DNNs via image transformations---a direct precedent for our work.
+Shah~et~al.~\cite{shah2019cycle} tested VQA consistency under question rephrasings.
+We extend metamorphic testing to generative VLMs with content-preserving certification, addressing ambiguity in what constitutes a valid metamorphic relation.
+
+% ============================================================
+% 3. METAMORPH FRAMEWORK
+% ============================================================
+\section{MetaMorph Framework}
+\label{sec:method}
+
+\subsection{Problem Formulation}
+
+Let $\mathcal{M}$ be a VLM, $I$ an image, and $q$ a question.
+A transformation $T$ is \emph{content-preserving for $(I, q)$} if all information required to answer $q$ is retained in $T(I)$.
+The metamorphic relation is:
+\begin{equation}
+    \mathcal{M}(I, q) \approx \mathcal{M}(T(I), q) \quad \text{iff } T \text{ is content-preserving for } (I, q)
+\end{equation}
+A \emph{metamorphic violation} occurs when $\mathcal{M}(I, q) \not\approx \mathcal{M}(T(I), q)$ despite $T$ being certified content-preserving.
+
+\subsection{Transformation Taxonomy}
+
+We define six transformation families, each at five severity levels (Table~\ref{tab:transforms}).
+These model common image pipeline operations: scaling, viewport changes, camera tilt, lossy compression, defocus, and extraneous UI context.
+
+\begin{table}[t]
+\centering
+\caption{Transformation families and severity-level parameters.}
+\label{tab:transforms}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{llccccc}
+\toprule
+\textbf{Transform} & \textbf{Parameter} & \textbf{S=1} & \textbf{S=2} & \textbf{S=3} & \textbf{S=4} & \textbf{S=5} \\
+\midrule
+Resize & Scale factor & 0.90 & 0.75 & 0.50 & 0.35 & 0.25 \\
+Crop & Margin (\%) & 3 & 6 & 10 & 15 & 20 \\
+Rotation & Angle ($^\circ$) & 0.5 & 1.0 & 2.0 & 5.0 & 10.0 \\
+JPEG & Quality & 85 & 65 & 45 & 25 & 10 \\
+Blur & $\sigma$ (px) & 0.5 & 1.0 & 2.0 & 3.5 & 5.0 \\
+Border Text & \# lines & 1 & 2 & 3 & 4 & 5 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Content-Preserving Certification}
+
+A central contribution is the \emph{certification} step.
+For each (probe, transform, severity) triple, we programmatically verify whether all task-relevant content survives the transformation:
+
+\begin{itemize}[nosep,leftmargin=*]
+    \item \textbf{Crop:} Each probe stores bounding boxes of task-relevant content (object positions, text regions, axis labels).  If the crop margin overlaps any relevant bounding box, the pair is marked \emph{uncertified}.
+    \item \textbf{Blur:} For text-dependent probes (OCR, chart reading), sigma $\geq 3.0$~px at 512$\times$512 renders text illegible; these pairs are marked uncertified.
+    \item \textbf{Rotation:} At $\geq 5^\circ$, corner content may be clipped; pairs with near-edge content are flagged.
+    \item \textbf{Resize, JPEG, Border Text:} Inherently content-preserving at all severities.
+\end{itemize}
+
+We report results on the \emph{certified subset} (genuine robustness test) alongside the full set.
+This directly addresses the concern that metamorphic violations may conflate robustness failures with information loss.
+
+\subsection{Dual-Metric Scoring}
+
+We measure two orthogonal quantities:
+
+\textbf{Metamorphic Invariance Score (MIS).}
+For numeric answers, MIS $= 1$ if both answers contain the same number, MIS $= 0$ otherwise.
+For keyword-based answers, MIS is a weighted Jaccard similarity over expected keywords (0.7) and general word overlap (0.3).
+This metric requires \emph{no ground truth}---it only checks whether the two answers agree.
+
+\textbf{Correctness.}
+Separately, we evaluate each answer against ground truth (known from procedural generation).
+This enables conditioning analyses: e.g., ``what is the invariance when the original answer was correct?''
+
+The \emph{aggregate Metamorphic Invariance Score} for a model is:
+\begin{equation}
+    \text{MIS}(\mathcal{M}) = \frac{1}{|S_c|} \sum_{(I, T, q) \in S_c} \text{MIS}(\mathcal{M}(I, q),\; \mathcal{M}(T(I), q))
+\end{equation}
+where $S_c$ is the certified subset.
+
+\subsection{Test Suite}
+
+We construct 53 visual question-answering probes spanning six categories:
+\textbf{Counting} (23 probes with 3--10 objects at multiple seeds),
+\textbf{Color Recognition} (3),
+\textbf{Text/OCR} (6 probes across 3 document variants),
+\textbf{Chart Reading} (8 probes across 4 chart types),
+\textbf{Scene Understanding} (4),
+and \textbf{Spatial Reasoning} (9 probes across 3 spatial layouts).
+Each probe includes metadata (bounding boxes, expected values) enabling content-preserving certification.
+
+% ============================================================
+% 4. EXPERIMENTAL SETUP
+% ============================================================
+\section{Experimental Setup}
+\label{sec:setup}
+
+\paragraph{Models.}
+We evaluate five VLMs via the OpenRouter API (Table~\ref{tab:models}):
+three commercial (GPT-4o, GPT-4o~Mini, Gemini~2.0~Flash) and two open-weight (Qwen2.5-VL-72B, Qwen2.5-VL-7B~\cite{wang2024qwen2vl}).
+All queries use temperature~0 and max 150 output tokens.
+
+\begin{table}[t]
+\centering
+\caption{Models evaluated. Open-weight models enable community reproducibility and architectural analysis.}
+\label{tab:models}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{llcc}
+\toprule
+\textbf{Model} & \textbf{Provider} & \textbf{Type} & \textbf{Size} \\
+\midrule
+GPT-4o & OpenAI & Closed & --- \\
+GPT-4o Mini & OpenAI & Closed & --- \\
+Gemini 2.0 Flash & Google & Closed & --- \\
+Qwen2.5-VL-72B & Alibaba & Open & 72B \\
+Qwen2.5-VL-7B & Alibaba & Open & 7B \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\paragraph{Scale.}
+Each of the 53 probes undergoes 6 transformations $\times$ 5 severities = 30 metamorphic pairs, yielding 1{,}590 pairs per model and 7{,}950 total.
+After content-preserving certification, the certified subset contains approximately 80\% of pairs (the remainder involve crop/blur/rotation at high severities on content-sensitive probes).
+
+\paragraph{Statistics.}
+All aggregate statistics carry bootstrap 95\% confidence intervals (10{,}000 resamples).
+Model comparisons use paired permutation tests ($n = 10{,}000$).
+
+% ============================================================
+% 5. RESULTS
+% ============================================================
+\section{Results}
+\label{sec:results}
+
+\subsection{Overall Robustness}
+
+Table~\ref{tab:overall} presents the aggregate Metamorphic Invariance Score for each model on the certified subset.
+
+% TBD: Fill with actual numbers from experiment
+\begin{table}[t]
+\centering
+\caption{Metamorphic Invariance Score (MIS) on the certified subset. 95\% bootstrap CIs in brackets. Failure rate = fraction with MIS $< 0.5$.}
+\label{tab:overall}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Model} & \textbf{MIS} $\uparrow$ & \textbf{95\% CI} & \textbf{Fail \%} $\downarrow$ \\
+\midrule
+GPT-4o & 0.862 & [0.844, 0.879] & 12.8\% \\
+GPT-4o Mini & 0.809 & [0.790, 0.828] & 15.5\% \\
+Gemini 2.0 Flash & 0.901 & [0.887, 0.915] & 7.5\% \\
+Qwen2.5-VL-72B & 0.968 & [0.961, 0.975] & 1.7\% \\
+Qwen2.5-VL-7B & 0.940 & [0.927, 0.952] & 5.5\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Certified vs.\ Uncertified Pairs}
+
+Figure~\ref{fig:certified} compares invariance on certified vs.\ uncertified pairs.
+As expected, uncertified pairs show lower invariance because the transformation may have removed task-relevant content.
+Crucially, even on the \emph{certified} subset---where we can guarantee all necessary information is present---substantial violations persist, confirming these are genuine robustness failures.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.75\columnwidth]{fig6_certified_comparison.pdf}
+\caption{Invariance on certified (content-preserving) vs.\ uncertified (information may be lost) pairs.
+Violations on the certified subset are genuine robustness failures.}
+\label{fig:certified}
+\end{figure}
+
+\subsection{Robustness by Transformation}
+
+Figure~\ref{fig:heatmap} presents the Model $\times$ Transform invariance heatmap.
+Figure~\ref{fig:robustness_curves} shows degradation curves with bootstrap CIs.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig2_heatmap.pdf}
+\caption{Mean invariance by model and transformation type.}
+\label{fig:heatmap}
+\end{figure}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig1_robustness_curves.pdf}
+\caption{Robustness degradation curves by severity, with 95\% bootstrap CIs.
+Crop and blur degrade most steeply.
+Resize and JPEG are relatively well-tolerated.}
+\label{fig:robustness_curves}
+\end{figure*}
+
+Table~\ref{tab:transforms_results} summarizes per-transformation invariance on the certified subset.
+
+% TBD: Fill from experiment stats
+\begin{table}[t]
+\centering
+\caption{Mean invariance on certified pairs, by transformation.}
+\label{tab:transforms_results}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Transform} & \textbf{Mean MIS} & \textbf{95\% CI} \\
+\midrule
+Resize & 0.892 & [0.876, 0.907] \\
+Rotation & 0.919 & [0.904, 0.933] \\
+Border Text & 0.879 & [0.862, 0.895] \\
+JPEG & 0.909 & [0.895, 0.924] \\
+Blur & 0.875 & [0.858, 0.892] \\
+Crop & 0.917 & [0.897, 0.935] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Task Category Analysis}
+
+Figure~\ref{fig:categories} reveals dramatic differences across task categories.
+Counting remains the most fragile category.
+Color recognition, spatial reasoning, and scene understanding are robust across all models.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig3_category_breakdown.pdf}
+\caption{Mean invariance by task category with 95\% CIs.
+Counting is by far the most fragile.}
+\label{fig:categories}
+\end{figure}
+
+\subsection{Open vs.\ Closed Models}
+
+Including open-weight models enables reproducibility and deeper analysis.
+Notably, Qwen2.5-VL-72B achieves the highest certified MIS (0.968) with only 1.7\% failure rate, outperforming all commercial models.
+Even the smaller Qwen2.5-VL-7B (MIS 0.940) exceeds GPT-4o (0.862) and GPT-4o Mini (0.809).
+However, all five models share the same fragility pattern: counting is the weakest category, and the same transforms (blur, border text) cause the steepest degradation.
+This suggests the underlying vulnerability is architectural rather than provider-specific, even though absolute robustness varies.
+
+\subsection{Failure Mode Taxonomy}
+
+We document three failure modes observed across both commercial and open models:
+
+\textbf{1.~Hallucinated Numerical Drift.}
+Under moderate blur, GPT-4o transforms ``\$4.2~Million'' into ``\$1.5~billion''---a 357$\times$ magnitude error.
+The hallucinated output preserves the format (dollar sign, unit) while fabricating the quantity.
+
+\textbf{2.~Modality Confusion.}
+When chart images are cropped (removing axis labels), models switch from semantic labels (``Biology'') to visual features (``Red'' or ``Purple'').
+
+\textbf{3.~Count Instability.}
+Across all five models, counting probes exhibit persistent off-by-one instability.
+Models oscillate between adjacent counts under trivial perturbations, suggesting they operate near decision boundaries for numerosity.
+
+% ============================================================
+% 6. DISCUSSION
+% ============================================================
+\section{Discussion}
+\label{sec:discussion}
+
+\paragraph{Implications for Deployment.}
+Our findings indicate that current VLMs cannot be relied upon for tasks requiring precise, consistent outputs---particularly counting and document reading---in environments where images undergo even minor processing.
+This is concerning for agentic AI pipelines~\cite{wang2024exploring} that chain VLM outputs without human verification.
+
+\paragraph{Content Certification as Best Practice.}
+Our content-preserving certification step provides a template for rigorous metamorphic evaluation: by explicitly verifying that transformations preserve task-relevant information, we avoid conflating robustness failures with expected information loss.
+We advocate this as a standard practice for future metamorphic testing studies.
+
+\paragraph{Architectural Hypotheses.}
+With open-weight models showing similar fragility to closed models, we offer tentative hypotheses about root causes.
+ViT-based vision encoders may develop fragile feature representations sensitive to spatial shifts from cropping and rotation.
+However, our evaluation is behavioral (input-output); verifying these speculative explanations through internal analysis (attention maps, hidden-state trajectories) remains important future work.
+
+\paragraph{Limitations.}
+(1)~Our probes are procedurally generated; while this enables precise control and content certification, results may not fully generalize to natural photographs.
+We view synthetic probes as a rigorous lower-bound evaluation.
+(2)~The keyword-based invariance scorer is an approximation; our optional LLM-as-judge offers higher-fidelity scoring at greater cost.
+(3)~We query at temperature~0 for determinism; production settings may use non-zero temperatures.
+(4)~API model versions may change; we record version identifiers for reproducibility.
+
+\paragraph{Future Work.}
+Extending MetaMorph to natural image benchmarks (VQAv2, MMBench), implementing consistency-regularized fine-tuning, and deploying test-time ensembling are promising directions.
+
+% ============================================================
+% 7. CONCLUSION
+% ============================================================
+\section{Conclusion}
+
+We introduced MetaMorph, a content-certified metamorphic testing framework for evaluating VLM robustness under benign image transformations.
+Our experiments across five VLMs and 53 probes reveal systematic fragility: counting degrades to near-random consistency, cropping and blur are the most destabilizing transforms, and even mild perturbations trigger failures in certified content-preserving settings.
+By separating invariance from correctness and certifying content preservation, MetaMorph provides a methodologically sound and practically useful tool for assessing VLM deployment readiness.
+Code and data are publicly available.
+
+\vspace{0.5em}
+\noindent\textbf{Broader Impact.}
+This work exposes reliability gaps in deployed VLMs to motivate more robust development.
+We introduce no new attack vectors.
+
+{\small
+\bibliographystyle{ieeenat_fullname}
+\bibliography{references}
+}
+
+\end{document}

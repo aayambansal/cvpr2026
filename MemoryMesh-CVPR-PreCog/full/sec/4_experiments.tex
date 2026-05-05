@@ -1,0 +1,217 @@
+\section{Experiments}
+\label{sec:experiments}
+
+\subsection{Simulator and Setup}
+\label{sec:simulator}
+
+We use a 2D grid-world SAR simulator with 18\% wall density via cellular automata plus rectangular rooms with doorways.
+We evaluate on two map sizes: an 80$\times$80 grid with 20 hidden targets over 200 timesteps, and a 150$\times$150 grid with 40 hidden targets over 300 timesteps.
+The drone observes a $17 \times 17$ square without wall occlusion; the ground robot observes a radius-5 circle with raycasting.
+Pathfinding uses A* with 8-connected movement.
+All results report means over 5 random seeds.
+
+\subsection{Baselines}
+\label{sec:baselines}
+
+We compare \method against seven strategies:
+(1) \textbf{Independent:} greedy frontier selection, no communication;
+(2) \textbf{RawMapShare:} full map broadcast at every step;
+(3) \textbf{DeltaMapShare:} only new cells at every step (fairest comm.\ comparison);
+(4) \textbf{PeriodicSync:} full state every 10 steps~\cite{corah2019communication};
+(5) \textbf{DeltaPeriodicSync:} delta-encoded periodic sync;
+(6) \textbf{HeuristicFrontier:} shared frontiers with left/right zone assignment;
+(7) \textbf{DeltaMapShareGoals:} delta-encoded cells plus goal broadcasting with exclusion, but without role-aware scoring or persistent goals (an ablated variant of \method that isolates the goal coordination mechanism).
+
+The distinction between DeltaMapShareGoals and \method is that the former uses only goal broadcasting with exclusion on top of delta-encoded sharing, while \method additionally applies role-aware scoring (\cref{eq:role}) and persistent goal pursuit.
+
+\subsection{Main Results: 80$\times$80 Maps}
+\label{sec:results}
+
+\cref{tab:main80} summarizes results on the 80$\times$80 environment.
+
+\begin{table}[t]
+    \centering
+    \caption{\textbf{Main comparison on 80$\times$80 maps} (mean, 5 seeds, 20 targets, 200 steps). Comm.\ in kilobytes. Best in \textbf{bold} (excl.\ Independent for comm.). Sep.\ = mean inter-agent distance; higher indicates better spatial distribution.}
+    \label{tab:main80}
+    \footnotesize
+    \setlength{\tabcolsep}{2pt}
+    \begin{tabular}{@{}lcccccc@{}}
+        \toprule
+        Method & Cov. & Tgt. & Disc.\,$\downarrow$ & KB\,$\downarrow$ & Ovlp.\,$\downarrow$ & Sep.\,$\uparrow$ \\
+        \midrule
+        Independent         & .954 & 19.0 & 65.4 & \textbf{0}   & .036 & 50.1 \\
+        RawMapShare         & .982 & 19.6 & 65.4 & 20{,}621     & .019 & 53.8 \\
+        DeltaMapShare       & .982 & 19.6 & 65.4 & 99           & .019 & 53.8 \\
+        PeriodicSync        & .975 & 19.4 & 68.9 & 1{,}924      & .014 & 47.6 \\
+        DeltaPeriodSync     & .975 & 19.4 & 68.9 & 150          & .014 & 47.6 \\
+        Heur.\ Frontier     & .845 & 17.4 & 78.5 & 2{,}503      & .006 & 62.5 \\
+        DeltaMapShareGoals  & .986 & \textbf{20.0} & \textbf{62.6} & 100 & .016 & \textbf{59.4} \\
+        \midrule
+        \textbf{\method}    & .972 & 19.2 & 67.1 & 101          & \textbf{.012} & 48.9 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\paragraph{DeltaMapShareGoals achieves the best target discovery.}
+On 80$\times$80 maps, the goal-broadcast variant DeltaMapShareGoals finds all 20 targets with the fastest mean discovery time (62.6 steps) and the highest coverage (0.986), using only 100\,KB of communication.
+This demonstrates that goal broadcasting with exclusion is a powerful coordination mechanism even without role-aware scoring.
+\method achieves the lowest path overlap (1.1\%) among all methods, indicating that the combination of role-aware scoring and persistent goals produces the most spatially separated exploration trajectories.
+However, this comes at a slight cost to target discovery speed (67.1 vs.\ 62.6 steps) and total targets found (19.2 vs.\ 20.0), suggesting that the role bonus can occasionally steer agents away from productive frontiers in compact environments.
+
+\paragraph{Communication efficiency.}
+Both \method (101\,KB) and DeltaMapShareGoals (100\,KB) achieve communication costs within 2\% of DeltaMapShare (99\,KB), confirming that goal broadcasting adds negligible overhead (8 bytes per message).
+All delta-encoded methods reduce bandwidth by $>$99.5\% relative to RawMapShare (20,621\,KB).
+HeuristicFrontier uses 25$\times$ more bandwidth (2,503\,KB) while achieving the worst target discovery (17.4 targets, 78.5 steps).
+
+\paragraph{Separation quality.}
+DeltaMapShareGoals produces the best inter-agent separation (59.4 cells), a 19\% improvement over Independent (50.1).
+\method achieves moderate separation (48.9), as the role-aware scoring partially counteracts the separation bonus when the drone is biased toward specific open-area frontiers.
+
+\subsection{Main Results: 150$\times$150 Maps}
+\label{sec:results150}
+
+To test scalability, we evaluate on 150$\times$150 maps with 40 targets over 300 timesteps (\cref{tab:main150}).
+This harder setting reveals clearer differences between strategies.
+
+\begin{table}[t]
+    \centering
+    \caption{\textbf{Main comparison on 150$\times$150 maps} (mean, 5 seeds, 40 targets, 300 steps). Same metrics as \cref{tab:main80}. Best in \textbf{bold}.}
+    \label{tab:main150}
+    \footnotesize
+    \setlength{\tabcolsep}{2pt}
+    \begin{tabular}{@{}lcccccc@{}}
+        \toprule
+        Method & Cov. & Tgt. & Disc.\,$\downarrow$ & KB\,$\downarrow$ & Ovlp.\,$\downarrow$ & Sep.\,$\uparrow$ \\
+        \midrule
+        Independent         & .625 & 24.8 & 132.4 & \textbf{0}   & .015 & 100.5 \\
+        DeltaMapShare       & .682 & \textbf{27.4} & 144.7 & 200  & .003 & 105.6 \\
+        Heur.\ Frontier     & .507 & 18.6 & 149.7 & 7{,}191      & \textbf{.000} & 150.9 \\
+        DeltaMapShareGoals  & .695 & 25.4 & \textbf{131.0} & 205  & \textbf{.000} & \textbf{128.1} \\
+        \midrule
+        \textbf{\method}    & \textbf{.698} & 25.6 & 136.8 & 208 & .002 & 118.2 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\paragraph{Coverage and coordination scale differently.}
+On the larger maps, \method achieves the highest coverage (0.698), marginally ahead of DeltaMapShareGoals (0.695).
+DeltaMapShare finds the most targets (27.4) but achieves this through aggressive independent exploration rather than coordination, as reflected in its higher overlap (0.003 vs.\ 0.000 for DeltaMapShareGoals) and lower separation (105.6 vs.\ 128.1).
+DeltaMapShareGoals again achieves the fastest discovery time (131.0 steps) and the best separation (128.1 cells), confirming that goal-based coordination is the dominant factor in exploration efficiency.
+HeuristicFrontier's rigid zone partition fails catastrophically at this scale, covering only 50.7\% of the map and finding fewer than half the targets.
+
+\paragraph{Communication remains efficient.}
+On the larger maps, all delta-encoded methods use 200--208\,KB, scaling linearly with the number of observed cells.
+HeuristicFrontier uses 7,191\,KB (36$\times$ more) while achieving the worst task performance.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\linewidth]{figures/summary_bars_v3.pdf}
+    \caption{\textbf{Multi-metric summary} across all methods on 80$\times$80 maps.}
+    \label{fig:summary}
+\end{figure}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\linewidth]{figures/coverage_curves_v3.pdf}
+    \caption{\textbf{Coverage over time} (mean $\pm$ 1 std, 5 seeds, 80$\times$80). All methods except HeuristicFrontier converge to $>$95\% coverage.}
+    \label{fig:coverage}
+\end{figure}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\linewidth]{figures/comm_cost_v3.pdf}
+    \caption{\textbf{Communication cost} (log scale). Delta-encoded methods (DeltaMapShare, DeltaMapShareGoals, \method) cluster near 100\,KB; goal broadcasting adds negligible overhead.}
+    \label{fig:comm_cost}
+\end{figure}
+
+\subsection{Ablation Studies}
+\label{sec:ablation}
+
+We conduct ablations on the 80$\times$80 environment to isolate the contribution of each coordination mechanism.
+
+\paragraph{Goal exclusion radius.}
+Varying the exclusion radius $R$ in \cref{eq:exclusion} from 0 (no exclusion) to 20 cells reveals a clear trade-off between coordination strength and exploration flexibility.
+At $R = 0$, overlap is 1.5\% with mean separation of 46.8 cells.
+At $R = 16$, overlap drops to 0.8\% and separation increases to 57.3 cells, a 45\% reduction in overlap and 22\% improvement in separation (\cref{fig:ablation_excl_replan}, left).
+The default $R = 8$ provides a balanced operating point between coordination and flexibility.
+
+\paragraph{Replanning interval.}
+The persistent goal mechanism (\cref{sec:allocation}) reduces oscillation by committing agents to goals for $T_\text{replan}$ steps.
+At $T_\text{replan} = 1$ (replanning every step), overlap is 1.8\%.
+At $T_\text{replan} = 2$, overlap drops to 0.8\%.
+At $T_\text{replan} = 10$, overlap is 0.7\%, but responsiveness to new information decreases (\cref{fig:ablation_excl_replan}, right).
+The default $T_\text{replan} = 3$ balances stability with adaptability.
+
+\paragraph{Component ablation.}
+\cref{tab:ablation_components} isolates the effect of each component by removing them individually from the full \method configuration.
+
+\begin{table}[t]
+    \centering
+    \caption{\textbf{Component ablation} on 80$\times$80 (5 seeds). Each row removes one component from the full system.}
+    \label{tab:ablation_components}
+    \footnotesize
+    \setlength{\tabcolsep}{3pt}
+    \begin{tabular}{@{}lcccc@{}}
+        \toprule
+        Variant & Tgt. & Disc.\,$\downarrow$ & Ovlp.\,$\downarrow$ & Sep.\,$\uparrow$ \\
+        \midrule
+        Full (default)       & 19.2 & 67.1 & .012 & 48.9 \\
+        no\_role             & 19.4 & 58.8 & .011 & 61.2 \\
+        no\_sep              & 19.4 & 66.7 & .016 & 54.7 \\
+        no\_excl ($R{=}0$)   & 19.4 & 70.7 & .015 & 46.8 \\
+        no\_goals            & 19.4 & 69.1 & .029 & 40.6 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+The results reveal a nuanced picture.
+Removing all goal-based coordination (no\_goals: $R{=}0$, $T_\text{replan}{=}1$, no separation bonus) increases overlap by 154\% (from 1.1\% to 2.9\%) and reduces separation by 17\% (from 48.9 to 40.6), confirming that goal broadcasting is the primary coordination mechanism.
+Removing only goal exclusion (no\_excl) increases overlap by 33\% relative to the full system.
+Notably, removing the role bonus (no\_role) \emph{improves} discovery time from 67.1 to 58.8 steps and increases separation to 61.2, suggesting that role-aware scoring can be counterproductive when the environment is small enough for both agents to cover efficiently without specialization.
+This finding motivates the separate DeltaMapShareGoals baseline, which omits role-awareness and achieves the best overall performance on 80$\times$80 maps.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\linewidth]{figures/ablation_excl_replan.pdf}
+    \caption{\textbf{Goal exclusion radius} (left) and \textbf{replanning interval} (right). Larger exclusion radius reduces overlap; persistent goals ($T_\text{replan} > 1$) reduce oscillation.}
+    \label{fig:ablation_excl_replan}
+\end{figure}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\linewidth]{figures/ablation_components.pdf}
+    \caption{\textbf{Component ablation.} Removing goal coordination (no\_goals) has the largest impact on overlap. Removing role bonus (no\_role) improves discovery time, suggesting role-awareness has mixed effects on compact maps.}
+    \label{fig:ablation_components}
+\end{figure}
+
+\subsection{Robustness Analysis}
+\label{sec:robustness}
+
+We evaluate three degradation modes on 80$\times$80 maps (\cref{fig:robustness}).
+
+\paragraph{Sensor noise} at 0/5/10/20\% exercises the confidence-weighted merge.
+Target discovery degrades gradually: 19.2 targets at 0\%, 18.8 at 5\%, 17.4 at 10\%, and 17.0 at 20\%.
+The confidence-weighted conflict resolution (\cref{eq:write}) ensures that high-confidence observations overwrite noisy ones, limiting the impact on coordination quality.
+
+\paragraph{UAV partial occlusion} at 0/30/50/70\% masks a fraction of the drone's behind-wall observations.
+Performance is remarkably stable: 19.2 targets at 0\%, 19.6 at 30\%, 20.0 at 50\%, and 19.0 at 70\%.
+The slight improvement at moderate occlusion levels (30--50\%) occurs because the drone's reduced indoor coverage forces the ground robot to explore more room interiors, where it is more effective.
+
+\paragraph{Packet loss} at 0/10/20/40\% has zero impact on targets found: 19.2 at all loss rates.
+Missed updates are re-observed and re-transmitted at subsequent steps; the delta-encoding mechanism naturally retransmits any cells that were lost.
+This robustness to packet loss is a direct consequence of the peer-to-peer architecture, where each agent's local map serves as a persistent backup.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\linewidth]{figures/robustness_v3.pdf}
+    \caption{\textbf{Robustness:} sensor noise (left), UAV occlusion (center), packet loss (right). Packet loss has zero impact on target discovery across all tested rates.}
+    \label{fig:robustness}
+\end{figure}
+
+\subsection{Scaling and Qualitative Analysis}
+\label{sec:scaling_summary}
+
+Agent scaling (2$\to$4 agents) improves discovery from 67.1 to 48.7 steps while overlap grows from 1.1\% to 3.7\%.
+Map scaling (60$\times$60 to 120$\times$120) shows sublinear coverage decline under fixed step budgets (99.6\% to 87.2\%).
+Trajectory heatmaps confirm complementary exploration: the drone sweeps open areas while the ground robot concentrates on room interiors.
+Full scaling results, trajectory visualizations, scoring weight sensitivity, and per-step bandwidth analysis are in \cref{sec:appendix}.

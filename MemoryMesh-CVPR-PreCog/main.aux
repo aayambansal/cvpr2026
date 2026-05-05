@@ -1,0 +1,245 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\citation{drew2021multiagent,queralta2020collaborative}
+\citation{murphy2016disaster}
+\citation{tulving1972episodic}
+\@writefile{toc}{\contentsline {section}{\numberline {1}\hskip -1em.~Introduction}{1}{section.1}\protected@file@percent }
+\newlabel{sec:intro}{{1}{1}{\texorpdfstring {\hskip -1em.~}{}Introduction}{section.1}{}}
+\newlabel{sec:intro@cref}{{[section][1][]1}{[1][1][]1}{}{}{}}
+\@writefile{brf}{\backcite{drew2021multiagent}{{1}{1}{section.1}}}
+\@writefile{brf}{\backcite{queralta2020collaborative}{{1}{1}{section.1}}}
+\@writefile{brf}{\backcite{murphy2016disaster}{{1}{1}{section.1}}}
+\@writefile{brf}{\backcite{tulving1972episodic}{{1}{1}{section.1}}}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces \textbf  {MemoryMesh\xspace  system architecture.} Each agent observes its local environment and broadcasts compact updates (delta-encoded cell observations + current navigation goal) to all peers via peer-to-peer communication. The task allocator reads each agent's local spatial memory map and the set of announced goals to assign frontier targets using role-aware scoring with goal exclusion zones. Dashed arrows indicate goal assignments; solid arrows indicate memory updates.}}{2}{figure.caption.1}\protected@file@percent }
+\providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
+\newlabel{fig:architecture}{{1}{2}{\textbf {\method system architecture.} Each agent observes its local environment and broadcasts compact updates (delta-encoded cell observations + current navigation goal) to all peers via peer-to-peer communication. The task allocator reads each agent's local spatial memory map and the set of announced goals to assign frontier targets using role-aware scoring with goal exclusion zones. Dashed arrows indicate goal assignments; solid arrows indicate memory updates}{figure.caption.1}{}}
+\newlabel{fig:architecture@cref}{{[figure][1][]1}{[1][2][]2}{}{}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {2}\hskip -1em.~Method}{2}{section.2}\protected@file@percent }
+\newlabel{sec:method}{{2}{2}{\texorpdfstring {\hskip -1em.~}{}Method}{section.2}{}}
+\newlabel{sec:method@cref}{{[section][2][]2}{[1][2][]2}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.1}\hskip -1em.~Agent Models}{2}{subsection.2.1}\protected@file@percent }
+\newlabel{sec:agents}{{2.1}{2}{\texorpdfstring {\hskip -1em.~}{}Agent Models}{subsection.2.1}{}}
+\newlabel{sec:agents@cref}{{[subsection][1][2]2.1}{[1][2][]2}{}{}{}}
+\@writefile{toc}{\contentsline {paragraph}{Aerial agent.}{2}{section*.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Ground agent.}{2}{section*.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.2}\hskip -1em.~Shared Spatial Memory Map}{2}{subsection.2.2}\protected@file@percent }
+\newlabel{sec:memory}{{2.2}{2}{\texorpdfstring {\hskip -1em.~}{}Shared Spatial Memory Map}{subsection.2.2}{}}
+\newlabel{sec:memory@cref}{{[subsection][2][2]2.2}{[1][2][]2}{}{}{}}
+\@writefile{toc}{\contentsline {paragraph}{Memory entries.}{2}{section*.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Write operation.}{2}{section*.5}\protected@file@percent }
+\newlabel{eq:write}{{2}{2}{Write operation}{equation.2}{}}
+\newlabel{eq:write@cref}{{[equation][2][]2}{[1][2][]2}{}{}{}}
+\@writefile{toc}{\contentsline {paragraph}{Read operation.}{2}{section*.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Frontier detection.}{2}{section*.7}\protected@file@percent }
+\newlabel{eq:frontier}{{3}{2}{Frontier detection}{equation.3}{}}
+\newlabel{eq:frontier@cref}{{[equation][3][]3}{[1][2][]2}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.3}\hskip -1em.~Peer-to-Peer Communication Protocol}{3}{subsection.2.3}\protected@file@percent }
+\newlabel{sec:communication}{{2.3}{3}{\texorpdfstring {\hskip -1em.~}{}Peer-to-Peer Communication Protocol}{subsection.2.3}{}}
+\newlabel{sec:communication@cref}{{[subsection][3][2]2.3}{[1][2][]3}{}{}{}}
+\@writefile{toc}{\contentsline {paragraph}{Message size.}{3}{section*.8}\protected@file@percent }
+\newlabel{eq:msgsize}{{5}{3}{Message size}{equation.5}{}}
+\newlabel{eq:msgsize@cref}{{[equation][5][]5}{[1][3][]3}{}{}{}}
+\@writefile{toc}{\contentsline {paragraph}{Merge operation.}{3}{section*.9}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.4}\hskip -1em.~Role-Aware Task Allocation with Goal Exclusion}{3}{subsection.2.4}\protected@file@percent }
+\newlabel{sec:allocation}{{2.4}{3}{\texorpdfstring {\hskip -1em.~}{}Role-Aware Task Allocation with Goal Exclusion}{subsection.2.4}{}}
+\newlabel{sec:allocation@cref}{{[subsection][4][2]2.4}{[1][3][]3}{}{}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces \textbf  {Spatial memory map illustration.} Known free cells (light gray), walls (dark gray), unknown cells (medium gray), target (red), and frontier cells (orange borders). Drone (D, orange square) and ground robot (G, blue circle) maintain complementary coverage. Each agent holds its own local copy of this map, synchronized via peer-to-peer updates.}}{3}{figure.caption.10}\protected@file@percent }
+\newlabel{fig:memory_graph}{{2}{3}{\textbf {Spatial memory map illustration.} Known free cells (light gray), walls (dark gray), unknown cells (medium gray), target (red), and frontier cells (orange borders). Drone (D, orange square) and ground robot (G, blue circle) maintain complementary coverage. Each agent holds its own local copy of this map, synchronized via peer-to-peer updates}{figure.caption.10}{}}
+\newlabel{fig:memory_graph@cref}{{[figure][2][]2}{[1][3][]3}{}{}{}}
+\newlabel{eq:score}{{7}{3}{\texorpdfstring {\hskip -1em.~}{}Role-Aware Task Allocation with Goal Exclusion}{equation.7}{}}
+\newlabel{eq:score@cref}{{[equation][7][]7}{[1][3][]3}{}{}{}}
+\@writefile{toc}{\contentsline {paragraph}{Goal exclusion.}{3}{section*.11}\protected@file@percent }
+\newlabel{eq:exclusion}{{8}{3}{Goal exclusion}{equation.8}{}}
+\newlabel{eq:exclusion@cref}{{[equation][8][]8}{[1][3][]3}{}{}{}}
+\citation{corah2019communication}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces \textbf  {Cross-agent memory update timeline.} Triangles indicate observation events; arrows show compact memory update transmissions (delta cells + goal coordinate) between the drone (top lane) and ground robot (bottom lane). Stars mark target discovery events. Each agent's local spatial memory map (center band) is updated continuously via peer-to-peer broadcasts.}}{4}{figure.caption.16}\protected@file@percent }
+\newlabel{fig:timeline}{{3}{4}{\textbf {Cross-agent memory update timeline.} Triangles indicate observation events; arrows show compact memory update transmissions (delta cells + goal coordinate) between the drone (top lane) and ground robot (bottom lane). Stars mark target discovery events. Each agent's local spatial memory map (center band) is updated continuously via peer-to-peer broadcasts}{figure.caption.16}{}}
+\newlabel{fig:timeline@cref}{{[figure][3][]3}{[1][4][]4}{}{}{}}
+\@writefile{toc}{\contentsline {paragraph}{Wall density.}{4}{section*.12}\protected@file@percent }
+\newlabel{eq:walldensity}{{9}{4}{Wall density}{equation.9}{}}
+\newlabel{eq:walldensity@cref}{{[equation][9][]9}{[1][4][]4}{}{}{}}
+\@writefile{toc}{\contentsline {paragraph}{Role-aware scoring.}{4}{section*.13}\protected@file@percent }
+\newlabel{eq:role}{{10}{4}{Role-aware scoring}{equation.10}{}}
+\newlabel{eq:role@cref}{{[equation][10][]10}{[1][4][]4}{}{}{}}
+\@writefile{toc}{\contentsline {paragraph}{Persistent goal pursuit.}{4}{section*.14}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Stale region re-visitation.}{4}{section*.15}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces \textbf  {Main comparison on 80$\times $80 maps} (mean, 5 seeds, 20 targets, 200 steps). Comm.\ in kilobytes. Best in \textbf  {bold} (excl.\ Independent for comm.). Sep.\ = mean inter-agent distance; higher indicates better spatial distribution.}}{4}{table.caption.17}\protected@file@percent }
+\newlabel{tab:main80}{{1}{4}{\textbf {Main comparison on 80$\times $80 maps} (mean, 5 seeds, 20 targets, 200 steps). Comm.\ in kilobytes. Best in \textbf {bold} (excl.\ Independent for comm.). Sep.\ = mean inter-agent distance; higher indicates better spatial distribution}{table.caption.17}{}}
+\newlabel{tab:main80@cref}{{[table][1][]1}{[1][4][]4}{}{}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {3}\hskip -1em.~Experiments}{4}{section.3}\protected@file@percent }
+\newlabel{sec:experiments}{{3}{4}{\texorpdfstring {\hskip -1em.~}{}Experiments}{section.3}{}}
+\newlabel{sec:experiments@cref}{{[section][3][]3}{[1][4][]4}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}\hskip -1em.~Simulator and Setup}{4}{subsection.3.1}\protected@file@percent }
+\newlabel{sec:simulator}{{3.1}{4}{\texorpdfstring {\hskip -1em.~}{}Simulator and Setup}{subsection.3.1}{}}
+\newlabel{sec:simulator@cref}{{[subsection][1][3]3.1}{[1][4][]4}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}\hskip -1em.~Baselines}{4}{subsection.3.2}\protected@file@percent }
+\newlabel{sec:baselines}{{3.2}{4}{\texorpdfstring {\hskip -1em.~}{}Baselines}{subsection.3.2}{}}
+\newlabel{sec:baselines@cref}{{[subsection][2][3]3.2}{[1][4][]4}{}{}{}}
+\@writefile{brf}{\backcite{corah2019communication}{{4}{3.2}{subsection.3.2}}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}\hskip -1em.~Main Results: 80$\times $80 Maps}{4}{subsection.3.3}\protected@file@percent }
+\newlabel{sec:results}{{3.3}{4}{\texorpdfstring {\hskip -1em.~}{}Main Results: 80$\times $80 Maps}{subsection.3.3}{}}
+\newlabel{sec:results@cref}{{[subsection][3][3]3.3}{[1][4][]4}{}{}{}}
+\@writefile{toc}{\contentsline {paragraph}{DeltaMapShareGoals achieves the best target discovery.}{4}{section*.18}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces \textbf  {Main comparison on 150$\times $150 maps} (mean, 5 seeds, 40 targets, 300 steps). Same metrics as \cref  {tab:main80}. Best in \textbf  {bold}.}}{5}{table.caption.21}\protected@file@percent }
+\newlabel{tab:main150}{{2}{5}{\textbf {Main comparison on 150$\times $150 maps} (mean, 5 seeds, 40 targets, 300 steps). Same metrics as \cref {tab:main80}. Best in \textbf {bold}}{table.caption.21}{}}
+\newlabel{tab:main150@cref}{{[table][2][]2}{[1][5][]5}{}{}{}}
+\@writefile{toc}{\contentsline {paragraph}{Communication efficiency.}{5}{section*.19}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Separation quality.}{5}{section*.20}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.4}\hskip -1em.~Main Results: 150$\times $150 Maps}{5}{subsection.3.4}\protected@file@percent }
+\newlabel{sec:results150}{{3.4}{5}{\texorpdfstring {\hskip -1em.~}{}Main Results: 150$\times $150 Maps}{subsection.3.4}{}}
+\newlabel{sec:results150@cref}{{[subsection][4][3]3.4}{[1][5][]5}{}{}{}}
+\@writefile{toc}{\contentsline {paragraph}{Coverage and coordination scale differently.}{5}{section*.22}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces \textbf  {Multi-metric summary} across all methods on 80$\times $80 maps.}}{5}{figure.caption.24}\protected@file@percent }
+\newlabel{fig:summary}{{4}{5}{\textbf {Multi-metric summary} across all methods on 80$\times $80 maps}{figure.caption.24}{}}
+\newlabel{fig:summary@cref}{{[figure][4][]4}{[1][5][]5}{}{}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces \textbf  {Coverage over time} (mean $\pm $ 1 std, 5 seeds, 80$\times $80). All methods except HeuristicFrontier converge to $>$95\% coverage.}}{5}{figure.caption.25}\protected@file@percent }
+\newlabel{fig:coverage}{{5}{5}{\textbf {Coverage over time} (mean $\pm $ 1 std, 5 seeds, 80$\times $80). All methods except HeuristicFrontier converge to $>$95\% coverage}{figure.caption.25}{}}
+\newlabel{fig:coverage@cref}{{[figure][5][]5}{[1][5][]5}{}{}{}}
+\@writefile{toc}{\contentsline {paragraph}{Communication remains efficient.}{5}{section*.23}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.5}\hskip -1em.~Ablation Studies}{5}{subsection.3.5}\protected@file@percent }
+\newlabel{sec:ablation}{{3.5}{5}{\texorpdfstring {\hskip -1em.~}{}Ablation Studies}{subsection.3.5}{}}
+\newlabel{sec:ablation@cref}{{[subsection][5][3]3.5}{[1][5][]5}{}{}{}}
+\@writefile{toc}{\contentsline {paragraph}{Goal exclusion radius.}{5}{section*.27}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces \textbf  {Communication cost} (log scale). Delta-encoded methods (DeltaMapShare, DeltaMapShareGoals, MemoryMesh\xspace  ) cluster near 100\,KB; goal broadcasting adds negligible overhead.}}{6}{figure.caption.26}\protected@file@percent }
+\newlabel{fig:comm_cost}{{6}{6}{\textbf {Communication cost} (log scale). Delta-encoded methods (DeltaMapShare, DeltaMapShareGoals, \method ) cluster near 100\,KB; goal broadcasting adds negligible overhead}{figure.caption.26}{}}
+\newlabel{fig:comm_cost@cref}{{[figure][6][]6}{[1][5][]6}{}{}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces \textbf  {Component ablation} on 80$\times $80 (5 seeds). Each row removes one component from the full system.}}{6}{table.caption.30}\protected@file@percent }
+\newlabel{tab:ablation_components}{{3}{6}{\textbf {Component ablation} on 80$\times $80 (5 seeds). Each row removes one component from the full system}{table.caption.30}{}}
+\newlabel{tab:ablation_components@cref}{{[table][3][]3}{[1][6][]6}{}{}{}}
+\@writefile{toc}{\contentsline {paragraph}{Replanning interval.}{6}{section*.28}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Component ablation.}{6}{section*.29}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces \textbf  {Goal exclusion radius} (left) and \textbf  {replanning interval} (right). Larger exclusion radius reduces overlap; persistent goals ($T_\text  {replan} > 1$) reduce oscillation.}}{6}{figure.caption.31}\protected@file@percent }
+\newlabel{fig:ablation_excl_replan}{{7}{6}{\textbf {Goal exclusion radius} (left) and \textbf {replanning interval} (right). Larger exclusion radius reduces overlap; persistent goals ($T_\text {replan} > 1$) reduce oscillation}{figure.caption.31}{}}
+\newlabel{fig:ablation_excl_replan@cref}{{[figure][7][]7}{[1][6][]6}{}{}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {8}{\ignorespaces \textbf  {Component ablation.} Removing goal coordination (no\_goals) has the largest impact on overlap. Removing role bonus (no\_role) improves discovery time, suggesting role-awareness has mixed effects on compact maps.}}{6}{figure.caption.32}\protected@file@percent }
+\newlabel{fig:ablation_components}{{8}{6}{\textbf {Component ablation.} Removing goal coordination (no\_goals) has the largest impact on overlap. Removing role bonus (no\_role) improves discovery time, suggesting role-awareness has mixed effects on compact maps}{figure.caption.32}{}}
+\newlabel{fig:ablation_components@cref}{{[figure][8][]8}{[1][6][]6}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.6}\hskip -1em.~Robustness Analysis}{6}{subsection.3.6}\protected@file@percent }
+\newlabel{sec:robustness}{{3.6}{6}{\texorpdfstring {\hskip -1em.~}{}Robustness Analysis}{subsection.3.6}{}}
+\newlabel{sec:robustness@cref}{{[subsection][6][3]3.6}{[1][6][]6}{}{}{}}
+\@writefile{toc}{\contentsline {paragraph}{Sensor noise}{6}{section*.33}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{UAV partial occlusion}{6}{section*.34}\protected@file@percent }
+\citation{savva2019habitat}
+\@writefile{lof}{\contentsline {figure}{\numberline {9}{\ignorespaces \textbf  {Robustness:} sensor noise (left), UAV occlusion (center), packet loss (right). Packet loss has zero impact on target discovery across all tested rates.}}{7}{figure.caption.36}\protected@file@percent }
+\newlabel{fig:robustness}{{9}{7}{\textbf {Robustness:} sensor noise (left), UAV occlusion (center), packet loss (right). Packet loss has zero impact on target discovery across all tested rates}{figure.caption.36}{}}
+\newlabel{fig:robustness@cref}{{[figure][9][]9}{[1][7][]7}{}{}{}}
+\@writefile{toc}{\contentsline {paragraph}{Packet loss}{7}{section*.35}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.7}\hskip -1em.~Scaling and Qualitative Analysis}{7}{subsection.3.7}\protected@file@percent }
+\newlabel{sec:scaling_summary}{{3.7}{7}{\texorpdfstring {\hskip -1em.~}{}Scaling and Qualitative Analysis}{subsection.3.7}{}}
+\newlabel{sec:scaling_summary@cref}{{[subsection][7][3]3.7}{[1][7][]7}{}{}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {4}\hskip -1em.~Conclusion}{7}{section.4}\protected@file@percent }
+\newlabel{sec:conclusion}{{4}{7}{\texorpdfstring {\hskip -1em.~}{}Conclusion}{section.4}{}}
+\newlabel{sec:conclusion@cref}{{[section][4][]4}{[1][7][]7}{}{}{}}
+\@writefile{toc}{\contentsline {paragraph}{Limitations.}{7}{section*.37}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{From perception to precognition.}{7}{section*.38}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Future work.}{7}{section*.39}\protected@file@percent }
+\@writefile{brf}{\backcite{savva2019habitat}{{7}{4}{section*.39}}}
+\@writefile{toc}{\contentsline {paragraph}{Broader impact.}{7}{section*.40}\protected@file@percent }
+\bibstyle{ieeenat_fullname}
+\bibdata{main}
+\bibcite{burgard2005coordinated}{{1}{2005}{{Burgard et~al.}}{{Burgard, Moors, Stachniss, and Schneider}}}
+\bibcite{chang2023goat}{{2}{2023}{{Chang et~al.}}{{Chang, Gervet, Khanna, Yenamandra, Shah, Min, Shah, Paxton, Gupta, Batra, and Mottaghi}}}
+\bibcite{chaplot2020learning}{{3}{2020}{{Chaplot et~al.}}{{Chaplot, Gandhi, Gupta, Gupta, and Salakhutdinov}}}
+\bibcite{corah2019communication}{{4}{2019}{{Corah et~al.}}{{Corah, O'Meadhra, Goel, and Michael}}}
+\bibcite{das2019tarmac}{{5}{2019}{{Das et~al.}}{{Das, Gervet, Romoff, Batra, Parikh, Rabbat, and Pineau}}}
+\bibcite{dias2006market}{{6}{2006}{{Dias et~al.}}{{Dias, Zlot, Kalra, and Stentz}}}
+\bibcite{drew2021multiagent}{{7}{2021}{{Drew}}{{}}}
+\bibcite{hu2020voronoi}{{8}{2020}{{Hu et~al.}}{{Hu, Niu, Carrasco, Lennox, and Arvin}}}
+\bibcite{jiang2020graph}{{9}{2020}{{Jiang et~al.}}{{Jiang, Dun, Huang, and Lu}}}
+\bibcite{kim2019message}{{10}{2019}{{Kim et~al.}}{{Kim, Cho, and Sung}}}
+\bibcite{liu2020when2com}{{11}{2020}{{Liu et~al.}}{{Liu, Tian, Glaser, and Kira}}}
+\bibcite{murphy2016disaster}{{12}{2014}{{Murphy}}{{}}}
+\bibcite{park2023generative}{{13}{2023}{{Park et~al.}}{{Park, O'Brien, Cai, Morris, Liang, and Bernstein}}}
+\bibcite{queralta2020collaborative}{{14}{2020}{{Queralta et~al.}}{{Queralta, Taipalmaa, Pullinen, Sarker, Gia, Tenhunen, Gabbouj, Raitoharju, and Westerlund}}}
+\bibcite{ramrakhya2022habitat}{{15}{2022}{{Ramrakhya et~al.}}{{Ramrakhya, Undersander, Batra, and Das}}}
+\bibcite{savva2019habitat}{{16}{2019}{{Savva et~al.}}{{Savva, Kadian, Maksymets, Zhao, Wijmans, Jain, Straub, Liu, Koltun, Malik, Parikh, and Batra}}}
+\bibcite{tian2022kimera}{{17}{2022}{{Tian et~al.}}{{Tian, Chang, Herrera~Arias, Nieto-Granda, How, and Carlone}}}
+\bibcite{tian2020learning}{{18}{2020}{{Tian et~al.}}{{Tian, Wen, Gong, Punber, Zhang, and Wang}}}
+\bibcite{tulving1972episodic}{{19}{1972}{{Tulving}}{{}}}
+\bibcite{yamauchi1997frontier}{{20}{1997}{{Yamauchi}}{{}}}
+\bibcite{zhang2024building}{{21}{2024}{{Zhang et~al.}}{{Zhang, Du, Shan, Zhou, Du, Tenenbaum, Shu, and Gan}}}
+\bibcite{zhou2021fuel}{{22}{2021}{{Zhou et~al.}}{{Zhou, Zhang, Chen, and Shen}}}
+\citation{yamauchi1997frontier}
+\citation{burgard2005coordinated}
+\citation{corah2019communication}
+\citation{hu2020voronoi}
+\citation{zhou2021fuel}
+\citation{dias2006market}
+\citation{liu2020when2com}
+\citation{jiang2020graph}
+\citation{kim2019message}
+\citation{tian2020learning}
+\citation{drew2021multiagent}
+\citation{tian2022kimera}
+\citation{queralta2020collaborative}
+\citation{das2019tarmac,park2023generative}
+\citation{zhang2024building}
+\citation{chang2023goat}
+\citation{chaplot2020learning}
+\citation{ramrakhya2022habitat}
+\@writefile{toc}{\contentsline {section}{\numberline {A}\hskip -1em.~Additional Material}{9}{appendix.A}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {B}\hskip -1em.~Related Work}{9}{appendix.B}\protected@file@percent }
+\newlabel{sec:related}{{B}{9}{\texorpdfstring {\hskip -1em.~}{}Related Work}{appendix.B}{}}
+\newlabel{sec:related@cref}{{[section][2][]B}{[1][9][]9}{}{}{}}
+\@writefile{toc}{\contentsline {paragraph}{Multi-robot exploration and coordination.}{9}{section*.42}\protected@file@percent }
+\@writefile{brf}{\backcite{yamauchi1997frontier}{{9}{B}{section*.42}}}
+\@writefile{brf}{\backcite{burgard2005coordinated}{{9}{B}{section*.42}}}
+\@writefile{brf}{\backcite{corah2019communication}{{9}{B}{section*.42}}}
+\@writefile{brf}{\backcite{hu2020voronoi}{{9}{B}{section*.42}}}
+\@writefile{brf}{\backcite{zhou2021fuel}{{9}{B}{section*.42}}}
+\@writefile{brf}{\backcite{dias2006market}{{9}{B}{section*.42}}}
+\@writefile{toc}{\contentsline {paragraph}{Communication-constrained multi-agent systems.}{9}{section*.43}\protected@file@percent }
+\@writefile{brf}{\backcite{liu2020when2com}{{9}{B}{section*.43}}}
+\@writefile{brf}{\backcite{jiang2020graph}{{9}{B}{section*.43}}}
+\@writefile{brf}{\backcite{kim2019message}{{9}{B}{section*.43}}}
+\@writefile{brf}{\backcite{tian2020learning}{{9}{B}{section*.43}}}
+\@writefile{toc}{\contentsline {paragraph}{Delta and submap communication.}{9}{section*.44}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Ground-air heterogeneous teams.}{9}{section*.45}\protected@file@percent }
+\@writefile{brf}{\backcite{drew2021multiagent}{{9}{B}{section*.45}}}
+\@writefile{brf}{\backcite{tian2022kimera}{{9}{B}{section*.45}}}
+\@writefile{brf}{\backcite{queralta2020collaborative}{{9}{B}{section*.45}}}
+\@writefile{lof}{\contentsline {figure}{\numberline {10}{\ignorespaces \textbf  {Scaling:} agents (left) and map size (right). Discovery time improves with more agents but overlap grows; target percentage decreases with map area under fixed time budgets.}}{9}{figure.caption.49}\protected@file@percent }
+\newlabel{fig:scaling}{{10}{9}{\textbf {Scaling:} agents (left) and map size (right). Discovery time improves with more agents but overlap grows; target percentage decreases with map area under fixed time budgets}{figure.caption.49}{}}
+\newlabel{fig:scaling@cref}{{[figure][10][]10}{[1][9][]9}{}{}{}}
+\@writefile{toc}{\contentsline {paragraph}{Shared memory in multi-agent AI.}{9}{section*.46}\protected@file@percent }
+\@writefile{brf}{\backcite{das2019tarmac}{{9}{B}{section*.46}}}
+\@writefile{brf}{\backcite{park2023generative}{{9}{B}{section*.46}}}
+\@writefile{brf}{\backcite{zhang2024building}{{9}{B}{section*.46}}}
+\@writefile{brf}{\backcite{chang2023goat}{{9}{B}{section*.46}}}
+\@writefile{brf}{\backcite{chaplot2020learning}{{9}{B}{section*.46}}}
+\@writefile{brf}{\backcite{ramrakhya2022habitat}{{9}{B}{section*.46}}}
+\@writefile{toc}{\contentsline {section}{\numberline {C}\hskip -1em.~Supplementary Material}{9}{appendix.C}\protected@file@percent }
+\newlabel{sec:appendix}{{C}{9}{\texorpdfstring {\hskip -1em.~}{}Supplementary Material}{appendix.C}{}}
+\newlabel{sec:appendix@cref}{{[section][3][]C}{[1][9][]9}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {C.1}\hskip -1em.~Scaling Analysis}{9}{subsection.C.1}\protected@file@percent }
+\newlabel{sec:scaling_appendix}{{C.1}{9}{\texorpdfstring {\hskip -1em.~}{}Scaling Analysis}{subsection.C.1}{}}
+\newlabel{sec:scaling_appendix@cref}{{[subsection][1][3]C.1}{[1][9][]9}{}{}{}}
+\@writefile{toc}{\contentsline {paragraph}{Agent scaling.}{9}{section*.47}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Map scaling.}{9}{section*.48}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {C.2}\hskip -1em.~Qualitative Analysis and Failure Modes}{9}{subsection.C.2}\protected@file@percent }
+\newlabel{sec:qualitative}{{C.2}{9}{\texorpdfstring {\hskip -1em.~}{}Qualitative Analysis and Failure Modes}{subsection.C.2}{}}
+\newlabel{sec:qualitative@cref}{{[subsection][2][3]C.2}{[1][9][]9}{}{}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {11}{\ignorespaces \textbf  {Trajectory heatmaps.} Left: environment. Center: drone (orange). Right: ground robot (blue). Goal exclusion zones produce spatially separated exploration patterns.}}{10}{figure.caption.50}\protected@file@percent }
+\newlabel{fig:trajectory}{{11}{10}{\textbf {Trajectory heatmaps.} Left: environment. Center: drone (orange). Right: ground robot (blue). Goal exclusion zones produce spatially separated exploration patterns}{figure.caption.50}{}}
+\newlabel{fig:trajectory@cref}{{[figure][11][]11}{[1][10][]10}{}{}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces \textbf  {Scoring weight sensitivity} on 80$\times $80 (5 seeds). ``Low'' and ``High'' denote halved and doubled values for the named weight.}}{10}{table.caption.51}\protected@file@percent }
+\newlabel{tab:weight_sensitivity}{{4}{10}{\textbf {Scoring weight sensitivity} on 80$\times $80 (5 seeds). ``Low'' and ``High'' denote halved and doubled values for the named weight}{table.caption.51}{}}
+\newlabel{tab:weight_sensitivity@cref}{{[table][4][]4}{[1][10][]10}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {C.3}\hskip -1em.~Scoring Weight Sensitivity}{10}{subsection.C.3}\protected@file@percent }
+\newlabel{sec:weight_sensitivity}{{C.3}{10}{\texorpdfstring {\hskip -1em.~}{}Scoring Weight Sensitivity}{subsection.C.3}{}}
+\newlabel{sec:weight_sensitivity@cref}{{[subsection][3][3]C.3}{[1][10][]10}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {C.4}\hskip -1em.~Per-Step Bandwidth Analysis}{10}{subsection.C.4}\protected@file@percent }
+\newlabel{sec:bandwidth}{{C.4}{10}{\texorpdfstring {\hskip -1em.~}{}Per-Step Bandwidth Analysis}{subsection.C.4}{}}
+\newlabel{sec:bandwidth@cref}{{[subsection][4][3]C.4}{[1][10][]10}{}{}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces \textbf  {Per-step bandwidth} on 80$\times $80. Total bandwidth divided by 200 steps.}}{10}{table.caption.52}\protected@file@percent }
+\newlabel{tab:bandwidth}{{5}{10}{\textbf {Per-step bandwidth} on 80$\times $80. Total bandwidth divided by 200 steps}{table.caption.52}{}}
+\newlabel{tab:bandwidth@cref}{{[table][5][]5}{[1][10][]10}{}{}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces \textbf  {Full comparison on 150$\times $150} (5 seeds, 40 targets, 300 steps).}}{10}{table.caption.53}\protected@file@percent }
+\newlabel{tab:full150}{{6}{10}{\textbf {Full comparison on 150$\times $150} (5 seeds, 40 targets, 300 steps)}{table.caption.53}{}}
+\newlabel{tab:full150@cref}{{[table][6][]6}{[1][10][]10}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {C.5}\hskip -1em.~Full 150$\times $150 Comparison}{10}{subsection.C.5}\protected@file@percent }
+\newlabel{sec:full150}{{C.5}{10}{\texorpdfstring {\hskip -1em.~}{}Full 150$\times $150 Comparison}{subsection.C.5}{}}
+\newlabel{sec:full150@cref}{{[subsection][5][3]C.5}{[1][10][]10}{}{}{}}
+\gdef \@abspage@last{10}

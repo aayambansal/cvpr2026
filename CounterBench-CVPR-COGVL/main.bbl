@@ -1,0 +1,167 @@
+\begin{thebibliography}{23}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Awal et~al.(2024)Awal, Ahmadi, Zhang, and Agrawal]{awal2024vismin}
+Rabiul Awal, Saba Ahmadi, Le Zhang, and Aishwarya Agrawal.
+\newblock {VisMin}: Visual minimal-change understanding.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, 2024.
+
+\bibitem[Bai et~al.(2025)]{bai2025qwen25vl}
+Shuai Bai et~al.
+\newblock {Qwen2.5-VL} technical report.
+\newblock \emph{arXiv preprint arXiv:2502.13923}, 2025.
+
+\bibitem[Fu et~al.(2024)Fu, Hu, Li, Feng, Wang, Lin, Roth, Smith, Ma, and
+  Krishna]{fu2024blink}
+Xingyu Fu, Yushi Hu, Bangzheng Li, Yu Feng, Haoyu Wang, Xudong Lin, Dan Roth,
+  Noah~A. Smith, Wei-Chiu Ma, and Ranjay Krishna.
+\newblock {BLINK}: Multimodal large language models can see but not perceive.
+\newblock In \emph{European Conference on Computer Vision (ECCV)}, 2024.
+
+\bibitem[Gavrikov et~al.(2025)Gavrikov, Lukasik, Jung, Geirhos,
+  et~al.]{gavrikov2025talk}
+Paul Gavrikov, Jovita Lukasik, Steffen Jung, Robert Geirhos, et~al.
+\newblock Can we talk models into seeing the world differently?
+\newblock \emph{International Conference on Learning Representations (ICLR)},
+  2025.
+
+\bibitem[{Gemini Team, Google}(2024)]{team2024gemini}
+{Gemini Team, Google}.
+\newblock Gemini: A family of highly capable multimodal models.
+\newblock \emph{arXiv preprint arXiv:2312.11805}, 2024.
+
+\bibitem[Gopnik et~al.(2004)Gopnik, Glymour, Sobel, Schulz, Kushnir, and
+  Danks]{gopnik2004causal}
+Alison Gopnik, Clark Glymour, David~M. Sobel, Laura~E. Schulz, Tamar Kushnir,
+  and David Danks.
+\newblock A theory of causal learning in children: Causal maps and bayes nets.
+\newblock \emph{Psychological Review}, 111\penalty0 (1):\penalty0 3--32, 2004.
+
+\bibitem[Hsieh et~al.(2023)Hsieh, Zhang, Ma, Kembhavi, and
+  Krishna]{hsieh2023sugarcrepe}
+Cheng-Yu Hsieh, Jieyu Zhang, Zixian Ma, Aniruddha Kembhavi, and Ranjay Krishna.
+\newblock {SugarCrepe}: Fixing hackable benchmarks for vision-language
+  compositionality.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, 2023.
+
+\bibitem[Huang et~al.(2024)Huang, Lin, Mirza, et~al.]{huang2024conme}
+Irene Huang, Wei Lin, M.~Jehanzeb Mirza, et~al.
+\newblock {ConMe}: Rethinking evaluation of compositional reasoning for modern
+  {VLMs}.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, 2024.
+
+\bibitem[Johnson et~al.(2017)Johnson, Hariharan, van~der Maaten, Fei-Fei,
+  Zitnick, and Girshick]{johnson2017clevr}
+Justin Johnson, Bharath Hariharan, Laurence van~der Maaten, Li Fei-Fei,
+  C.~Lawrence Zitnick, and Ross Girshick.
+\newblock {CLEVR}: A diagnostic dataset for compositional language and
+  elementary visual reasoning.
+\newblock In \emph{Proceedings of the IEEE/CVF Conference on Computer Vision
+  and Pattern Recognition (CVPR)}, 2017.
+
+\bibitem[Li et~al.(2024)Li, Lin, Peng, Nyandwi, Jiang, Ma, Khanuja, Krishna,
+  Neubig, and Ramanan]{li2024naturalbench}
+Baiqi Li, Zhiqiu Lin, Wenxuan Peng, Jean de~Dieu Nyandwi, Daniel Jiang, Zixian
+  Ma, Simran Khanuja, Ranjay Krishna, Graham Neubig, and Deva Ramanan.
+\newblock {NaturalBench}: Evaluating vision-language models on natural
+  adversarial samples.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, 2024.
+
+\bibitem[Li et~al.(2023)Li, Du, Zhou, Wang, Zhao, and Wen]{li2023pope}
+Yifan Li, Yifan Du, Kun Zhou, Jinpeng Wang, Wayne~Xin Zhao, and Ji-Rong Wen.
+\newblock Evaluating object hallucination in large vision-language models.
+\newblock In \emph{Proceedings of the Conference on Empirical Methods in
+  Natural Language Processing (EMNLP)}, 2023.
+
+\bibitem[Liu et~al.(2023)Liu, Emerson, and Collier]{liu2023vsr}
+Fangyu Liu, Guy Emerson, and Nigel Collier.
+\newblock Visual spatial reasoning.
+\newblock \emph{Transactions of the Association for Computational Linguistics
+  (TACL)}, 2023.
+
+\bibitem[Ma et~al.(2023)Ma, Hong, Gul, Gandhi, Gao, and Krishna]{ma2023crepe}
+Zixian Ma, Jerry Hong, Mustafa~Omer Gul, Mona Gandhi, Irena Gao, and Ranjay
+  Krishna.
+\newblock {CREPE}: Can vision-language foundation models reason
+  compositionally?
+\newblock In \emph{Proceedings of the IEEE/CVF Conference on Computer Vision
+  and Pattern Recognition (CVPR)}, 2023.
+
+\bibitem[Niu et~al.(2021)Niu, Tang, Zhang, Lu, Hua, and Wen]{niu2021cfvqa}
+Yulei Niu, Kaihua Tang, Hanwang Zhang, Zhiwu Lu, Xian-Sheng Hua, and Ji-Rong
+  Wen.
+\newblock Counterfactual {VQA}: A cause-effect look at language bias.
+\newblock In \emph{Proceedings of the IEEE/CVF Conference on Computer Vision
+  and Pattern Recognition (CVPR)}, 2021.
+
+\bibitem[OpenAI(2023)]{achiam2023gpt4}
+OpenAI.
+\newblock {GPT-4} technical report.
+\newblock In \emph{arXiv preprint arXiv:2303.08774}, 2023.
+
+\bibitem[Pearl(2009)]{pearl2009causality}
+Judea Pearl.
+\newblock Causality: Models, reasoning, and inference.
+\newblock 2009.
+
+\bibitem[Spelke and Kinzler(2007)]{spelke2007core}
+Elizabeth~S. Spelke and Katherine~D. Kinzler.
+\newblock Core knowledge.
+\newblock \emph{Developmental Science}, 10\penalty0 (1):\penalty0 89--96, 2007.
+
+\bibitem[Thrush et~al.(2022)Thrush, Jiang, Bartolo, Singh, Williams, Kiela, and
+  Ross]{thrush2022winoground}
+Tristan Thrush, Ryan Jiang, Max Bartolo, Amanpreet Singh, Adina Williams, Douwe
+  Kiela, and Candace Ross.
+\newblock Winoground: Probing vision and language models for visio-linguistic
+  compositionality.
+\newblock In \emph{Proceedings of the IEEE/CVF Conference on Computer Vision
+  and Pattern Recognition (CVPR)}, 2022.
+
+\bibitem[Tong et~al.(2024)Tong, Liu, Zhai, Ma, LeCun, and Xie]{tong2024mmvp}
+Shengbang Tong, Zhuang Liu, Yuexiang Zhai, Yi Ma, Yann LeCun, and Saining Xie.
+\newblock Eyes wide shut? exploring the visual shortcomings of multimodal
+  {LLMs}.
+\newblock In \emph{Proceedings of the IEEE/CVF Conference on Computer Vision
+  and Pattern Recognition (CVPR)}, 2024.
+
+\bibitem[Wang et~al.(2023)Wang, Lin, Li, Lin, Yang, Zhang, Liu, and
+  Wang]{wang2023eqben}
+Tan Wang, Kevin Lin, Linjie Li, Chung-Ching Lin, Zhengyuan Yang, Hanwang Zhang,
+  Zicheng Liu, and Lijuan Wang.
+\newblock Equivariant similarity for vision-language foundation models.
+\newblock In \emph{Proceedings of the IEEE/CVF International Conference on
+  Computer Vision (ICCV)}, 2023.
+
+\bibitem[Yue et~al.(2024)]{yue2024mmmu}
+Xiang Yue et~al.
+\newblock {MMMU}: A massive multi-discipline multimodal understanding and
+  reasoning benchmark for expert {AGI}.
+\newblock In \emph{Proceedings of the IEEE/CVF Conference on Computer Vision
+  and Pattern Recognition (CVPR)}, 2024.
+
+\bibitem[Yuksekgonul et~al.(2023)Yuksekgonul, Bianchi, Kalluri, Jurafsky, and
+  Zou]{yuksekgonul2023aro}
+Mert Yuksekgonul, Federico Bianchi, Pratyusha Kalluri, Dan Jurafsky, and James
+  Zou.
+\newblock When and why vision-language models behave like bags-of-words, and
+  what to do about it?
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2023.
+
+\bibitem[Zhang et~al.(2024)Zhang, Cai, Xie, and Lee]{zhang2024countercurate}
+Jianrui Zhang, Mu Cai, Tengyang Xie, and Yong~Jae Lee.
+\newblock {CounterCurate}: Enhancing physical and semantic visio-linguistic
+  compositional reasoning via counterfactual examples.
+\newblock In \emph{Findings of the Association for Computational Linguistics
+  (ACL)}, 2024.
+
+\end{thebibliography}

@@ -1,0 +1,42 @@
+% CogVL Workshop @ CVPR 2026 - Belief Revision Paper
+\documentclass[10pt,twocolumn,letterpaper]{article}
+
+\usepackage{cvpr}
+
+\input{preamble}
+
+\graphicspath{{figures/}{./figures/}{../figures/}}
+
+\definecolor{cvprblue}{rgb}{0.21,0.49,0.74}
+\usepackage[pagebackref,breaklinks,colorlinks,allcolors=cvprblue]{hyperref}
+
+\def\paperID{9}
+\def\confName{CVPR Workshop on Cognitive AI for Vision-Language Models (CogVL)}
+\def\confYear{2026}
+
+\title{Do Vision-Language Models Revise Beliefs or Just Rationalize?\\Evidence Update Prompting for Non-Monotonic Visual Reasoning}
+
+\author{%
+Aayam Bansal\quad Ishaan Gangwani\\
+Synthetic Sciences\\
+{\tt\small \{aayam, ishaan\}@syntheticsciences.ai}
+}
+
+\begin{document}
+\maketitle
+
+\input{sec/abstract}
+\input{sec/introduction}
+\input{sec/related}
+\input{sec/method}
+\input{sec/experiments}
+\input{sec/analysis}
+\input{sec/conclusion}
+
+{
+    \small
+    \bibliographystyle{ieeenat_fullname}
+    \bibliography{main}
+}
+
+\end{document}

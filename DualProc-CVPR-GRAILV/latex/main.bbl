@@ -1,0 +1,236 @@
+\begin{thebibliography}{29}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Anthony et~al.(2017)Anthony, Tian, and Barber]{anthony2017thinking}
+Thomas Anthony, Zheng Tian, and David Barber.
+\newblock Thinking fast and slow with deep learning and tree search.
+\newblock In \emph{Advances in Neural Information Processing Systems}, 2017.
+\newblock arXiv:1705.08439.
+
+\bibitem[{Anthropic}(2024)]{anthropic2024claude}
+{Anthropic}.
+\newblock The {Claude} 3 model family: {Opus}, {Sonnet}, {Haiku}.
+\newblock \emph{Anthropic Technical Report}, 2024.
+
+\bibitem[Bitton et~al.(2023)Bitton, Bansal, Hessel, Shao, Zhu, Awadalla,
+  Gardner, Taori, and Schramowski]{bitton2023breaking}
+Yonatan Bitton, Hritik Bansal, Jack Hessel, Rulin Shao, Wanrong Zhu, Anas
+  Awadalla, Josh Gardner, Rohan Taori, and Patrick Schramowski.
+\newblock Breaking common sense: {WHOOPS}! a vision-and-language benchmark of
+  synthetic and compositional images.
+\newblock \emph{arXiv preprint arXiv:2303.07274}, 2023.
+
+\bibitem[Chen et~al.(2019)Chen, Bai, Zhao, Ament, Gregoire, and
+  Gomes]{chen2019deep}
+Di Chen, Yiwei Bai, Wenting Zhao, Sebastian Ament, John~M. Gregoire, and
+  Carla~P. Gomes.
+\newblock Deep reasoning networks: Thinking fast and slow.
+\newblock \emph{arXiv preprint arXiv:1906.00855}, 2019.
+
+\bibitem[Conway-Smith and West(2022)]{conwaysmith2022system}
+Brendan Conway-Smith and Robert~L. West.
+\newblock {System-1} and {System-2} realized within the common model of
+  cognition.
+\newblock In \emph{Proceedings of the AAAI 2022 Fall Symposium: Thinking Fast
+  \& Slow and Other Cognitive Theories in AI}, 2022.
+\newblock arXiv:2305.09091.
+
+\bibitem[{Google DeepMind}(2024)]{team2024gemini}
+{Google DeepMind}.
+\newblock Gemini 1.5: Unlocking multimodal understanding across millions of
+  tokens of context.
+\newblock \emph{arXiv preprint arXiv:2403.05530}, 2024.
+
+\bibitem[Groot and Valdenegro-Toro(2024)]{groot2024overconfidence}
+Tobias Groot and Matias Valdenegro-Toro.
+\newblock Overconfidence is key: Verbalized uncertainty evaluation in large
+  language and vision-language models.
+\newblock In \emph{Proceedings of the 4th Workshop on Trustworthy Natural
+  Language Processing (TrustNLP 2024)}, pages 145--171. Association for
+  Computational Linguistics, 2024.
+\newblock arXiv:2405.02917.
+
+\bibitem[Guan et~al.(2024)Guan, Liu, Wu, Xian, Li, Liu, Wang, Chen, Huang,
+  Yacoob, Manocha, and Zhou]{guan2024hallusionbench}
+Tianrui Guan, Fuxiao Liu, Xiyang Wu, Ruiqi Xian, Zongxia Li, Xiaoyu Liu, Xijun
+  Wang, Lichang Chen, Furong Huang, Yaser Yacoob, Dinesh Manocha, and Tianyi
+  Zhou.
+\newblock {HallusionBench}: An advanced diagnostic suite for entangled language
+  hallucination and visual illusion in large vision-language models.
+\newblock In \emph{Proceedings of the IEEE/CVF Conference on Computer Vision
+  and Pattern Recognition (CVPR)}, 2024.
+\newblock arXiv:2310.14566.
+
+\bibitem[Guo et~al.(2017)Guo, Pleiss, Sun, and Weinberger]{guo2017calibration}
+Chuan Guo, Geoff Pleiss, Yu Sun, and Kilian~Q. Weinberger.
+\newblock On calibration of modern neural networks.
+\newblock In \emph{Proceedings of the 34th International Conference on Machine
+  Learning (ICML)}, pages 1321--1330, 2017.
+\newblock arXiv:1706.04599.
+
+\bibitem[Kahneman(2011)]{kahneman2011thinking}
+Daniel Kahneman.
+\newblock \emph{Thinking, Fast and Slow}.
+\newblock Farrar, Straus and Giroux, New York, 2011.
+
+\bibitem[Kamruzzaman and Kim(2024)]{kamruzzaman2024prompting}
+Mahammed Kamruzzaman and Gene~Louis Kim.
+\newblock Prompting techniques for reducing social bias in {LLMs} through
+  {System 1} and {System 2} cognitive processes.
+\newblock \emph{arXiv preprint arXiv:2404.17218}, 2024.
+\newblock Accepted at RANLP 2025.
+
+\bibitem[Kojima et~al.(2022)Kojima, Gu, Reid, Matsuo, and
+  Iwasawa]{kojima2022large}
+Takeshi Kojima, Shixiang~Shane Gu, Machel Reid, Yutaka Matsuo, and Yusuke
+  Iwasawa.
+\newblock Large language models are zero-shot reasoners.
+\newblock In \emph{Advances in Neural Information Processing Systems}, 2022.
+\newblock arXiv:2205.11916.
+
+\bibitem[Kostumov et~al.(2024)Kostumov, Nutfullin, Pilipenko, and
+  Ilyushin]{kostumov2024uncertainty}
+Vasily Kostumov, Bulat Nutfullin, Oleg Pilipenko, and Eugene Ilyushin.
+\newblock Uncertainty-aware evaluation for vision-language models.
+\newblock \emph{arXiv preprint arXiv:2402.14418}, 2024.
+
+\bibitem[Liu et~al.(2023)Liu, Li, Wu, and Lee]{liu2023visual}
+Haotian Liu, Chunyuan Li, Qingyang Wu, and Yong~Jae Lee.
+\newblock Visual instruction tuning.
+\newblock In \emph{Advances in Neural Information Processing Systems}, 2023.
+\newblock arXiv:2304.08485.
+
+\bibitem[Madaan et~al.(2023)Madaan, Tandon, Gupta, Hallinan, Gao, Wiegreffe,
+  Alon, Dziri, Prabhumoye, Yang, Gupta, Majumder, Hermann, Welleck,
+  Yazdanbakhsh, and Clark]{madaan2023selfrefine}
+Aman Madaan, Niket Tandon, Prakhar Gupta, Skyler Hallinan, Luyu Gao, Sarah
+  Wiegreffe, Uri Alon, Nouha Dziri, Shrimai Prabhumoye, Yiming Yang, Shashank
+  Gupta, Bodhisattwa~Prasad Majumder, Katherine Hermann, Sean Welleck, Amir
+  Yazdanbakhsh, and Peter Clark.
+\newblock Self-refine: Iterative refinement with self-feedback.
+\newblock \emph{Advances in Neural Information Processing Systems}, 36, 2023.
+\newblock arXiv:2303.17651.
+
+\bibitem[{OpenAI}(2024)]{openai2024gpt4o}
+{OpenAI}.
+\newblock {GPT-4o} system card.
+\newblock \emph{OpenAI Technical Report}, 2024.
+
+\bibitem[Qin et~al.(2024)Qin, Yang, Hu, Han, Li, Han, Moens, and
+  Yu]{qin2024beyond}
+Bosheng Qin, Linyi Yang, Zhiyuan Hu, Tianle Han, Lei Li, Jiawei Han,
+  Marie-Francine Moens, and Philip~S. Yu.
+\newblock Beyond chain-of-thought: A survey of chain-of-{X} paradigms for
+  {LLMs}.
+\newblock \emph{arXiv preprint arXiv:2404.15676}, 2024.
+
+\bibitem[Schwenk et~al.(2022)Schwenk, Khandelwal, Clark, Marino, and
+  Mottaghi]{schwenk2022okvqa}
+Dustin Schwenk, Apoorv Khandelwal, Christopher Clark, Kenneth Marino, and
+  Roozbeh Mottaghi.
+\newblock {A-OKVQA}: A benchmark for visual question answering using world
+  knowledge.
+\newblock \emph{arXiv preprint arXiv:2206.01718}, 2022.
+
+\bibitem[Shinn et~al.(2023)Shinn, Cassano, Gopinath, Shakhnarovich, Labash, and
+  Kambhampati]{shinn2023reflexion}
+Noah Shinn, Federico Cassano, Ashwin Gopinath, Karthik Shakhnarovich,
+  Shunyu~Yao Labash, and Subbarao Kambhampati.
+\newblock Reflexion: Language agents with verbal reinforcement learning.
+\newblock In \emph{Advances in Neural Information Processing Systems}, 2023.
+\newblock arXiv:2303.11366.
+
+\bibitem[Tu et~al.(2024)Tu, Deng, Campbell, Gould, and Gedeon]{tu2024empirical}
+Weijie Tu, Weijian Deng, Dylan Campbell, Stephen Gould, and Tom Gedeon.
+\newblock An empirical study into what matters for calibrating vision-language
+  models.
+\newblock In \emph{Proceedings of the 41st International Conference on Machine
+  Learning (ICML)}, 2024.
+\newblock arXiv:2402.07417.
+
+\bibitem[Wang et~al.(2023)Wang, Wei, Schuurmans, Le, Chi, Narang, Chowdhery,
+  and Zhou]{wang2023selfconsistency}
+Xuezhi Wang, Jason Wei, Dale Schuurmans, Quoc Le, Ed Chi, Sharan Narang,
+  Aakanksha Chowdhery, and Denny Zhou.
+\newblock Self-consistency improves chain of thought reasoning in language
+  models.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2023.
+\newblock arXiv:2203.11171.
+
+\bibitem[Wang and Zhao(2024)]{wang2024metacognitive}
+Yuqing Wang and Yun Zhao.
+\newblock Metacognitive prompting improves understanding in large language
+  models.
+\newblock In \emph{Proceedings of the 2024 Conference of the North American
+  Chapter of the Association for Computational Linguistics: Human Language
+  Technologies (Volume 1: Long Papers)}, pages 1205--1221. Association for
+  Computational Linguistics, 2024.
+\newblock arXiv:2308.05342.
+
+\bibitem[Wei et~al.(2022)Wei, Wang, Schuurmans, Bosma, Ichter, Xia, Chi, Le,
+  and Zhou]{wei2022chain}
+Jason Wei, Xuezhi Wang, Dale Schuurmans, Maarten Bosma, Brian Ichter, Fei Xia,
+  Ed Chi, Quoc Le, and Denny Zhou.
+\newblock Chain-of-thought prompting elicits reasoning in large language
+  models.
+\newblock In \emph{Advances in Neural Information Processing Systems}, pages
+  24824--24837, 2022.
+\newblock arXiv:2201.11903.
+
+\bibitem[Xuan et~al.(2025)Xuan, Zeng, Qi, Wang, and Yokoya]{xuan2025seeing}
+Weihao Xuan, Qingcheng Zeng, Heli Qi, Junjue Wang, and Naoto Yokoya.
+\newblock Seeing is believing, but how much? a comprehensive analysis of
+  verbalized calibration in vision-language models.
+\newblock \emph{arXiv preprint arXiv:2505.20236}, 2025.
+
+\bibitem[Yao et~al.(2023)Yao, Yu, Zhao, Shafran, Griffiths, Cao, and
+  Narasimhan]{yao2023tree}
+Shunyu Yao, Dian Yu, Jeffrey Zhao, Izhak Shafran, Thomas~L. Griffiths, Yuan
+  Cao, and Karthik Narasimhan.
+\newblock Tree of thoughts: Deliberate problem solving with large language
+  models.
+\newblock In \emph{Advances in Neural Information Processing Systems}, 2023.
+\newblock arXiv:2305.10601.
+
+\bibitem[Yin et~al.(2024)Yin, Fu, Zhao, Xu, Wang, Sui, Shen, Li, Sun, and
+  Chen]{yin2024woodpecker}
+Shukang Yin, Chaoyou Fu, Sirui Zhao, Tong Xu, Hao Wang, Dianbo Sui, Yunhang
+  Shen, Ke Li, Xing Sun, and Enhong Chen.
+\newblock Woodpecker: Hallucination correction for multimodal large language
+  models.
+\newblock In \emph{Science China Information Sciences}, 2024.
+\newblock arXiv:2310.16045.
+
+\bibitem[Yue et~al.(2024)Yue, Ni, Zhang, Zheng, et~al.]{yue2024mmmu}
+Xiang Yue, Yuansheng Ni, Kai Zhang, Tianyu Zheng, et~al.
+\newblock {MMMU}: A massive multi-discipline multimodal understanding and
+  reasoning benchmark for expert {AGI}.
+\newblock In \emph{Proceedings of the IEEE/CVF Conference on Computer Vision
+  and Pattern Recognition (CVPR)}, 2024.
+\newblock arXiv:2311.16502.
+
+\bibitem[Zhang et~al.(2025)Zhang, Wang, Zhang, Li, Song, Li, Qiu, Cao, Cai,
+  Yao, Zhang, Wang, and Wen]{zhang2025leveraging}
+Shao Zhang, Xihuai Wang, Wenhao Zhang, Chaoran Li, Junru Song, Tingyu Li, Lin
+  Qiu, Xuezhi Cao, Xunliang Cai, Wen Yao, Weinan Zhang, Xinbing Wang, and Ying
+  Wen.
+\newblock Leveraging dual process theory in language agent framework for
+  real-time simultaneous human-{AI} collaboration.
+\newblock \emph{arXiv preprint arXiv:2502.11882}, 2025.
+\newblock Accepted at ACL 2025.
+
+\bibitem[Zhang et~al.(2023)Zhang, Li, Cui, Cai, Liu, Fu, Huang, Zhao, Zhang,
+  Chen, Wang, Luu, Bi, Shi, and Shi]{zhang2023hallucination_survey}
+Yue Zhang, Yafu Li, Leyang Cui, Deng Cai, Lemao Liu, Tingchen Fu, Xinting
+  Huang, Enbo Zhao, Yu Zhang, Yulong Chen, Longyue Wang, Anh~Tuan Luu, Wei Bi,
+  Freda Shi, and Shuming Shi.
+\newblock Siren's song in the {AI} ocean: A survey on hallucination in large
+  language models.
+\newblock \emph{arXiv preprint arXiv:2309.01219}, 2023.
+
+\end{thebibliography}

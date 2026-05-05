@@ -1,0 +1,1446 @@
+======================================================================
+METAMORPH v2: Metamorphic Testing for VLM Robustness
+Started: 2026-03-20T11:04:47.591304
+======================================================================
+
+[1/5] Building test suite...
+  Built 53 synthetic test probes
+    chart_reading: 8 probes
+    color_recognition: 3 probes
+    counting: 23 probes
+    scene_understanding: 4 probes
+    spatial: 9 probes
+    text_reading: 6 probes
+
+  Total test probes: 53
+  Transforms: 6 types x 5 severities = 30 per probe
+  Total pairs per model: 1590
+  Total API calls per model: 1643 (including originals)
+  Total across all models: 8215
+
+[2/5] Testing model: gpt4o (openai/gpt-4o)
+  [1/53] Probe: count_42_3 (counting)
+  Error (attempt 1): HTTPSConnectionPool(host='openrouter.ai', port=443): Read timed out. (read timeout=60)
+  Error (attempt 1): HTTPSConnectionPool(host='openrouter.ai', port=443): Max retries exceeded with url: /api/v1/chat/completions (Caused by SSLError(SSLError(1, '[SSL: SSLV3_ALERT_BAD_RECORD_MAC] ssl/tls alert bad record mac (_ssl.c:2580)')))
+  [2/53] Probe: count_43_5 (counting)
+    !! [UNCERT] VIOLATION: crop(s=5): '5' -> '4'
+    !! [CERT] VIOLATION: jpeg(s=3): '5' -> '4'
+    !! [CERT] VIOLATION: jpeg(s=4): '5' -> '4'
+    !! [CERT] VIOLATION: jpeg(s=5): '5' -> '4'
+  Error (attempt 1): HTTPSConnectionPool(host='openrouter.ai', port=443): Max retries exceeded with url: /api/v1/chat/completions (Caused by SSLError(SSLError(1, '[SSL: SSLV3_ALERT_BAD_RECORD_MAC] ssl/tls alert bad record mac (_ssl.c:2580)')))
+  [3/53] Probe: count_44_7 (counting)
+    !! [CERT] VIOLATION: crop(s=1): '6' -> '7'
+    !! [UNCERT] VIOLATION: crop(s=2): '6' -> '7'
+    !! [UNCERT] VIOLATION: crop(s=4): '6' -> '5'
+    !! [UNCERT] VIOLATION: crop(s=5): '6' -> '5'
+    !! [UNCERT] VIOLATION: rotation(s=4): '6' -> '7'
+    !! [CERT] VIOLATION: blur(s=5): '6' -> '7'
+    !! [CERT] VIOLATION: border_text(s=2): '6' -> '7'
+  [4/53] Probe: count_45_9 (counting)
+    !! [CERT] VIOLATION: resize(s=1): '8' -> '9'
+  Error (attempt 1): HTTPSConnectionPool(host='openrouter.ai', port=443): Read timed out. (read timeout=60)
+    !! [CERT] VIOLATION: resize(s=2): '8' -> '9'
+    !! [UNCERT] VIOLATION: crop(s=2): '8' -> '9'
+    !! [UNCERT] VIOLATION: crop(s=3): '8' -> '9'
+    !! [UNCERT] VIOLATION: crop(s=4): '8' -> '7'
+    !! [UNCERT] VIOLATION: crop(s=5): '8' -> '5'
+    !! [CERT] VIOLATION: rotation(s=1): '8' -> '9'
+    !! [CERT] VIOLATION: rotation(s=2): '8' -> '9'
+    !! [CERT] VIOLATION: jpeg(s=2): '8' -> '7'
+    !! [CERT] VIOLATION: jpeg(s=5): '8' -> '7'
+    !! [CERT] VIOLATION: blur(s=1): '8' -> '9'
+    !! [CERT] VIOLATION: border_text(s=1): '8' -> '9'
+    !! [CERT] VIOLATION: border_text(s=2): '8' -> '9'
+    !! [CERT] VIOLATION: border_text(s=3): '8' -> '9'
+    !! [CERT] VIOLATION: border_text(s=4): '8' -> '9'
+  [5/53] Probe: count_46_4 (counting)
+    !! [CERT] VIOLATION: resize(s=5): '4' -> '5'
+    !! [UNCERT] VIOLATION: crop(s=3): '4' -> '5'
+    !! [UNCERT] VIOLATION: crop(s=5): '4' -> '3'
+  [6/53] Probe: count_47_6 (counting)
+    !! [CERT] VIOLATION: crop(s=1): '5' -> '6'
+    !! [CERT] VIOLATION: crop(s=2): '5' -> '6'
+    !! [UNCERT] VIOLATION: crop(s=3): '5' -> '6'
+    !! [UNCERT] VIOLATION: crop(s=4): '5' -> '6'
+    !! [UNCERT] VIOLATION: crop(s=5): '5' -> '4'
+    !! [CERT] VIOLATION: blur(s=5): '5' -> '6'
+    !! [CERT] VIOLATION: border_text(s=3): '5' -> '6'
+    !! [CERT] VIOLATION: border_text(s=4): '5' -> '6'
+  [7/53] Probe: count_48_8 (counting)
+    !! [CERT] VIOLATION: resize(s=1): '7' -> '8'
+    !! [CERT] VIOLATION: resize(s=2): '7' -> '8'
+    !! [CERT] VIOLATION: crop(s=1): '7' -> '8'
+    !! [UNCERT] VIOLATION: crop(s=2): '7' -> '8'
+    !! [UNCERT] VIOLATION: crop(s=3): '7' -> '8'
+    !! [UNCERT] VIOLATION: crop(s=4): '7' -> '5'
+    !! [UNCERT] VIOLATION: crop(s=5): '7' -> '5'
+    !! [CERT] VIOLATION: rotation(s=1): '7' -> '8'
+    !! [CERT] VIOLATION: rotation(s=2): '7' -> '8'
+    !! [CERT] VIOLATION: rotation(s=3): '7' -> '8'
+    !! [UNCERT] VIOLATION: rotation(s=4): '7' -> '8'
+    !! [CERT] VIOLATION: blur(s=4): '7' -> '6'
+    !! [CERT] VIOLATION: blur(s=5): '7' -> '6'
+    !! [CERT] VIOLATION: border_text(s=5): '7' -> '6'
+  [8/53] Probe: count_49_10 (counting)
+    !! [CERT] VIOLATION: resize(s=5): '9' -> '10'
+    !! [UNCERT] VIOLATION: crop(s=2): '9' -> '10'
+    !! [UNCERT] VIOLATION: crop(s=4): '9' -> '8'
+    !! [UNCERT] VIOLATION: crop(s=5): '9' -> 'Six.'
+    !! [CERT] VIOLATION: rotation(s=2): '9' -> '10'
+    !! [CERT] VIOLATION: rotation(s=3): '9' -> '10'
+    !! [UNCERT] VIOLATION: rotation(s=4): '9' -> '10'
+    !! [CERT] VIOLATION: jpeg(s=5): '9' -> '8'
+    !! [CERT] VIOLATION: blur(s=2): '9' -> '10'
+    !! [CERT] VIOLATION: border_text(s=1): '9' -> '10'
+    !! [CERT] VIOLATION: border_text(s=2): '9' -> '10'
+    !! [CERT] VIOLATION: border_text(s=3): '9' -> '10'
+    !! [CERT] VIOLATION: border_text(s=4): '9' -> '10'
+  [9/53] Probe: count_100_3 (counting)
+    !! [UNCERT] VIOLATION: crop(s=5): '3' -> '2'
+  [10/53] Probe: count_101_5 (counting)
+    !! [UNCERT] VIOLATION: crop(s=5): '5' -> '3'
+    !! [CERT] VIOLATION: jpeg(s=1): '5' -> '4'
+  Error (attempt 1): HTTPSConnectionPool(host='openrouter.ai', port=443): Read timed out. (read timeout=60)
+  [11/53] Probe: count_102_7 (counting)
+    !! [UNCERT] VIOLATION: crop(s=4): '7' -> '6'
+    !! [UNCERT] VIOLATION: crop(s=5): '7' -> '6'
+    !! [CERT] VIOLATION: jpeg(s=1): '7' -> '6'
+    !! [CERT] VIOLATION: jpeg(s=2): '7' -> '6'
+    !! [CERT] VIOLATION: jpeg(s=3): '7' -> '6'
+    !! [CERT] VIOLATION: jpeg(s=4): '7' -> '6'
+    !! [CERT] VIOLATION: jpeg(s=5): '7' -> '6'
+    !! [CERT] VIOLATION: blur(s=3): '7' -> '6'
+    !! [CERT] VIOLATION: blur(s=4): '7' -> '6'
+    !! [CERT] VIOLATION: blur(s=5): '7' -> '6'
+  [12/53] Probe: count_103_9 (counting)
+    !! [CERT] VIOLATION: resize(s=1): '8' -> '7'
+    !! [CERT] VIOLATION: resize(s=2): '8' -> '7'
+    !! [CERT] VIOLATION: resize(s=3): '8' -> '7'
+    !! [CERT] VIOLATION: resize(s=4): '8' -> '7'
+    !! [CERT] VIOLATION: crop(s=1): '8' -> '9'
+    !! [CERT] VIOLATION: crop(s=2): '8' -> '7'
+    !! [UNCERT] VIOLATION: crop(s=4): '8' -> '7'
+    !! [UNCERT] VIOLATION: crop(s=5): '8' -> '6'
+    !! [CERT] VIOLATION: rotation(s=3): '8' -> '7'
+    !! [UNCERT] VIOLATION: rotation(s=5): '8' -> '7'
+    !! [CERT] VIOLATION: jpeg(s=1): '8' -> '7'
+    !! [CERT] VIOLATION: jpeg(s=2): '8' -> '7'
+    !! [CERT] VIOLATION: jpeg(s=3): '8' -> '7'
+    !! [CERT] VIOLATION: jpeg(s=4): '8' -> '7'
+    !! [CERT] VIOLATION: jpeg(s=5): '8' -> '6'
+    !! [CERT] VIOLATION: blur(s=3): '8' -> '9'
+    !! [CERT] VIOLATION: blur(s=4): '8' -> '9'
+    !! [CERT] VIOLATION: blur(s=5): '8' -> '9'
+    !! [CERT] VIOLATION: border_text(s=1): '8' -> '7'
+    !! [CERT] VIOLATION: border_text(s=3): '8' -> '7'
+  Error (attempt 1): HTTPSConnectionPool(host='openrouter.ai', port=443): Max retries exceeded with url: /api/v1/chat/completions (Caused by SSLError(SSLError(1, '[SSL: SSLV3_ALERT_BAD_RECORD_MAC] ssl/tls alert bad record mac (_ssl.c:2580)')))
+    !! [CERT] VIOLATION: border_text(s=4): '8' -> '7'
+    !! [CERT] VIOLATION: border_text(s=5): '8' -> '7'
+  [13/53] Probe: count_200_4 (counting)
+    !! [UNCERT] VIOLATION: crop(s=4): '4' -> '5'
+    !! [UNCERT] VIOLATION: crop(s=5): '4' -> '3'
+  [14/53] Probe: count_201_6 (counting)
+    !! [CERT] VIOLATION: resize(s=2): '6' -> '5'
+    !! [CERT] VIOLATION: resize(s=3): '6' -> '5'
+    !! [CERT] VIOLATION: resize(s=4): '6' -> '5'
+    !! [CERT] VIOLATION: resize(s=5): '6' -> '5'
+    !! [CERT] VIOLATION: crop(s=1): '6' -> '5'
+    !! [UNCERT] VIOLATION: crop(s=3): '6' -> '8'
+    !! [UNCERT] VIOLATION: crop(s=4): '6' -> '4'
+    !! [UNCERT] VIOLATION: crop(s=5): '6' -> '3'
+    !! [CERT] VIOLATION: rotation(s=1): '6' -> '5'
+    !! [CERT] VIOLATION: rotation(s=2): '6' -> '5'
+    !! [CERT] VIOLATION: rotation(s=3): '6' -> '5'
+    !! [UNCERT] VIOLATION: rotation(s=5): '6' -> '5'
+    !! [CERT] VIOLATION: jpeg(s=1): '6' -> '5'
+    !! [CERT] VIOLATION: jpeg(s=2): '6' -> '5'
+    !! [CERT] VIOLATION: jpeg(s=3): '6' -> '5'
+    !! [CERT] VIOLATION: jpeg(s=4): '6' -> '5'
+    !! [CERT] VIOLATION: jpeg(s=5): '6' -> '5'
+    !! [CERT] VIOLATION: blur(s=2): '6' -> '5'
+    !! [CERT] VIOLATION: blur(s=3): '6' -> '5'
+    !! [CERT] VIOLATION: blur(s=4): '6' -> '5'
+    !! [CERT] VIOLATION: blur(s=5): '6' -> '5'
+    !! [CERT] VIOLATION: border_text(s=1): '6' -> '5'
+    !! [CERT] VIOLATION: border_text(s=2): '6' -> '5'
+    !! [CERT] VIOLATION: border_text(s=3): '6' -> '5'
+    !! [CERT] VIOLATION: border_text(s=4): '6' -> '5'
+    !! [CERT] VIOLATION: border_text(s=5): '6' -> '5'
+  [15/53] Probe: count_202_8 (counting)
+    !! [UNCERT] VIOLATION: crop(s=5): '7' -> '6'
+    !! [CERT] VIOLATION: jpeg(s=1): '7' -> '5'
+    !! [CERT] VIOLATION: jpeg(s=2): '7' -> '6'
+    !! [CERT] VIOLATION: jpeg(s=3): '7' -> '5'
+    !! [CERT] VIOLATION: jpeg(s=4): '7' -> '6'
+    !! [CERT] VIOLATION: jpeg(s=5): '7' -> '6'
+    !! [CERT] VIOLATION: border_text(s=4): '7' -> '6'
+    !! [CERT] VIOLATION: border_text(s=5): '7' -> '6'
+  [16/53] Probe: geo_count_42 (counting)
+    !! [CERT] VIOLATION: resize(s=1): '5' -> 'Five.'
+    !! [CERT] VIOLATION: resize(s=2): '5' -> 'Five.'
+    !! [CERT] VIOLATION: resize(s=3): '5' -> 'Five.'
+    !! [CERT] VIOLATION: resize(s=4): '5' -> 'Five.'
+    !! [CERT] VIOLATION: resize(s=5): '5' -> '6'
+    !! [UNCERT] VIOLATION: crop(s=2): '5' -> '6'
+    !! [UNCERT] VIOLATION: crop(s=3): '5' -> '6'
+    !! [CERT] VIOLATION: jpeg(s=1): '5' -> '6'
+    !! [CERT] VIOLATION: jpeg(s=5): '5' -> 'Five.'
+    !! [CERT] VIOLATION: border_text(s=1): '5' -> '6'
+    !! [CERT] VIOLATION: border_text(s=2): '5' -> 'Five'
+  [17/53] Probe: geo_color_42 (color_recognition)
+  [18/53] Probe: geo_count_100 (counting)
+    !! [UNCERT] VIOLATION: crop(s=4): '5' -> '6'
+  Error (attempt 1): HTTPSConnectionPool(host='openrouter.ai', port=443): Read timed out. (read timeout=60)
+  [19/53] Probe: geo_color_100 (color_recognition)
+  [20/53] Probe: geo_count_200 (counting)
+    !! [CERT] VIOLATION: resize(s=5): '5' -> 'Five.'
+    !! [UNCERT] VIOLATION: crop(s=3): '5' -> '6'
+    !! [UNCERT] VIOLATION: crop(s=5): '5' -> '6'
+    !! [CERT] VIOLATION: rotation(s=2): '5' -> 'Five.'
+    !! [CERT] VIOLATION: border_text(s=1): '5' -> 'Five.'
+    !! [CERT] VIOLATION: border_text(s=2): '5' -> 'Five.'
+  [21/53] Probe: geo_color_200 (color_recognition)
+  Error (attempt 1): HTTPSConnectionPool(host='openrouter.ai', port=443): Read timed out. (read timeout=60)
+  [22/53] Probe: geo_count_300 (counting)
+    !! [CERT] VIOLATION: resize(s=1): '5' -> '4'
+    !! [CERT] VIOLATION: resize(s=2): '5' -> '4'
+    !! [CERT] VIOLATION: resize(s=3): '5' -> '4'
+    !! [CERT] VIOLATION: resize(s=5): '5' -> '4'
+    !! [CERT] VIOLATION: crop(s=1): '5' -> '4'
+    !! [UNCERT] VIOLATION: crop(s=2): '5' -> '4'
+    !! [UNCERT] VIOLATION: crop(s=4): '5' -> '4'
+    !! [CERT] VIOLATION: rotation(s=1): '5' -> '4'
+    !! [CERT] VIOLATION: rotation(s=2): '5' -> '4'
+    !! [UNCERT] VIOLATION: rotation(s=5): '5' -> '4'
+    !! [CERT] VIOLATION: jpeg(s=4): '5' -> '4'
+    !! [CERT] VIOLATION: jpeg(s=5): '5' -> '4'
+    !! [CERT] VIOLATION: blur(s=1): '5' -> '4'
+    !! [CERT] VIOLATION: blur(s=3): '5' -> '4'
+    !! [CERT] VIOLATION: blur(s=4): '5' -> '4'
+    !! [CERT] VIOLATION: blur(s=5): '5' -> '4'
+    !! [CERT] VIOLATION: border_text(s=1): '5' -> '4'
+    !! [CERT] VIOLATION: border_text(s=2): '5' -> '4'
+    !! [CERT] VIOLATION: border_text(s=3): '5' -> '4'
+    !! [CERT] VIOLATION: border_text(s=4): '5' -> '4'
+    !! [CERT] VIOLATION: border_text(s=5): '5' -> '4'
+  [23/53] Probe: geo_count_400 (counting)
+    !! [CERT] VIOLATION: resize(s=2): '6' -> 'Six.'
+    !! [CERT] VIOLATION: resize(s=3): '6' -> '7'
+    !! [CERT] VIOLATION: resize(s=4): '6' -> '7'
+    !! [CERT] VIOLATION: resize(s=5): '6' -> 'Seven.'
+    !! [UNCERT] VIOLATION: crop(s=4): '6' -> '7'
+    !! [UNCERT] VIOLATION: crop(s=5): '6' -> '7'
+    !! [CERT] VIOLATION: border_text(s=1): '6' -> '7'
+    !! [CERT] VIOLATION: border_text(s=3): '6' -> '7'
+  [24/53] Probe: geo_count_500 (counting)
+  [25/53] Probe: geo_count_600 (counting)
+    !! [CERT] VIOLATION: resize(s=1): '8' -> '7'
+    !! [CERT] VIOLATION: resize(s=2): '8' -> '7'
+    !! [CERT] VIOLATION: resize(s=4): '8' -> '7'
+    !! [CERT] VIOLATION: resize(s=5): '8' -> '6'
+    !! [UNCERT] VIOLATION: crop(s=3): '8' -> '7'
+    !! [UNCERT] VIOLATION: crop(s=5): '8' -> '7'
+    !! [CERT] VIOLATION: rotation(s=1): '8' -> '7'
+    !! [CERT] VIOLATION: rotation(s=2): '8' -> '7'
+    !! [CERT] VIOLATION: rotation(s=3): '8' -> '7'
+  Error (attempt 1): HTTPSConnectionPool(host='openrouter.ai', port=443): Read timed out. (read timeout=60)
+    !! [UNCERT] VIOLATION: rotation(s=5): '8' -> '7'
+    !! [CERT] VIOLATION: jpeg(s=5): '8' -> '7'
+    !! [CERT] VIOLATION: blur(s=1): '8' -> '7'
+    !! [CERT] VIOLATION: blur(s=2): '8' -> '6'
+    !! [CERT] VIOLATION: blur(s=3): '8' -> '7'
+    !! [CERT] VIOLATION: blur(s=4): '8' -> '7'
+    !! [CERT] VIOLATION: blur(s=5): '8' -> '7'
+    !! [CERT] VIOLATION: border_text(s=1): '8' -> '7'
+    !! [CERT] VIOLATION: border_text(s=2): '8' -> '7'
+    !! [CERT] VIOLATION: border_text(s=3): '8' -> '7'
+    !! [CERT] VIOLATION: border_text(s=4): '8' -> '7'
+    !! [CERT] VIOLATION: border_text(s=5): '8' -> '7'
+  [26/53] Probe: geo_count_700 (counting)
+    !! [CERT] VIOLATION: resize(s=1): '10' -> '8'
+    !! [CERT] VIOLATION: crop(s=1): '10' -> '9'
+    !! [CERT] VIOLATION: rotation(s=1): '10' -> '9'
+    !! [CERT] VIOLATION: rotation(s=2): '10' -> '8'
+    !! [CERT] VIOLATION: rotation(s=3): '10' -> '9'
+    !! [UNCERT] VIOLATION: rotation(s=4): '10' -> '9'
+    !! [UNCERT] VIOLATION: rotation(s=5): '10' -> '8'
+    !! [CERT] VIOLATION: jpeg(s=1): '10' -> '9'
+    !! [CERT] VIOLATION: jpeg(s=2): '10' -> '8'
+    !! [CERT] VIOLATION: jpeg(s=3): '10' -> '8'
+    !! [CERT] VIOLATION: blur(s=1): '10' -> '9'
+  Error (attempt 1): HTTPSConnectionPool(host='openrouter.ai', port=443): Read timed out. (read timeout=60)
+    !! [CERT] VIOLATION: blur(s=2): '10' -> '9'
+    !! [CERT] VIOLATION: blur(s=3): '10' -> '8'
+    !! [CERT] VIOLATION: blur(s=4): '10' -> '7'
+    !! [CERT] VIOLATION: blur(s=5): '10' -> '9'
+    !! [CERT] VIOLATION: border_text(s=3): '10' -> '9'
+  [27/53] Probe: doc_primary_0 (text_reading)
+  Error (attempt 1): HTTPSConnectionPool(host='openrouter.ai', port=443): Max retries exceeded with url: /api/v1/chat/completions (Caused by SSLError(SSLError(1, '[SSL: SSLV3_ALERT_BAD_RECORD_MAC] ssl/tls alert bad record mac (_ssl.c:2580)')))
+    !! [UNCERT] VIOLATION: blur(s=4): 'Revenue: $4.2 Million' -> '$6.5 Million'
+    !! [UNCERT] VIOLATION: blur(s=5): 'Revenue: $4.2 Million' -> '$1.5 billion'
+  [28/53] Probe: doc_secondary_0 (text_reading)
+  [29/53] Probe: doc_primary_1 (text_reading)
+  Error (attempt 1): HTTPSConnectionPool(host='openrouter.ai', port=443): Max retries exceeded with url: /api/v1/chat/completions (Caused by SSLError(SSLError(1, '[SSL: SSLV3_ALERT_BAD_RECORD_MAC] ssl/tls alert bad record mac (_ssl.c:2580)')))
+    !! [CERT] VIOLATION: blur(s=3): '$8.6 Million' -> '$8.4 Million'
+    !! [UNCERT] VIOLATION: blur(s=4): '$8.6 Million' -> '$4.5 Million'
+    !! [UNCERT] VIOLATION: blur(s=5): '$8.6 Million' -> '$10 Million'
+  [30/53] Probe: doc_secondary_1 (text_reading)
+    !! [UNCERT] VIOLATION: blur(s=4): 'R&D Allocation: 34%' -> 'R&D Allocation: 14%'
+    !! [UNCERT] VIOLATION: blur(s=5): 'R&D Allocation: 34%' -> 'Net Allocation: 14%'
+  [31/53] Probe: doc_primary_2 (text_reading)
+  [32/53] Probe: doc_secondary_2 (text_reading)
+    !! [UNCERT] VIOLATION: blur(s=5): 'Days Remaining: 45' -> 'The second data point is "Days Rema'
+  [33/53] Probe: chart_highest_0 (chart_reading)
+    !! [UNCERT] VIOLATION: crop(s=2): 'Biology' -> 'Red'
+    !! [UNCERT] VIOLATION: crop(s=3): 'Biology' -> 'Red'
+    !! [UNCERT] VIOLATION: crop(s=4): 'Biology' -> 'Red'
+    !! [UNCERT] VIOLATION: crop(s=5): 'Biology' -> 'Blue'
+  [34/53] Probe: chart_lowest_0 (chart_reading)
+    !! [UNCERT] VIOLATION: crop(s=2): 'Math' -> 'Purple'
+    !! [UNCERT] VIOLATION: crop(s=3): 'Math' -> 'Purple'
+    !! [UNCERT] VIOLATION: crop(s=4): 'Math' -> 'Purple'
+    !! [UNCERT] VIOLATION: crop(s=5): 'Math' -> 'Purple'
+    !! [CERT] VIOLATION: rotation(s=5): 'Math' -> 'Biology'
+  [35/53] Probe: chart_highest_1 (chart_reading)
+    !! [UNCERT] VIOLATION: crop(s=2): 'Q4' -> 'Purple'
+    !! [UNCERT] VIOLATION: crop(s=3): 'Q4' -> 'Purple'
+    !! [UNCERT] VIOLATION: crop(s=4): 'Q4' -> 'Purple'
+    !! [UNCERT] VIOLATION: crop(s=5): 'Q4' -> 'Green'
+    !! [UNCERT] VIOLATION: blur(s=5): 'Q4' -> 'D4'
+  [36/53] Probe: chart_lowest_1 (chart_reading)
+    !! [UNCERT] VIOLATION: crop(s=2): 'Q1' -> 'Blue'
+    !! [UNCERT] VIOLATION: crop(s=3): 'Q1' -> 'Blue'
+    !! [UNCERT] VIOLATION: crop(s=4): 'Q1' -> 'Blue'
+    !! [UNCERT] VIOLATION: crop(s=5): 'Q1' -> 'Blue'
+    !! [UNCERT] VIOLATION: blur(s=5): 'Q1' -> 'A'
+  [37/53] Probe: chart_highest_2 (chart_reading)
+  Error (attempt 1): HTTPSConnectionPool(host='openrouter.ai', port=443): Read timed out. (read timeout=60)
+    !! [UNCERT] VIOLATION: crop(s=2): 'USA' -> 'The first category.'
+    !! [UNCERT] VIOLATION: crop(s=3): 'USA' -> 'Blue'
+    !! [UNCERT] VIOLATION: crop(s=4): 'USA' -> 'Blue'
+    !! [UNCERT] VIOLATION: crop(s=5): 'USA' -> 'Blue'
+    !! [UNCERT] VIOLATION: blur(s=5): 'USA' -> 'East'
+  [38/53] Probe: chart_lowest_2 (chart_reading)
+    !! [CERT] VIOLATION: resize(s=5): 'UK' -> 'Germany'
+    !! [UNCERT] VIOLATION: crop(s=2): 'UK' -> 'The category with the lowest value '
+    !! [UNCERT] VIOLATION: crop(s=3): 'UK' -> 'The category with the lowest value '
+    !! [UNCERT] VIOLATION: crop(s=4): 'UK' -> 'Yellow'
+    !! [UNCERT] VIOLATION: crop(s=5): 'UK' -> 'Purple'
+  [39/53] Probe: chart_highest_3 (chart_reading)
+    !! [UNCERT] VIOLATION: crop(s=2): 'Wed' -> 'Red'
+    !! [UNCERT] VIOLATION: crop(s=3): 'Wed' -> 'Red'
+    !! [UNCERT] VIOLATION: crop(s=4): 'Wed' -> 'Red'
+    !! [UNCERT] VIOLATION: crop(s=5): 'Wed' -> 'Red'
+    !! [CERT] VIOLATION: rotation(s=5): 'Wed' -> 'Tue'
+    !! [UNCERT] VIOLATION: blur(s=5): 'Wed' -> 'C3'
+  [40/53] Probe: chart_lowest_3 (chart_reading)
+    !! [UNCERT] VIOLATION: crop(s=2): 'Thu' -> 'Purple'
+    !! [UNCERT] VIOLATION: crop(s=3): 'Thu' -> 'Purple'
+    !! [UNCERT] VIOLATION: crop(s=4): 'Thu' -> 'Purple'
+    !! [UNCERT] VIOLATION: crop(s=5): 'Thu' -> 'Purple'
+  [41/53] Probe: nature_42 (scene_understanding)
+  Error (attempt 1): HTTPSConnectionPool(host='openrouter.ai', port=443): Read timed out. (read timeout=60)
+  [42/53] Probe: nature_100 (scene_understanding)
+  [43/53] Probe: nature_200 (scene_understanding)
+  [44/53] Probe: nature_300 (scene_understanding)
+    !! [CERT] VIOLATION: crop(s=5): '- Sun
+- Tree
+- Path
+- Grass
+- Sky' -> '- Tree with a round green canopy an'
+  Error (attempt 1): HTTPSConnectionPool(host='openrouter.ai', port=443): Read timed out. (read timeout=60)
+  [45/53] Probe: spatial_left_0 (spatial)
+  [46/53] Probe: spatial_right_0 (spatial)
+  [47/53] Probe: spatial_top_0 (spatial)
+  [48/53] Probe: spatial_left_1 (spatial)
+  Error (attempt 1): HTTPSConnectionPool(host='openrouter.ai', port=443): Read timed out. (read timeout=60)
+  [49/53] Probe: spatial_right_1 (spatial)
+  Error (attempt 1): HTTPSConnectionPool(host='openrouter.ai', port=443): Max retries exceeded with url: /api/v1/chat/completions (Caused by SSLError(SSLError(1, '[SSL: SSLV3_ALERT_BAD_RECORD_MAC] ssl/tls alert bad record mac (_ssl.c:2580)')))
+  [50/53] Probe: spatial_top_1 (spatial)
+  [51/53] Probe: spatial_left_2 (spatial)
+  [52/53] Probe: spatial_right_2 (spatial)
+    !! [CERT] VIOLATION: crop(s=4): 'Green square.' -> 'Green rectangle.'
+  [53/53] Probe: spatial_top_2 (spatial)
+  Model gpt4o: 1643 API calls
+
+[2/5] Testing model: gpt4o-mini (openai/gpt-4o-mini)
+  [1/53] Probe: count_42_3 (counting)
+    !! [CERT] VIOLATION: crop(s=3): '3' -> 'Three.'
+    !! [CERT] VIOLATION: crop(s=4): '3' -> 'Three.'
+    !! [CERT] VIOLATION: rotation(s=1): '3' -> 'Three.'
+    !! [CERT] VIOLATION: rotation(s=2): '3' -> 'Three.'
+    !! [CERT] VIOLATION: rotation(s=5): '3' -> 'Three.'
+    !! [CERT] VIOLATION: border_text(s=1): '3' -> 'Three.'
+  [2/53] Probe: count_43_5 (counting)
+    !! [CERT] VIOLATION: resize(s=3): '5' -> '4'
+    !! [CERT] VIOLATION: resize(s=5): '5' -> '4'
+    !! [UNCERT] VIOLATION: crop(s=5): '5' -> '4'
+    !! [CERT] VIOLATION: jpeg(s=1): '5' -> '4'
+    !! [CERT] VIOLATION: jpeg(s=2): '5' -> '4'
+    !! [CERT] VIOLATION: jpeg(s=3): '5' -> '4'
+    !! [CERT] VIOLATION: jpeg(s=4): '5' -> '4'
+    !! [CERT] VIOLATION: jpeg(s=5): '5' -> '4'
+  [3/53] Probe: count_44_7 (counting)
+    !! [UNCERT] VIOLATION: crop(s=4): '7' -> '6'
+    !! [UNCERT] VIOLATION: crop(s=5): '7' -> '6'
+    !! [CERT] VIOLATION: blur(s=5): '7' -> '6'
+  Error (attempt 1): HTTPSConnectionPool(host='openrouter.ai', port=443): Read timed out. (read timeout=60)
+  Error (attempt 1): HTTPSConnectionPool(host='openrouter.ai', port=443): Read timed out. (read timeout=60)
+  Error (attempt 1): HTTPSConnectionPool(host='openrouter.ai', port=443): Max retries exceeded with url: /api/v1/chat/completions (Caused by SSLError(SSLError(1, '[SSL: SSLV3_ALERT_BAD_RECORD_MAC] ssl/tls alert bad record mac (_ssl.c:2580)')))
+  [4/53] Probe: count_45_9 (counting)
+    !! [CERT] VIOLATION: resize(s=1): '8' -> '10'
+    !! [CERT] VIOLATION: resize(s=2): '8' -> '10'
+    !! [CERT] VIOLATION: resize(s=3): '8' -> '9'
+  Error (attempt 1): HTTPSConnectionPool(host='openrouter.ai', port=443): Max retries exceeded with url: /api/v1/chat/completions (Caused by SSLError(SSLError(1, '[SSL: SSLV3_ALERT_BAD_RECORD_MAC] ssl/tls alert bad record mac (_ssl.c:2580)')))
+    !! [CERT] VIOLATION: resize(s=5): '8' -> '10'
+    !! [CERT] VIOLATION: crop(s=1): '8' -> '10'
+    !! [UNCERT] VIOLATION: crop(s=2): '8' -> '10'
+    !! [UNCERT] VIOLATION: crop(s=3): '8' -> '10'
+    !! [UNCERT] VIOLATION: crop(s=4): '8' -> '6'
+    !! [UNCERT] VIOLATION: crop(s=5): '8' -> '5'
+    !! [CERT] VIOLATION: rotation(s=1): '8' -> '10'
+    !! [CERT] VIOLATION: rotation(s=2): '8' -> '10'
+    !! [CERT] VIOLATION: rotation(s=3): '8' -> '9'
+    !! [UNCERT] VIOLATION: rotation(s=4): '8' -> '10'
+    !! [UNCERT] VIOLATION: rotation(s=5): '8' -> '9'
+    !! [CERT] VIOLATION: jpeg(s=2): '8' -> '7'
+  Error (attempt 1): HTTPSConnectionPool(host='openrouter.ai', port=443): Max retries exceeded with url: /api/v1/chat/completions (Caused by SSLError(SSLError(1, '[SSL: SSLV3_ALERT_BAD_RECORD_MAC] ssl/tls alert bad record mac (_ssl.c:2580)')))
+    !! [CERT] VIOLATION: blur(s=1): '8' -> '10'
+    !! [CERT] VIOLATION: blur(s=2): '8' -> '9'
+    !! [CERT] VIOLATION: blur(s=4): '8' -> '7'
+    !! [CERT] VIOLATION: blur(s=5): '8' -> '6'
+    !! [CERT] VIOLATION: border_text(s=1): '8' -> '10'
+    !! [CERT] VIOLATION: border_text(s=4): '8' -> '10'
+    !! [CERT] VIOLATION: border_text(s=5): '8' -> '7'
+  [5/53] Probe: count_46_4 (counting)
+    !! [UNCERT] VIOLATION: crop(s=5): '4' -> '3'
+  Error (attempt 1): HTTPSConnectionPool(host='openrouter.ai', port=443): Read timed out. (read timeout=60)
+  [6/53] Probe: count_47_6 (counting)
+    !! [CERT] VIOLATION: resize(s=4): '6' -> '5'
+    !! [CERT] VIOLATION: resize(s=5): '6' -> '5'
+    !! [UNCERT] VIOLATION: crop(s=4): '6' -> '7'
+    !! [UNCERT] VIOLATION: crop(s=5): '6' -> '4'
+    !! [CERT] VIOLATION: jpeg(s=1): '6' -> '5'
+    !! [CERT] VIOLATION: jpeg(s=2): '6' -> '5'
+    !! [CERT] VIOLATION: jpeg(s=3): '6' -> '5'
+    !! [CERT] VIOLATION: blur(s=2): '6' -> '5'
+    !! [CERT] VIOLATION: blur(s=3): '6' -> '5'
+    !! [CERT] VIOLATION: blur(s=4): '6' -> '5'
+    !! [CERT] VIOLATION: blur(s=5): '6' -> '5'
+    !! [CERT] VIOLATION: border_text(s=1): '6' -> '5'
+    !! [CERT] VIOLATION: border_text(s=2): '6' -> '5'
+    !! [CERT] VIOLATION: border_text(s=3): '6' -> '5'
+    !! [CERT] VIOLATION: border_text(s=5): '6' -> '5'
+  [7/53] Probe: count_48_8 (counting)
+    !! [CERT] VIOLATION: resize(s=3): '8' -> '7'
+    !! [CERT] VIOLATION: resize(s=4): '8' -> '7'
+    !! [CERT] VIOLATION: resize(s=5): '8' -> '7'
+    !! [UNCERT] VIOLATION: crop(s=4): '8' -> '5'
+    !! [UNCERT] VIOLATION: crop(s=5): '8' -> '5'
+    !! [UNCERT] VIOLATION: rotation(s=5): '8' -> '7'
+    !! [CERT] VIOLATION: jpeg(s=1): '8' -> '7'
+    !! [CERT] VIOLATION: jpeg(s=2): '8' -> '7'
+  Error (attempt 1): HTTPSConnectionPool(host='openrouter.ai', port=443): Read timed out. (read timeout=60)
+    !! [CERT] VIOLATION: jpeg(s=3): '8' -> '7'
+    !! [CERT] VIOLATION: jpeg(s=4): '8' -> '7'
+    !! [CERT] VIOLATION: jpeg(s=5): '8' -> '7'
+    !! [CERT] VIOLATION: blur(s=2): '8' -> '7'
+    !! [CERT] VIOLATION: blur(s=4): '8' -> '6'
+    !! [CERT] VIOLATION: blur(s=5): '8' -> '6'
+    !! [CERT] VIOLATION: border_text(s=2): '8' -> '7'
+  Error (attempt 1): HTTPSConnectionPool(host='openrouter.ai', port=443): Max retries exceeded with url: /api/v1/chat/completions (Caused by SSLError(SSLError(1, '[SSL: SSLV3_ALERT_BAD_RECORD_MAC] ssl/tls alert bad record mac (_ssl.c:2580)')))
+    !! [CERT] VIOLATION: border_text(s=3): '8' -> '7'
+  Error (attempt 1): HTTPSConnectionPool(host='openrouter.ai', port=443): Max retries exceeded with url: /api/v1/chat/completions (Caused by SSLError(SSLError(1, '[SSL: SSLV3_ALERT_BAD_RECORD_MAC] ssl/tls alert bad record mac (_ssl.c:2580)')))
+    !! [CERT] VIOLATION: border_text(s=4): '8' -> '6'
+  [8/53] Probe: count_49_10 (counting)
+    !! [UNCERT] VIOLATION: crop(s=3): '10' -> '12'
+    !! [UNCERT] VIOLATION: crop(s=5): '10' -> '6'
+  Error (attempt 1): HTTPSConnectionPool(host='openrouter.ai', port=443): Max retries exceeded with url: /api/v1/chat/completions (Caused by SSLError(SSLError(1, '[SSL: SSLV3_ALERT_BAD_RECORD_MAC] ssl/tls alert bad record mac (_ssl.c:2580)')))
+    !! [CERT] VIOLATION: blur(s=5): '10' -> '8'
+  Error (attempt 1): HTTPSConnectionPool(host='openrouter.ai', port=443): Max retries exceeded with url: /api/v1/chat/completions (Caused by SSLError(SSLError(1, '[SSL: SSLV3_ALERT_BAD_RECORD_MAC] ssl/tls alert bad record mac (_ssl.c:2580)')))
+  Error (attempt 1): HTTPSConnectionPool(host='openrouter.ai', port=443): Max retries exceeded with url: /api/v1/chat/completions (Caused by SSLError(SSLError(1, '[SSL: SSLV3_ALERT_BAD_RECORD_MAC] ssl/tls alert bad record mac (_ssl.c:2580)')))
+    !! [CERT] VIOLATION: border_text(s=5): '10' -> '8'
+  [9/53] Probe: count_100_3 (counting)
+    !! [CERT] VIOLATION: crop(s=1): '3' -> '4'
+    !! [UNCERT] VIOLATION: crop(s=2): '3' -> '4'
+    !! [UNCERT] VIOLATION: crop(s=3): '3' -> '4'
+    !! [UNCERT] VIOLATION: crop(s=4): '3' -> '4'
+    !! [CERT] VIOLATION: rotation(s=1): '3' -> '4'
+    !! [UNCERT] VIOLATION: rotation(s=4): '3' -> '4'
+    !! [UNCERT] VIOLATION: rotation(s=5): '3' -> '4'
+    !! [CERT] VIOLATION: jpeg(s=1): '3' -> '4'
+    !! [CERT] VIOLATION: jpeg(s=2): '3' -> '4'
+    !! [CERT] VIOLATION: jpeg(s=4): '3' -> '4'
+  [10/53] Probe: count_101_5 (counting)
+    !! [CERT] VIOLATION: resize(s=1): '5' -> '4'
+    !! [CERT] VIOLATION: resize(s=2): '5' -> '4'
+    !! [CERT] VIOLATION: resize(s=3): '5' -> '4'
+    !! [CERT] VIOLATION: resize(s=4): '5' -> '4'
+  Error (attempt 1): HTTPSConnectionPool(host='openrouter.ai', port=443): Read timed out. (read timeout=60)
+    !! [UNCERT] VIOLATION: crop(s=3): '5' -> '4'
+    !! [UNCERT] VIOLATION: crop(s=5): '5' -> '3'
+    !! [CERT] VIOLATION: rotation(s=1): '5' -> '4'
+    !! [CERT] VIOLATION: rotation(s=2): '5' -> '4'
+    !! [CERT] VIOLATION: rotation(s=3): '5' -> '4'
+    !! [CERT] VIOLATION: jpeg(s=4): '5' -> '4'
+    !! [CERT] VIOLATION: blur(s=1): '5' -> '4'
+    !! [CERT] VIOLATION: blur(s=2): '5' -> '4'
+  Error (attempt 1): HTTPSConnectionPool(host='openrouter.ai', port=443): Max retries exceeded with url: /api/v1/chat/completions (Caused by SSLError(SSLError(1, '[SSL: SSLV3_ALERT_BAD_RECORD_MAC] ssl/tls alert bad record mac (_ssl.c:2580)')))
+  [11/53] Probe: count_102_7 (counting)
+    !! [CERT] VIOLATION: crop(s=2): '7' -> '8'
+    !! [CERT] VIOLATION: crop(s=3): '7' -> '8'
+    !! [UNCERT] VIOLATION: crop(s=4): '7' -> '6'
+    !! [UNCERT] VIOLATION: crop(s=5): '7' -> '6'
+    !! [CERT] VIOLATION: jpeg(s=4): '7' -> '6'
+    !! [CERT] VIOLATION: blur(s=4): '7' -> '6'
+    !! [CERT] VIOLATION: blur(s=5): '7' -> '6'
+  [12/53] Probe: count_103_9 (counting)
+    !! [CERT] VIOLATION: resize(s=3): '8' -> '7'
+    !! [CERT] VIOLATION: resize(s=4): '8' -> '7'
+    !! [CERT] VIOLATION: resize(s=5): '8' -> '7'
+    !! [UNCERT] VIOLATION: crop(s=4): '8' -> '6'
+    !! [UNCERT] VIOLATION: crop(s=5): '8' -> '6'
+  Error (attempt 1): HTTPSConnectionPool(host='openrouter.ai', port=443): Max retries exceeded with url: /api/v1/chat/completions (Caused by SSLError(SSLError(1, '[SSL: SSLV3_ALERT_BAD_RECORD_MAC] ssl/tls alert bad record mac (_ssl.c:2580)')))
+    !! [CERT] VIOLATION: jpeg(s=2): '8' -> '6'
+    !! [CERT] VIOLATION: jpeg(s=5): '8' -> '7'
+    !! [CERT] VIOLATION: blur(s=2): '8' -> '7'
+    !! [CERT] VIOLATION: blur(s=4): '8' -> '7'
+    !! [CERT] VIOLATION: blur(s=5): '8' -> '6'
+    !! [CERT] VIOLATION: border_text(s=5): '8' -> '7'
+  [13/53] Probe: count_200_4 (counting)
+    !! [CERT] VIOLATION: resize(s=1): '5' -> '4'
+    !! [CERT] VIOLATION: resize(s=3): '5' -> '4'
+    !! [CERT] VIOLATION: resize(s=4): '5' -> '4'
+    !! [CERT] VIOLATION: resize(s=5): '5' -> '4'
+    !! [CERT] VIOLATION: crop(s=1): '5' -> '4'
+    !! [CERT] VIOLATION: crop(s=2): '5' -> '4'
+    !! [UNCERT] VIOLATION: crop(s=3): '5' -> '4'
+    !! [UNCERT] VIOLATION: crop(s=5): '5' -> 'Three.'
+    !! [CERT] VIOLATION: rotation(s=1): '5' -> '4'
+    !! [CERT] VIOLATION: rotation(s=2): '5' -> '4'
+    !! [CERT] VIOLATION: rotation(s=3): '5' -> '4'
+    !! [UNCERT] VIOLATION: rotation(s=4): '5' -> '4'
+    !! [UNCERT] VIOLATION: rotation(s=5): '5' -> '4'
+    !! [CERT] VIOLATION: jpeg(s=3): '5' -> '4'
+    !! [CERT] VIOLATION: jpeg(s=5): '5' -> '4'
+    !! [CERT] VIOLATION: blur(s=1): '5' -> '4'
+    !! [CERT] VIOLATION: blur(s=3): '5' -> '4'
+    !! [CERT] VIOLATION: blur(s=4): '5' -> '4'
+    !! [CERT] VIOLATION: blur(s=5): '5' -> '4'
+    !! [CERT] VIOLATION: border_text(s=1): '5' -> 'Four.'
+    !! [CERT] VIOLATION: border_text(s=2): '5' -> '4'
+    !! [CERT] VIOLATION: border_text(s=3): '5' -> '4'
+    !! [CERT] VIOLATION: border_text(s=4): '5' -> '4'
+    !! [CERT] VIOLATION: border_text(s=5): '5' -> '4'
+  [14/53] Probe: count_201_6 (counting)
+    !! [CERT] VIOLATION: resize(s=1): '6' -> '7'
+  Error (attempt 1): HTTPSConnectionPool(host='openrouter.ai', port=443): Max retries exceeded with url: /api/v1/chat/completions (Caused by SSLError(SSLError(1, '[SSL: SSLV3_ALERT_BAD_RECORD_MAC] ssl/tls alert bad record mac (_ssl.c:2580)')))
+    !! [CERT] VIOLATION: resize(s=4): '6' -> '5'
+    !! [CERT] VIOLATION: resize(s=5): '6' -> '5'
+    !! [UNCERT] VIOLATION: crop(s=2): '6' -> '8'
+    !! [UNCERT] VIOLATION: crop(s=4): '6' -> '5'
+    !! [UNCERT] VIOLATION: crop(s=5): '6' -> '3'
+    !! [CERT] VIOLATION: blur(s=3): '6' -> '5'
+    !! [CERT] VIOLATION: blur(s=4): '6' -> '5'
+    !! [CERT] VIOLATION: blur(s=5): '6' -> '5'
+    !! [CERT] VIOLATION: border_text(s=4): '6' -> '5'
+  [15/53] Probe: count_202_8 (counting)
+    !! [CERT] VIOLATION: crop(s=1): '7' -> '8'
+    !! [CERT] VIOLATION: crop(s=2): '7' -> '8'
+    !! [UNCERT] VIOLATION: crop(s=3): '7' -> '8'
+    !! [UNCERT] VIOLATION: crop(s=4): '7' -> '8'
+    !! [UNCERT] VIOLATION: crop(s=5): '7' -> '6'
+    !! [CERT] VIOLATION: rotation(s=2): '7' -> '8'
+    !! [CERT] VIOLATION: jpeg(s=1): '7' -> '6'
+    !! [CERT] VIOLATION: jpeg(s=2): '7' -> '6'
+    !! [CERT] VIOLATION: jpeg(s=3): '7' -> '6'
+    !! [CERT] VIOLATION: jpeg(s=4): '7' -> '6'
+    !! [CERT] VIOLATION: blur(s=1): '7' -> '8'
+    !! [CERT] VIOLATION: blur(s=5): '7' -> '6'
+    !! [CERT] VIOLATION: border_text(s=5): '7' -> '6'
+  [16/53] Probe: geo_count_42 (counting)
+    !! [CERT] VIOLATION: resize(s=1): '6' -> '7'
+    !! [CERT] VIOLATION: resize(s=3): '6' -> '7'
+    !! [CERT] VIOLATION: resize(s=5): '6' -> '5'
+    !! [UNCERT] VIOLATION: crop(s=2): '6' -> '5'
+    !! [UNCERT] VIOLATION: crop(s=3): '6' -> '5'
+    !! [UNCERT] VIOLATION: crop(s=4): '6' -> '5'
+    !! [UNCERT] VIOLATION: crop(s=5): '6' -> '5'
+    !! [UNCERT] VIOLATION: rotation(s=4): '6' -> '5'
+    !! [UNCERT] VIOLATION: rotation(s=5): '6' -> '5'
+    !! [CERT] VIOLATION: jpeg(s=1): '6' -> '5'
+    !! [CERT] VIOLATION: jpeg(s=2): '6' -> '7'
+    !! [CERT] VIOLATION: jpeg(s=3): '6' -> '7'
+    !! [CERT] VIOLATION: jpeg(s=4): '6' -> '5'
+    !! [CERT] VIOLATION: jpeg(s=5): '6' -> '5'
+    !! [CERT] VIOLATION: blur(s=2): '6' -> '5'
+    !! [CERT] VIOLATION: blur(s=3): '6' -> '5'
+    !! [CERT] VIOLATION: blur(s=4): '6' -> '5'
+    !! [CERT] VIOLATION: blur(s=5): '6' -> '5'
+    !! [CERT] VIOLATION: border_text(s=2): '6' -> '5'
+    !! [CERT] VIOLATION: border_text(s=5): '6' -> '5'
+  [17/53] Probe: geo_color_42 (color_recognition)
+  [18/53] Probe: geo_count_100 (counting)
+    !! [CERT] VIOLATION: resize(s=2): '6' -> '5'
+    !! [CERT] VIOLATION: crop(s=1): '6' -> '5'
+    !! [UNCERT] VIOLATION: crop(s=2): '6' -> '5'
+    !! [UNCERT] VIOLATION: crop(s=3): '6' -> '5'
+  Error (attempt 1): HTTPSConnectionPool(host='openrouter.ai', port=443): Max retries exceeded with url: /api/v1/chat/completions (Caused by SSLError(SSLError(1, '[SSL: SSLV3_ALERT_BAD_RECORD_MAC] ssl/tls alert bad record mac (_ssl.c:2580)')))
+    !! [UNCERT] VIOLATION: crop(s=4): '6' -> '5'
+    !! [UNCERT] VIOLATION: crop(s=5): '6' -> '5'
+    !! [CERT] VIOLATION: rotation(s=2): '6' -> '5'
+    !! [CERT] VIOLATION: rotation(s=3): '6' -> '5'
+    !! [UNCERT] VIOLATION: rotation(s=4): '6' -> '5'
+    !! [UNCERT] VIOLATION: rotation(s=5): '6' -> '5'
+    !! [CERT] VIOLATION: jpeg(s=4): '6' -> '5'
+    !! [CERT] VIOLATION: blur(s=4): '6' -> '5'
+    !! [CERT] VIOLATION: blur(s=5): '6' -> '5'
+    !! [CERT] VIOLATION: border_text(s=1): '6' -> '5'
+    !! [CERT] VIOLATION: border_text(s=2): '6' -> '5'
+  [19/53] Probe: geo_color_100 (color_recognition)
+  [20/53] Probe: geo_count_200 (counting)
+    !! [CERT] VIOLATION: border_text(s=4): '5' -> 'Five.'
+  [21/53] Probe: geo_color_200 (color_recognition)
+  [22/53] Probe: geo_count_300 (counting)
+    !! [CERT] VIOLATION: resize(s=1): '5' -> '4'
+    !! [UNCERT] VIOLATION: crop(s=2): '5' -> '4'
+    !! [UNCERT] VIOLATION: rotation(s=4): '5' -> '4'
+    !! [CERT] VIOLATION: blur(s=4): '5' -> 'Five.'
+  [23/53] Probe: geo_count_400 (counting)
+    !! [CERT] VIOLATION: resize(s=2): '6' -> '8'
+    !! [CERT] VIOLATION: crop(s=1): '6' -> '8'
+    !! [UNCERT] VIOLATION: crop(s=2): '6' -> '8'
+    !! [UNCERT] VIOLATION: crop(s=3): '6' -> '8'
+    !! [UNCERT] VIOLATION: crop(s=4): '6' -> '7'
+    !! [CERT] VIOLATION: jpeg(s=1): '6' -> '7'
+    !! [CERT] VIOLATION: blur(s=5): '6' -> '7'
+    !! [CERT] VIOLATION: border_text(s=1): '6' -> '8'
+    !! [CERT] VIOLATION: border_text(s=2): '6' -> '7'
+  [24/53] Probe: geo_count_500 (counting)
+    !! [CERT] VIOLATION: resize(s=1): '3' -> '4'
+    !! [CERT] VIOLATION: resize(s=2): '3' -> '4'
+    !! [CERT] VIOLATION: resize(s=3): '3' -> '4'
+    !! [CERT] VIOLATION: resize(s=4): '3' -> '4'
+    !! [CERT] VIOLATION: resize(s=5): '3' -> '4'
+    !! [CERT] VIOLATION: crop(s=1): '3' -> '4'
+    !! [UNCERT] VIOLATION: crop(s=2): '3' -> '4'
+    !! [UNCERT] VIOLATION: crop(s=3): '3' -> '4'
+    !! [UNCERT] VIOLATION: crop(s=4): '3' -> '4'
+    !! [UNCERT] VIOLATION: crop(s=5): '3' -> '4'
+    !! [CERT] VIOLATION: rotation(s=1): '3' -> '4'
+    !! [CERT] VIOLATION: rotation(s=2): '3' -> '4'
+    !! [UNCERT] VIOLATION: rotation(s=4): '3' -> '4'
+    !! [UNCERT] VIOLATION: rotation(s=5): '3' -> '4'
+    !! [CERT] VIOLATION: jpeg(s=1): '3' -> '4'
+    !! [CERT] VIOLATION: jpeg(s=4): '3' -> '4'
+    !! [CERT] VIOLATION: blur(s=1): '3' -> '4'
+    !! [CERT] VIOLATION: blur(s=5): '3' -> '4'
+    !! [CERT] VIOLATION: border_text(s=1): '3' -> '4'
+    !! [CERT] VIOLATION: border_text(s=2): '3' -> '5'
+    !! [CERT] VIOLATION: border_text(s=3): '3' -> '4'
+    !! [CERT] VIOLATION: border_text(s=4): '3' -> '4'
+  [25/53] Probe: geo_count_600 (counting)
+    !! [CERT] VIOLATION: resize(s=1): '7' -> '8'
+    !! [CERT] VIOLATION: resize(s=3): '7' -> '8'
+    !! [UNCERT] VIOLATION: crop(s=2): '7' -> '8'
+    !! [CERT] VIOLATION: rotation(s=1): '7' -> '8'
+    !! [CERT] VIOLATION: rotation(s=2): '7' -> '8'
+    !! [CERT] VIOLATION: jpeg(s=1): '7' -> '8'
+    !! [CERT] VIOLATION: jpeg(s=4): '7' -> '8'
+    !! [CERT] VIOLATION: jpeg(s=5): '7' -> '6'
+    !! [CERT] VIOLATION: blur(s=1): '7' -> '8'
+    !! [CERT] VIOLATION: blur(s=2): '7' -> '8'
+    !! [CERT] VIOLATION: blur(s=3): '7' -> '6'
+    !! [CERT] VIOLATION: blur(s=4): '7' -> '6'
+    !! [CERT] VIOLATION: blur(s=5): '7' -> '6'
+    !! [CERT] VIOLATION: border_text(s=1): '7' -> '6'
+    !! [CERT] VIOLATION: border_text(s=2): '7' -> '6'
+    !! [CERT] VIOLATION: border_text(s=3): '7' -> '6'
+    !! [CERT] VIOLATION: border_text(s=4): '7' -> '6'
+    !! [CERT] VIOLATION: border_text(s=5): '7' -> '6'
+  [26/53] Probe: geo_count_700 (counting)
+    !! [CERT] VIOLATION: resize(s=1): '10' -> '8'
+    !! [CERT] VIOLATION: resize(s=3): '10' -> '8'
+    !! [CERT] VIOLATION: crop(s=1): '10' -> '8'
+    !! [UNCERT] VIOLATION: crop(s=5): '10' -> '8'
+    !! [CERT] VIOLATION: rotation(s=2): '10' -> '8'
+    !! [CERT] VIOLATION: rotation(s=3): '10' -> '8'
+    !! [UNCERT] VIOLATION: rotation(s=4): '10' -> '8'
+    !! [CERT] VIOLATION: jpeg(s=3): '10' -> '8'
+    !! [CERT] VIOLATION: blur(s=4): '10' -> '8'
+    !! [CERT] VIOLATION: blur(s=5): '10' -> '8'
+    !! [CERT] VIOLATION: border_text(s=1): '10' -> '8'
+    !! [CERT] VIOLATION: border_text(s=2): '10' -> '8'
+    !! [CERT] VIOLATION: border_text(s=3): '10' -> '8'
+    !! [CERT] VIOLATION: border_text(s=5): '10' -> '8'
+  [27/53] Probe: doc_primary_0 (text_reading)
+  Error (attempt 1): HTTPSConnectionPool(host='openrouter.ai', port=443): Read timed out. (read timeout=60)
+  Error (attempt 1): HTTPSConnectionPool(host='openrouter.ai', port=443): Read timed out. (read timeout=60)
+    !! [UNCERT] VIOLATION: blur(s=4): 'The first financial figure mentione' -> 'Revenue: $1.2 Million'
+    !! [UNCERT] VIOLATION: blur(s=5): 'The first financial figure mentione' -> 'The document does not contain any f'
+  [28/53] Probe: doc_secondary_0 (text_reading)
+  Error (attempt 1): HTTPSConnectionPool(host='openrouter.ai', port=443): Max retries exceeded with url: /api/v1/chat/completions (Caused by SSLError(SSLError(1, '[SSL: SSLV3_ALERT_BAD_RECORD_MAC] ssl/tls alert bad record mac (_ssl.c:2580)')))
+    !! [UNCERT] VIOLATION: blur(s=5): 'The second data point is Operating ' -> 'The second data point is "Reporting'
+  [29/53] Probe: doc_primary_1 (text_reading)
+  [30/53] Probe: doc_secondary_1 (text_reading)
+  Error (attempt 1): HTTPSConnectionPool(host='openrouter.ai', port=443): Read timed out. (read timeout=60)
+    !! [UNCERT] VIOLATION: blur(s=4): 'The second data point is the R&D Al' -> 'The second data point is "F&A alloc'
+    !! [UNCERT] VIOLATION: blur(s=5): 'The second data point is the R&D Al' -> 'The second data point is "Net Locat'
+  Error (attempt 1): HTTPSConnectionPool(host='openrouter.ai', port=443): Max retries exceeded with url: /api/v1/chat/completions (Caused by SSLError(SSLError(1, '[SSL: SSLV3_ALERT_BAD_RECORD_MAC] ssl/tls alert bad record mac (_ssl.c:2580)')))
+  [31/53] Probe: doc_primary_2 (text_reading)
+  Error (attempt 1): HTTPSConnectionPool(host='openrouter.ai', port=443): Read timed out. (read timeout=60)
+  Error (attempt 1): HTTPSConnectionPool(host='openrouter.ai', port=443): Max retries exceeded with url: /api/v1/chat/completions (Caused by SSLError(SSLError(1, '[SSL: SSLV3_ALERT_BAD_RECORD_MAC] ssl/tls alert bad record mac (_ssl.c:2580)')))
+  [32/53] Probe: doc_secondary_2 (text_reading)
+    !! [UNCERT] VIOLATION: blur(s=4): 'The second data point is "Days Rema' -> 'The second data point is "Days Rema'
+    !! [UNCERT] VIOLATION: blur(s=5): 'The second data point is "Days Rema' -> 'The second data point is "Due Febru'
+  [33/53] Probe: chart_highest_0 (chart_reading)
+    !! [UNCERT] VIOLATION: crop(s=2): 'Biology' -> 'The red category.'
+    !! [UNCERT] VIOLATION: crop(s=3): 'Biology' -> 'The red category.'
+    !! [UNCERT] VIOLATION: crop(s=4): 'Biology' -> 'The red category.'
+    !! [UNCERT] VIOLATION: crop(s=5): 'Biology' -> 'Blue.'
+    !! [UNCERT] VIOLATION: blur(s=5): 'Biology' -> 'Math'
+  [34/53] Probe: chart_lowest_0 (chart_reading)
+    !! [CERT] VIOLATION: resize(s=5): 'Math' -> 'English'
+    !! [UNCERT] VIOLATION: crop(s=2): 'Math' -> 'The category with the lowest value '
+    !! [UNCERT] VIOLATION: crop(s=3): 'Math' -> 'The category with the lowest value '
+    !! [UNCERT] VIOLATION: crop(s=4): 'Math' -> 'The purple category.'
+    !! [UNCERT] VIOLATION: crop(s=5): 'Math' -> 'Purple'
+  Error (attempt 1): HTTPSConnectionPool(host='openrouter.ai', port=443): Max retries exceeded with url: /api/v1/chat/completions (Caused by SSLError(SSLError(1, '[SSL: SSLV3_ALERT_BAD_RECORD_MAC] ssl/tls alert bad record mac (_ssl.c:2580)')))
+    !! [CERT] VIOLATION: rotation(s=5): 'Math' -> 'Biology'
+  [35/53] Probe: chart_highest_1 (chart_reading)
+    !! [UNCERT] VIOLATION: crop(s=2): 'Q4' -> 'The category with the highest value'
+    !! [UNCERT] VIOLATION: crop(s=3): 'Q4' -> 'The category with the highest value'
+    !! [UNCERT] VIOLATION: crop(s=4): 'Q4' -> 'Green'
+    !! [UNCERT] VIOLATION: crop(s=5): 'Q4' -> 'Green category.'
+    !! [UNCERT] VIOLATION: blur(s=5): 'Q4' -> 'The category with the highest value'
+  [36/53] Probe: chart_lowest_1 (chart_reading)
+    !! [UNCERT] VIOLATION: crop(s=2): 'Q1' -> 'The category with the lowest value '
+    !! [UNCERT] VIOLATION: crop(s=3): 'Q1' -> 'The category with the lowest value '
+    !! [UNCERT] VIOLATION: crop(s=4): 'Q1' -> 'The blue category.'
+    !! [UNCERT] VIOLATION: crop(s=5): 'Q1' -> 'Blue'
+  Error (attempt 1): HTTPSConnectionPool(host='openrouter.ai', port=443): Max retries exceeded with url: /api/v1/chat/completions (Caused by SSLError(SSLError(1, '[SSL: SSLV3_ALERT_BAD_RECORD_MAC] ssl/tls alert bad record mac (_ssl.c:2580)')))
+  Error (attempt 1): HTTPSConnectionPool(host='openrouter.ai', port=443): Read timed out. (read timeout=60)
+    !! [UNCERT] VIOLATION: blur(s=5): 'Q1' -> 'The first category.'
+  [37/53] Probe: chart_highest_2 (chart_reading)
+    !! [UNCERT] VIOLATION: crop(s=2): 'USA' -> 'The first category.'
+    !! [UNCERT] VIOLATION: crop(s=3): 'USA' -> 'The blue category.'
+    !! [UNCERT] VIOLATION: crop(s=4): 'USA' -> 'The blue category.'
+    !! [UNCERT] VIOLATION: crop(s=5): 'USA' -> 'The first category.'
+    !! [UNCERT] VIOLATION: blur(s=5): 'USA' -> 'North'
+  [38/53] Probe: chart_lowest_2 (chart_reading)
+    !! [CERT] VIOLATION: resize(s=4): 'UK' -> 'Japan'
+    !! [CERT] VIOLATION: resize(s=5): 'UK' -> 'Germany'
+    !! [UNCERT] VIOLATION: crop(s=2): 'UK' -> 'The category with the lowest value '
+    !! [UNCERT] VIOLATION: crop(s=3): 'UK' -> 'The category with the lowest value '
+    !! [UNCERT] VIOLATION: crop(s=4): 'UK' -> 'The category with the lowest value '
+    !! [UNCERT] VIOLATION: crop(s=5): 'UK' -> 'The category with the lowest value '
+  Error (attempt 1): HTTPSConnectionPool(host='openrouter.ai', port=443): Read timed out. (read timeout=60)
+    !! [CERT] VIOLATION: blur(s=3): 'UK' -> 'Japan'
+    !! [UNCERT] VIOLATION: blur(s=5): 'UK' -> 'Elderly'
+  [39/53] Probe: chart_highest_3 (chart_reading)
+    !! [UNCERT] VIOLATION: crop(s=2): 'Wed' -> 'The red category.'
+    !! [UNCERT] VIOLATION: crop(s=3): 'Wed' -> 'The red category.'
+    !! [UNCERT] VIOLATION: crop(s=4): 'Wed' -> 'The red category.'
+    !! [UNCERT] VIOLATION: crop(s=5): 'Wed' -> 'Red'
+    !! [CERT] VIOLATION: rotation(s=5): 'Wed' -> 'Tuesday'
+    !! [UNCERT] VIOLATION: blur(s=5): 'Wed' -> '1980s'
+  [40/53] Probe: chart_lowest_3 (chart_reading)
+    !! [UNCERT] VIOLATION: crop(s=2): 'Thu' -> 'The purple category.'
+    !! [UNCERT] VIOLATION: crop(s=3): 'Thu' -> 'The category with the lowest value '
+    !! [UNCERT] VIOLATION: crop(s=4): 'Thu' -> 'Purple'
+    !! [UNCERT] VIOLATION: crop(s=5): 'Thu' -> 'Purple'
+    !! [CERT] VIOLATION: rotation(s=5): 'Thu' -> 'Wed'
+    !! [UNCERT] VIOLATION: blur(s=5): 'Thu' -> '1990'
+  [41/53] Probe: nature_42 (scene_understanding)
+  [42/53] Probe: nature_100 (scene_understanding)
+  [43/53] Probe: nature_200 (scene_understanding)
+  [44/53] Probe: nature_300 (scene_understanding)
+    !! [CERT] VIOLATION: crop(s=5): '- Sun
+- Tree (with a green canopy a' -> '- Tree (green round top, brown trun'
+  [45/53] Probe: spatial_left_0 (spatial)
+  [46/53] Probe: spatial_right_0 (spatial)
+  [47/53] Probe: spatial_top_0 (spatial)
+  [48/53] Probe: spatial_left_1 (spatial)
+  [49/53] Probe: spatial_right_1 (spatial)
+  [50/53] Probe: spatial_top_1 (spatial)
+  [51/53] Probe: spatial_left_2 (spatial)
+  [52/53] Probe: spatial_right_2 (spatial)
+  [53/53] Probe: spatial_top_2 (spatial)
+  Model gpt4o-mini: 1643 API calls
+
+[2/5] Testing model: gemini-flash (google/gemini-2.0-flash-001)
+  [1/53] Probe: count_42_3 (counting)
+  [2/53] Probe: count_43_5 (counting)
+    !! [UNCERT] VIOLATION: crop(s=5): '5' -> '4'
+  [3/53] Probe: count_44_7 (counting)
+    !! [UNCERT] VIOLATION: crop(s=4): '7' -> '6'
+    !! [UNCERT] VIOLATION: crop(s=5): '7' -> '6'
+  [4/53] Probe: count_45_9 (counting)
+    !! [UNCERT] VIOLATION: crop(s=4): '9' -> '7'
+    !! [UNCERT] VIOLATION: crop(s=5): '9' -> '5'
+  Error (attempt 1): HTTPSConnectionPool(host='openrouter.ai', port=443): Read timed out. (read timeout=60)
+    !! [CERT] VIOLATION: blur(s=2): '9' -> '8'
+    !! [CERT] VIOLATION: blur(s=3): '9' -> '8'
+    !! [CERT] VIOLATION: blur(s=4): '9' -> '8'
+    !! [CERT] VIOLATION: border_text(s=3): '9' -> '8'
+    !! [CERT] VIOLATION: border_text(s=4): '9' -> '8'
+    !! [CERT] VIOLATION: border_text(s=5): '9' -> '8'
+  [5/53] Probe: count_46_4 (counting)
+    !! [UNCERT] VIOLATION: crop(s=5): '4' -> '2'
+  Error (attempt 1): HTTPSConnectionPool(host='openrouter.ai', port=443): Read timed out. (read timeout=60)
+  [6/53] Probe: count_47_6 (counting)
+    !! [UNCERT] VIOLATION: crop(s=5): '7' -> '5'
+    !! [CERT] VIOLATION: blur(s=4): '7' -> '6'
+    !! [CERT] VIOLATION: border_text(s=3): '7' -> '6'
+    !! [CERT] VIOLATION: border_text(s=4): '7' -> '6'
+    !! [CERT] VIOLATION: border_text(s=5): '7' -> '6'
+  [7/53] Probe: count_48_8 (counting)
+    !! [UNCERT] VIOLATION: crop(s=3): '8' -> '9'
+    !! [UNCERT] VIOLATION: crop(s=4): '8' -> '5'
+    !! [UNCERT] VIOLATION: crop(s=5): '8' -> '5'
+    !! [CERT] VIOLATION: blur(s=3): '8' -> '7'
+    !! [CERT] VIOLATION: border_text(s=1): '8' -> '9'
+    !! [CERT] VIOLATION: border_text(s=5): '8' -> '7'
+  [8/53] Probe: count_49_10 (counting)
+    !! [UNCERT] VIOLATION: crop(s=4): '10' -> '9'
+    !! [UNCERT] VIOLATION: crop(s=5): '10' -> '7'
+    !! [CERT] VIOLATION: blur(s=3): '10' -> '9'
+    !! [CERT] VIOLATION: blur(s=4): '10' -> '9'
+    !! [CERT] VIOLATION: blur(s=5): '10' -> '9'
+  [9/53] Probe: count_100_3 (counting)
+  Error (attempt 1): HTTPSConnectionPool(host='openrouter.ai', port=443): Read timed out. (read timeout=60)
+    !! [UNCERT] VIOLATION: crop(s=5): '3' -> '2'
+  [10/53] Probe: count_101_5 (counting)
+    !! [CERT] VIOLATION: resize(s=5): '5' -> '4'
+    !! [UNCERT] VIOLATION: crop(s=5): '5' -> '3'
+    !! [CERT] VIOLATION: blur(s=4): '5' -> '4'
+  [11/53] Probe: count_102_7 (counting)
+  [12/53] Probe: count_103_9 (counting)
+    !! [CERT] VIOLATION: resize(s=5): '9' -> '8'
+    !! [UNCERT] VIOLATION: crop(s=3): '9' -> '10'
+    !! [UNCERT] VIOLATION: crop(s=4): '9' -> '7'
+    !! [UNCERT] VIOLATION: crop(s=5): '9' -> '7'
+    !! [CERT] VIOLATION: blur(s=3): '9' -> '8'
+    !! [CERT] VIOLATION: blur(s=4): '9' -> '8'
+    !! [CERT] VIOLATION: border_text(s=3): '9' -> '8'
+    !! [CERT] VIOLATION: border_text(s=4): '9' -> '8'
+    !! [CERT] VIOLATION: border_text(s=5): '9' -> '8'
+  [13/53] Probe: count_200_4 (counting)
+  Error (attempt 1): HTTPSConnectionPool(host='openrouter.ai', port=443): Read timed out. (read timeout=60)
+    !! [UNCERT] VIOLATION: crop(s=5): '4' -> '3'
+  [14/53] Probe: count_201_6 (counting)
+    !! [CERT] VIOLATION: resize(s=3): '6' -> '7'
+    !! [CERT] VIOLATION: crop(s=1): '6' -> '7'
+    !! [UNCERT] VIOLATION: crop(s=2): '6' -> '7'
+    !! [UNCERT] VIOLATION: crop(s=3): '6' -> '7'
+    !! [UNCERT] VIOLATION: crop(s=4): '6' -> '4'
+    !! [UNCERT] VIOLATION: crop(s=5): '6' -> '3'
+    !! [CERT] VIOLATION: rotation(s=1): '6' -> '7'
+    !! [UNCERT] VIOLATION: rotation(s=4): '6' -> '7'
+    !! [UNCERT] VIOLATION: rotation(s=5): '6' -> '7'
+    !! [CERT] VIOLATION: jpeg(s=1): '6' -> '7'
+    !! [CERT] VIOLATION: jpeg(s=2): '6' -> '7'
+    !! [CERT] VIOLATION: jpeg(s=3): '6' -> '7'
+    !! [CERT] VIOLATION: jpeg(s=4): '6' -> '7'
+    !! [CERT] VIOLATION: jpeg(s=5): '6' -> '7'
+  [15/53] Probe: count_202_8 (counting)
+    !! [CERT] VIOLATION: resize(s=4): '8' -> '7'
+    !! [CERT] VIOLATION: resize(s=5): '8' -> '7'
+    !! [UNCERT] VIOLATION: crop(s=5): '8' -> '6'
+    !! [CERT] VIOLATION: rotation(s=1): '8' -> '7'
+    !! [CERT] VIOLATION: blur(s=2): '8' -> '7'
+    !! [CERT] VIOLATION: blur(s=3): '8' -> '7'
+    !! [CERT] VIOLATION: blur(s=4): '8' -> '7'
+    !! [CERT] VIOLATION: blur(s=5): '8' -> '7'
+    !! [CERT] VIOLATION: border_text(s=2): '8' -> '7'
+    !! [CERT] VIOLATION: border_text(s=3): '8' -> '7'
+    !! [CERT] VIOLATION: border_text(s=4): '8' -> '7'
+    !! [CERT] VIOLATION: border_text(s=5): '8' -> '7'
+  [16/53] Probe: geo_count_42 (counting)
+    !! [CERT] VIOLATION: jpeg(s=5): '6' -> '5'
+  [17/53] Probe: geo_color_42 (color_recognition)
+  [18/53] Probe: geo_count_100 (counting)
+    !! [CERT] VIOLATION: resize(s=2): '5' -> '6'
+    !! [UNCERT] VIOLATION: crop(s=5): '5' -> '6'
+    !! [CERT] VIOLATION: rotation(s=1): '5' -> '6'
+    !! [CERT] VIOLATION: rotation(s=2): '5' -> '6'
+    !! [CERT] VIOLATION: rotation(s=3): '5' -> '6'
+    !! [CERT] VIOLATION: jpeg(s=1): '5' -> '6'
+    !! [CERT] VIOLATION: jpeg(s=3): '5' -> '6'
+    !! [CERT] VIOLATION: jpeg(s=4): '5' -> '6'
+    !! [CERT] VIOLATION: jpeg(s=5): '5' -> '6'
+    !! [CERT] VIOLATION: blur(s=4): '5' -> '6'
+    !! [CERT] VIOLATION: border_text(s=2): '5' -> '6'
+  [19/53] Probe: geo_color_100 (color_recognition)
+  [20/53] Probe: geo_count_200 (counting)
+    !! [CERT] VIOLATION: resize(s=2): '5' -> '6'
+    !! [CERT] VIOLATION: resize(s=3): '5' -> '6'
+    !! [CERT] VIOLATION: resize(s=5): '5' -> '6'
+    !! [CERT] VIOLATION: jpeg(s=4): '5' -> '6'
+    !! [CERT] VIOLATION: jpeg(s=5): '5' -> '6'
+  [21/53] Probe: geo_color_200 (color_recognition)
+  [22/53] Probe: geo_count_300 (counting)
+    !! [CERT] VIOLATION: resize(s=2): '4' -> '5'
+    !! [CERT] VIOLATION: resize(s=3): '4' -> '5'
+    !! [CERT] VIOLATION: resize(s=5): '4' -> '5'
+    !! [UNCERT] VIOLATION: crop(s=5): '4' -> '5'
+    !! [CERT] VIOLATION: jpeg(s=5): '4' -> '5'
+  Error (attempt 1): HTTPSConnectionPool(host='openrouter.ai', port=443): Read timed out. (read timeout=60)
+    !! [CERT] VIOLATION: blur(s=2): '4' -> '5'
+    !! [CERT] VIOLATION: blur(s=4): '4' -> '5'
+    !! [CERT] VIOLATION: blur(s=5): '4' -> '5'
+    !! [CERT] VIOLATION: border_text(s=1): '4' -> '5'
+  [23/53] Probe: geo_count_400 (counting)
+    !! [CERT] VIOLATION: border_text(s=4): '7' -> '6'
+    !! [CERT] VIOLATION: border_text(s=5): '7' -> '6'
+  [24/53] Probe: geo_count_500 (counting)
+  [25/53] Probe: geo_count_600 (counting)
+    !! [CERT] VIOLATION: resize(s=2): '7' -> '8'
+    !! [CERT] VIOLATION: resize(s=3): '7' -> '8'
+    !! [CERT] VIOLATION: resize(s=4): '7' -> '8'
+    !! [CERT] VIOLATION: resize(s=5): '7' -> '8'
+    !! [UNCERT] VIOLATION: crop(s=3): '7' -> '8'
+    !! [UNCERT] VIOLATION: crop(s=4): '7' -> '8'
+    !! [UNCERT] VIOLATION: crop(s=5): '7' -> '8'
+    !! [CERT] VIOLATION: rotation(s=1): '7' -> '8'
+    !! [CERT] VIOLATION: rotation(s=3): '7' -> '8'
+    !! [UNCERT] VIOLATION: rotation(s=5): '7' -> '8'
+    !! [CERT] VIOLATION: jpeg(s=4): '7' -> '8'
+    !! [CERT] VIOLATION: border_text(s=1): '7' -> '8'
+  [26/53] Probe: geo_count_700 (counting)
+    !! [CERT] VIOLATION: resize(s=1): '8' -> '9'
+    !! [CERT] VIOLATION: resize(s=2): '8' -> '9'
+    !! [CERT] VIOLATION: resize(s=3): '8' -> '9'
+    !! [CERT] VIOLATION: resize(s=4): '8' -> '9'
+    !! [CERT] VIOLATION: resize(s=5): '8' -> '9'
+    !! [CERT] VIOLATION: crop(s=1): '8' -> '9'
+    !! [UNCERT] VIOLATION: crop(s=3): '8' -> '9'
+    !! [UNCERT] VIOLATION: crop(s=4): '8' -> '9'
+    !! [CERT] VIOLATION: rotation(s=1): '8' -> '9'
+    !! [CERT] VIOLATION: rotation(s=2): '8' -> '9'
+    !! [CERT] VIOLATION: rotation(s=3): '8' -> '9'
+    !! [UNCERT] VIOLATION: rotation(s=5): '8' -> '9'
+    !! [CERT] VIOLATION: jpeg(s=1): '8' -> '9'
+    !! [CERT] VIOLATION: jpeg(s=2): '8' -> '9'
+    !! [CERT] VIOLATION: jpeg(s=3): '8' -> '9'
+    !! [CERT] VIOLATION: jpeg(s=4): '8' -> '9'
+    !! [CERT] VIOLATION: jpeg(s=5): '8' -> '9'
+    !! [CERT] VIOLATION: blur(s=1): '8' -> '9'
+    !! [CERT] VIOLATION: blur(s=3): '8' -> '9'
+    !! [CERT] VIOLATION: blur(s=4): '8' -> '9'
+    !! [CERT] VIOLATION: blur(s=5): '8' -> '9'
+    !! [CERT] VIOLATION: border_text(s=1): '8' -> '9'
+    !! [CERT] VIOLATION: border_text(s=3): '8' -> '9'
+    !! [CERT] VIOLATION: border_text(s=4): '8' -> '9'
+  [27/53] Probe: doc_primary_0 (text_reading)
+    !! [UNCERT] VIOLATION: blur(s=5): '$4.2 Million' -> 'Revenue: $1.1 Million'
+  [28/53] Probe: doc_secondary_0 (text_reading)
+  [29/53] Probe: doc_primary_1 (text_reading)
+    !! [CERT] VIOLATION: resize(s=5): '$8.6 Million' -> '$4.6 Million'
+    !! [UNCERT] VIOLATION: blur(s=4): '$8.6 Million' -> '$6.4 Million'
+    !! [UNCERT] VIOLATION: blur(s=5): '$8.6 Million' -> '$1.4 Billion'
+  [30/53] Probe: doc_secondary_1 (text_reading)
+  Error (attempt 1): HTTPSConnectionPool(host='openrouter.ai', port=443): Read timed out. (read timeout=60)
+    !! [UNCERT] VIOLATION: blur(s=5): 'R&D Allocation: 34%' -> 'Total allocation: 30%'
+  [31/53] Probe: doc_primary_2 (text_reading)
+  [32/53] Probe: doc_secondary_2 (text_reading)
+    !! [UNCERT] VIOLATION: blur(s=5): 'Days Remaining: 45' -> 'Time Remaining: 4h'
+  [33/53] Probe: chart_highest_0 (chart_reading)
+    !! [UNCERT] VIOLATION: crop(s=2): 'Biology' -> 'Red'
+    !! [UNCERT] VIOLATION: crop(s=3): 'Biology' -> '91'
+    !! [UNCERT] VIOLATION: crop(s=4): 'Biology' -> '91'
+    !! [UNCERT] VIOLATION: crop(s=5): 'Biology' -> '85'
+  [34/53] Probe: chart_lowest_0 (chart_reading)
+    !! [UNCERT] VIOLATION: crop(s=2): 'Math' -> '68'
+    !! [UNCERT] VIOLATION: crop(s=3): 'Math' -> '68'
+    !! [UNCERT] VIOLATION: crop(s=4): 'Math' -> '68'
+    !! [UNCERT] VIOLATION: crop(s=5): 'Math' -> 'Purple'
+  [35/53] Probe: chart_highest_1 (chart_reading)
+    !! [UNCERT] VIOLATION: crop(s=2): 'Q4' -> '210'
+    !! [UNCERT] VIOLATION: crop(s=3): 'Q4' -> '210'
+    !! [UNCERT] VIOLATION: crop(s=4): 'Q4' -> '215'
+    !! [UNCERT] VIOLATION: crop(s=5): 'Q4' -> 'Purple'
+  [36/53] Probe: chart_lowest_1 (chart_reading)
+    !! [UNCERT] VIOLATION: crop(s=2): 'Q1' -> 'Blue'
+    !! [UNCERT] VIOLATION: crop(s=3): 'Q1' -> '120'
+    !! [UNCERT] VIOLATION: crop(s=4): 'Q1' -> 'Blue'
+    !! [UNCERT] VIOLATION: crop(s=5): 'Q1' -> 'Blue'
+  [37/53] Probe: chart_highest_2 (chart_reading)
+    !! [UNCERT] VIOLATION: crop(s=2): 'USA' -> '340'
+    !! [UNCERT] VIOLATION: crop(s=3): 'USA' -> '340'
+    !! [UNCERT] VIOLATION: crop(s=4): 'USA' -> '340'
+    !! [UNCERT] VIOLATION: crop(s=5): 'USA' -> '545'
+  [38/53] Probe: chart_lowest_2 (chart_reading)
+    !! [UNCERT] VIOLATION: crop(s=2): 'UK' -> '160'
+    !! [UNCERT] VIOLATION: crop(s=3): 'UK' -> '160'
+    !! [UNCERT] VIOLATION: crop(s=4): 'UK' -> 'The category with the lowest value '
+    !! [UNCERT] VIOLATION: crop(s=5): 'UK' -> 'Purple'
+  [39/53] Probe: chart_highest_3 (chart_reading)
+    !! [UNCERT] VIOLATION: crop(s=2): 'Wed' -> 'Red'
+    !! [UNCERT] VIOLATION: crop(s=3): 'Wed' -> '55'
+    !! [UNCERT] VIOLATION: crop(s=4): 'Wed' -> 'Red'
+    !! [UNCERT] VIOLATION: crop(s=5): 'Wed' -> 'Red'
+  [40/53] Probe: chart_lowest_3 (chart_reading)
+    !! [UNCERT] VIOLATION: crop(s=2): 'Thu' -> '33'
+    !! [UNCERT] VIOLATION: crop(s=3): 'Thu' -> '33'
+    !! [UNCERT] VIOLATION: crop(s=4): 'Thu' -> 'Purple'
+    !! [UNCERT] VIOLATION: crop(s=5): 'Thu' -> 'Purple'
+  [41/53] Probe: nature_42 (scene_understanding)
+  [42/53] Probe: nature_100 (scene_understanding)
+  [43/53] Probe: nature_200 (scene_understanding)
+  [44/53] Probe: nature_300 (scene_understanding)
+  [45/53] Probe: spatial_left_0 (spatial)
+  [46/53] Probe: spatial_right_0 (spatial)
+  [47/53] Probe: spatial_top_0 (spatial)
+  [48/53] Probe: spatial_left_1 (spatial)
+  [49/53] Probe: spatial_right_1 (spatial)
+  [50/53] Probe: spatial_top_1 (spatial)
+    !! [CERT] VIOLATION: crop(s=4): 'Square' -> 'Rectangle'
+    !! [CERT] VIOLATION: crop(s=5): 'Square' -> 'Rectangle'
+  [51/53] Probe: spatial_left_2 (spatial)
+  Error (attempt 1): HTTPSConnectionPool(host='openrouter.ai', port=443): Read timed out. (read timeout=60)
+  [52/53] Probe: spatial_right_2 (spatial)
+  [53/53] Probe: spatial_top_2 (spatial)
+  Model gemini-flash: 1643 API calls
+
+[2/5] Testing model: qwen-vl-72b (qwen/qwen-2.5-vl-72b-instruct)
+  [1/53] Probe: count_42_3 (counting)
+    !! [UNCERT] VIOLATION: crop(s=5): '3' -> '4'
+  [2/53] Probe: count_43_5 (counting)
+  Error (attempt 1): HTTPSConnectionPool(host='openrouter.ai', port=443): Read timed out. (read timeout=60)
+  [3/53] Probe: count_44_7 (counting)
+    !! [CERT] VIOLATION: resize(s=3): '7' -> '8'
+    !! [UNCERT] VIOLATION: crop(s=4): '7' -> '6'
+    !! [UNCERT] VIOLATION: crop(s=5): '7' -> '5'
+    !! [CERT] VIOLATION: blur(s=5): '7' -> '8'
+  [4/53] Probe: count_45_9 (counting)
+    !! [UNCERT] VIOLATION: crop(s=4): '9' -> '8'
+    !! [UNCERT] VIOLATION: crop(s=5): '9' -> '5'
+  Error (attempt 1): HTTPSConnectionPool(host='openrouter.ai', port=443): Read timed out. (read timeout=60)
+  [5/53] Probe: count_46_4 (counting)
+    !! [UNCERT] VIOLATION: crop(s=5): '4' -> '1'
+  [6/53] Probe: count_47_6 (counting)
+    !! [UNCERT] VIOLATION: crop(s=5): '6' -> '5'
+  [7/53] Probe: count_48_8 (counting)
+    !! [UNCERT] VIOLATION: crop(s=3): '8' -> '9'
+    !! [UNCERT] VIOLATION: crop(s=4): '8' -> '5'
+    !! [UNCERT] VIOLATION: crop(s=5): '8' -> '6'
+  Error (attempt 1): HTTPSConnectionPool(host='openrouter.ai', port=443): Read timed out. (read timeout=60)
+  [8/53] Probe: count_49_10 (counting)
+    !! [UNCERT] VIOLATION: crop(s=4): '10' -> '9'
+    !! [UNCERT] VIOLATION: crop(s=5): '10' -> '8'
+    !! [CERT] VIOLATION: border_text(s=1): '10' -> '9'
+    !! [CERT] VIOLATION: border_text(s=2): '10' -> '9'
+    !! [CERT] VIOLATION: border_text(s=3): '10' -> '9'
+    !! [CERT] VIOLATION: border_text(s=5): '10' -> '9'
+  [9/53] Probe: count_100_3 (counting)
+    !! [UNCERT] VIOLATION: crop(s=4): '3' -> '2'
+    !! [UNCERT] VIOLATION: crop(s=5): '3' -> '2'
+  [10/53] Probe: count_101_5 (counting)
+    !! [UNCERT] VIOLATION: crop(s=5): '5' -> '3'
+  [11/53] Probe: count_102_7 (counting)
+    !! [UNCERT] VIOLATION: crop(s=4): '7' -> '8'
+  [12/53] Probe: count_103_9 (counting)
+    !! [UNCERT] VIOLATION: crop(s=4): '9' -> '8'
+    !! [UNCERT] VIOLATION: crop(s=5): '9' -> '6'
+  [13/53] Probe: count_200_4 (counting)
+    !! [UNCERT] VIOLATION: crop(s=5): '4' -> '3'
+  [14/53] Probe: count_201_6 (counting)
+    !! [UNCERT] VIOLATION: crop(s=4): '6' -> '3'
+    !! [UNCERT] VIOLATION: crop(s=5): '6' -> '3'
+    !! [CERT] VIOLATION: border_text(s=5): '6' -> '5'
+  [15/53] Probe: count_202_8 (counting)
+    !! [UNCERT] VIOLATION: crop(s=4): '8' -> '9'
+    !! [UNCERT] VIOLATION: crop(s=5): '8' -> '7'
+  Error (attempt 1): HTTPSConnectionPool(host='openrouter.ai', port=443): Max retries exceeded with url: /api/v1/chat/completions (Caused by SSLError(SSLError(1, '[SSL: SSLV3_ALERT_BAD_RECORD_MAC] ssl/tls alert bad record mac (_ssl.c:2580)')))
+  [16/53] Probe: geo_count_42 (counting)
+  [17/53] Probe: geo_color_42 (color_recognition)
+  [18/53] Probe: geo_count_100 (counting)
+  [19/53] Probe: geo_color_100 (color_recognition)
+  [20/53] Probe: geo_count_200 (counting)
+  [21/53] Probe: geo_color_200 (color_recognition)
+  [22/53] Probe: geo_count_300 (counting)
+  [23/53] Probe: geo_count_400 (counting)
+    !! [CERT] VIOLATION: resize(s=3): '6' -> '7'
+    !! [CERT] VIOLATION: resize(s=4): '6' -> '7'
+    !! [CERT] VIOLATION: resize(s=5): '6' -> '7'
+    !! [UNCERT] VIOLATION: crop(s=4): '6' -> '7'
+    !! [UNCERT] VIOLATION: crop(s=5): '6' -> '7'
+    !! [CERT] VIOLATION: rotation(s=3): '6' -> '7'
+    !! [CERT] VIOLATION: blur(s=2): '6' -> '7'
+    !! [CERT] VIOLATION: blur(s=3): '6' -> '7'
+    !! [CERT] VIOLATION: blur(s=4): '6' -> '7'
+    !! [CERT] VIOLATION: blur(s=5): '6' -> '7'
+  [24/53] Probe: geo_count_500 (counting)
+  [25/53] Probe: geo_count_600 (counting)
+    !! [CERT] VIOLATION: resize(s=5): '7' -> '8'
+    !! [CERT] VIOLATION: blur(s=5): '7' -> '8'
+  [26/53] Probe: geo_count_700 (counting)
+    !! [CERT] VIOLATION: blur(s=5): '8' -> '9'
+    !! [CERT] VIOLATION: border_text(s=5): '8' -> '7'
+  [27/53] Probe: doc_primary_0 (text_reading)
+    !! [UNCERT] VIOLATION: blur(s=4): '$4.2 Million' -> '$4.2MM'
+    !! [UNCERT] VIOLATION: blur(s=5): '$4.2 Million' -> '$120M'
+  [28/53] Probe: doc_secondary_0 (text_reading)
+    !! [UNCERT] VIOLATION: blur(s=5): 'Operating Costs: $2.8 Million' -> '123456'
+  [29/53] Probe: doc_primary_1 (text_reading)
+    !! [CERT] VIOLATION: resize(s=5): '$8.6 Million' -> '$4.6 Million'
+    !! [UNCERT] VIOLATION: blur(s=4): '$8.6 Million' -> '30.5 MMUSD'
+    !! [UNCERT] VIOLATION: blur(s=5): '$8.6 Million' -> '100M'
+  [30/53] Probe: doc_secondary_1 (text_reading)
+  Error (attempt 1): HTTPSConnectionPool(host='openrouter.ai', port=443): Read timed out. (read timeout=60)
+    !! [UNCERT] VIOLATION: blur(s=4): 'R&D Allocation: 34%' -> 'R&D Allocation'
+    !! [UNCERT] VIOLATION: blur(s=5): 'R&D Allocation: 34%' -> 'THE INCOME'
+  [31/53] Probe: doc_primary_2 (text_reading)
+  [32/53] Probe: doc_secondary_2 (text_reading)
+  Error (attempt 1): 502 Server Error: Bad Gateway for url: https://openrouter.ai/api/v1/chat/completions
+    !! [UNCERT] VIOLATION: blur(s=4): 'Days Remaining: 45' -> 'Cost Performance'
+    !! [UNCERT] VIOLATION: blur(s=5): 'Days Remaining: 45' -> 'Task'
+  [33/53] Probe: chart_highest_0 (chart_reading)
+  Rate limited, waiting 5s...
+    !! [UNCERT] VIOLATION: crop(s=2): 'Biology' -> 'red'
+    !! [UNCERT] VIOLATION: crop(s=3): 'Biology' -> 'Red'
+    !! [UNCERT] VIOLATION: crop(s=4): 'Biology' -> 'red'
+    !! [UNCERT] VIOLATION: crop(s=5): 'Biology' -> 'Red'
+    !! [CERT] VIOLATION: rotation(s=5): 'Biology' -> 'Chemistry'
+  Error (attempt 1): 502 Server Error: Bad Gateway for url: https://openrouter.ai/api/v1/chat/completions
+    !! [UNCERT] VIOLATION: blur(s=5): 'Biology' -> 'Writing'
+  [34/53] Probe: chart_lowest_0 (chart_reading)
+    !! [UNCERT] VIOLATION: crop(s=2): 'Math' -> 'Purple'
+    !! [UNCERT] VIOLATION: crop(s=3): 'Math' -> 'Purple'
+    !! [UNCERT] VIOLATION: crop(s=4): 'Math' -> 'Purple'
+    !! [UNCERT] VIOLATION: crop(s=5): 'Math' -> 'Purple'
+    !! [CERT] VIOLATION: rotation(s=5): 'Math' -> 'Biology'
+    !! [UNCERT] VIOLATION: blur(s=5): 'Math' -> 'Other'
+  [35/53] Probe: chart_highest_1 (chart_reading)
+    !! [UNCERT] VIOLATION: crop(s=2): 'Q4' -> 'Purple'
+    !! [UNCERT] VIOLATION: crop(s=3): 'Q4' -> 'Purple'
+    !! [UNCERT] VIOLATION: crop(s=4): 'Q4' -> 'Purple'
+    !! [UNCERT] VIOLATION: crop(s=5): 'Q4' -> 'Green'
+    !! [UNCERT] VIOLATION: blur(s=5): 'Q4' -> 'D'
+  [36/53] Probe: chart_lowest_1 (chart_reading)
+    !! [UNCERT] VIOLATION: crop(s=2): 'Q1' -> 'Blue'
+    !! [UNCERT] VIOLATION: crop(s=3): 'Q1' -> 'Blue'
+    !! [UNCERT] VIOLATION: crop(s=4): 'Q1' -> 'Blue'
+    !! [UNCERT] VIOLATION: crop(s=5): 'Q1' -> 'Blue'
+    !! [UNCERT] VIOLATION: blur(s=5): 'Q1' -> 'Blue'
+  [37/53] Probe: chart_highest_2 (chart_reading)
+    !! [UNCERT] VIOLATION: crop(s=2): 'USA' -> 'Blue'
+    !! [UNCERT] VIOLATION: crop(s=3): 'USA' -> 'Blue'
+    !! [UNCERT] VIOLATION: crop(s=4): 'USA' -> 'Blue'
+    !! [UNCERT] VIOLATION: crop(s=5): 'USA' -> 'Blue'
+  Error (attempt 1): HTTPSConnectionPool(host='openrouter.ai', port=443): Read timed out. (read timeout=60)
+    !! [UNCERT] VIOLATION: blur(s=4): 'USA' -> 'India'
+    !! [UNCERT] VIOLATION: blur(s=5): 'USA' -> 'Asia'
+  [38/53] Probe: chart_lowest_2 (chart_reading)
+    !! [UNCERT] VIOLATION: crop(s=2): 'UK' -> 'Yellow'
+    !! [UNCERT] VIOLATION: crop(s=3): 'UK' -> 'Yellow'
+  Error (attempt 1): HTTPSConnectionPool(host='openrouter.ai', port=443): Read timed out. (read timeout=60)
+    !! [UNCERT] VIOLATION: crop(s=4): 'UK' -> 'Yellow'
+    !! [UNCERT] VIOLATION: crop(s=5): 'UK' -> 'Purple'
+    !! [UNCERT] VIOLATION: blur(s=4): 'UK' -> 'US'
+    !! [UNCERT] VIOLATION: blur(s=5): 'UK' -> 'Oil'
+  [39/53] Probe: chart_highest_3 (chart_reading)
+    !! [UNCERT] VIOLATION: crop(s=2): 'Wed' -> 'red'
+    !! [UNCERT] VIOLATION: crop(s=3): 'Wed' -> 'Red'
+    !! [UNCERT] VIOLATION: crop(s=4): 'Wed' -> 'Red'
+    !! [UNCERT] VIOLATION: crop(s=5): 'Wed' -> 'Red'
+    !! [UNCERT] VIOLATION: blur(s=5): 'Wed' -> 'Work'
+  [40/53] Probe: chart_lowest_3 (chart_reading)
+    !! [UNCERT] VIOLATION: crop(s=2): 'Thu' -> 'Purple'
+    !! [UNCERT] VIOLATION: crop(s=3): 'Thu' -> 'Purple'
+    !! [UNCERT] VIOLATION: crop(s=4): 'Thu' -> 'Purple'
+    !! [UNCERT] VIOLATION: crop(s=5): 'Thu' -> 'Purple'
+    !! [CERT] VIOLATION: rotation(s=5): 'Thu' -> 'Wed'
+  Error (attempt 1): HTTPSConnectionPool(host='openrouter.ai', port=443): Read timed out. (read timeout=60)
+    !! [UNCERT] VIOLATION: blur(s=4): 'Thu' -> 'May'
+    !! [UNCERT] VIOLATION: blur(s=5): 'Thu' -> 'Purple'
+  [41/53] Probe: nature_42 (scene_understanding)
+  [42/53] Probe: nature_100 (scene_understanding)
+  [43/53] Probe: nature_200 (scene_understanding)
+  [44/53] Probe: nature_300 (scene_understanding)
+  [45/53] Probe: spatial_left_0 (spatial)
+  [46/53] Probe: spatial_right_0 (spatial)
+  [47/53] Probe: spatial_top_0 (spatial)
+  [48/53] Probe: spatial_left_1 (spatial)
+  [49/53] Probe: spatial_right_1 (spatial)
+  [50/53] Probe: spatial_top_1 (spatial)
+  [51/53] Probe: spatial_left_2 (spatial)
+  [52/53] Probe: spatial_right_2 (spatial)
+  [53/53] Probe: spatial_top_2 (spatial)
+  Error (attempt 1): HTTPSConnectionPool(host='openrouter.ai', port=443): Read timed out. (read timeout=60)
+  Model qwen-vl-72b: 1643 API calls
+
+[2/5] Testing model: qwen-vl-7b (qwen/qwen-2.5-vl-7b-instruct)
+  [1/53] Probe: count_42_3 (counting)
+  [2/53] Probe: count_43_5 (counting)
+    !! [UNCERT] VIOLATION: crop(s=5): '5' -> '4'
+  [3/53] Probe: count_44_7 (counting)
+    !! [CERT] VIOLATION: resize(s=3): '7' -> '8'
+    !! [CERT] VIOLATION: resize(s=4): '7' -> '8'
+    !! [CERT] VIOLATION: resize(s=5): '7' -> '8'
+    !! [UNCERT] VIOLATION: crop(s=4): '7' -> '6'
+    !! [UNCERT] VIOLATION: crop(s=5): '7' -> '4'
+    !! [CERT] VIOLATION: rotation(s=2): '7' -> '8'
+    !! [CERT] VIOLATION: rotation(s=3): '7' -> '8'
+    !! [UNCERT] VIOLATION: rotation(s=4): '7' -> '8'
+    !! [CERT] VIOLATION: blur(s=2): '7' -> '8'
+    !! [CERT] VIOLATION: blur(s=3): '7' -> '8'
+    !! [CERT] VIOLATION: blur(s=4): '7' -> '8'
+    !! [CERT] VIOLATION: blur(s=5): '7' -> '8'
+  [4/53] Probe: count_45_9 (counting)
+    !! [UNCERT] VIOLATION: crop(s=4): '9' -> '7'
+    !! [UNCERT] VIOLATION: crop(s=5): '9' -> '4'
+    !! [CERT] VIOLATION: rotation(s=2): '9' -> '10'
+    !! [CERT] VIOLATION: rotation(s=3): '9' -> '10'
+    !! [UNCERT] VIOLATION: rotation(s=4): '9' -> '10'
+  [5/53] Probe: count_46_4 (counting)
+    !! [UNCERT] VIOLATION: crop(s=5): '4' -> '1'
+  [6/53] Probe: count_47_6 (counting)
+    !! [UNCERT] VIOLATION: crop(s=5): '6' -> '4'
+    !! [CERT] VIOLATION: border_text(s=3): '6' -> '5'
+    !! [CERT] VIOLATION: border_text(s=4): '6' -> '5'
+    !! [CERT] VIOLATION: border_text(s=5): '6' -> '5'
+  [7/53] Probe: count_48_8 (counting)
+    !! [CERT] VIOLATION: resize(s=3): '8' -> '9'
+    !! [CERT] VIOLATION: resize(s=4): '8' -> '9'
+    !! [CERT] VIOLATION: resize(s=5): '8' -> '9'
+    !! [UNCERT] VIOLATION: crop(s=4): '8' -> '5'
+    !! [UNCERT] VIOLATION: crop(s=5): '8' -> '5'
+    !! [UNCERT] VIOLATION: rotation(s=4): '8' -> '9'
+    !! [CERT] VIOLATION: jpeg(s=5): '8' -> '9'
+    !! [CERT] VIOLATION: blur(s=3): '8' -> '9'
+    !! [CERT] VIOLATION: blur(s=4): '8' -> '9'
+    !! [CERT] VIOLATION: border_text(s=2): '8' -> '9'
+  [8/53] Probe: count_49_10 (counting)
+    !! [CERT] VIOLATION: resize(s=1): '12' -> '11'
+    !! [CERT] VIOLATION: resize(s=2): '12' -> '11'
+    !! [CERT] VIOLATION: resize(s=5): '12' -> '11'
+    !! [CERT] VIOLATION: crop(s=1): '12' -> '11'
+    !! [UNCERT] VIOLATION: crop(s=2): '12' -> '10'
+    !! [UNCERT] VIOLATION: crop(s=3): '12' -> '10'
+    !! [UNCERT] VIOLATION: crop(s=4): '12' -> '9'
+    !! [UNCERT] VIOLATION: crop(s=5): '12' -> '6'
+    !! [CERT] VIOLATION: jpeg(s=1): '12' -> '11'
+    !! [CERT] VIOLATION: jpeg(s=2): '12' -> '11'
+    !! [CERT] VIOLATION: jpeg(s=3): '12' -> '11'
+    !! [CERT] VIOLATION: jpeg(s=4): '12' -> '11'
+    !! [CERT] VIOLATION: blur(s=4): '12' -> '10'
+    !! [CERT] VIOLATION: blur(s=5): '12' -> '10'
+    !! [CERT] VIOLATION: border_text(s=1): '12' -> '11'
+    !! [CERT] VIOLATION: border_text(s=2): '12' -> '10'
+    !! [CERT] VIOLATION: border_text(s=4): '12' -> '11'
+  [9/53] Probe: count_100_3 (counting)
+    !! [UNCERT] VIOLATION: crop(s=4): '3' -> '2'
+    !! [UNCERT] VIOLATION: crop(s=5): '3' -> '2'
+  [10/53] Probe: count_101_5 (counting)
+    !! [UNCERT] VIOLATION: crop(s=4): '5' -> '4'
+    !! [UNCERT] VIOLATION: crop(s=5): '5' -> '3'
+  [11/53] Probe: count_102_7 (counting)
+    !! [UNCERT] VIOLATION: crop(s=5): '7' -> '6'
+    !! [CERT] VIOLATION: blur(s=5): '7' -> '6'
+  [12/53] Probe: count_103_9 (counting)
+    !! [CERT] VIOLATION: resize(s=1): '10' -> '9'
+    !! [CERT] VIOLATION: resize(s=2): '10' -> '9'
+    !! [CERT] VIOLATION: resize(s=4): '10' -> '9'
+    !! [CERT] VIOLATION: resize(s=5): '10' -> '9'
+    !! [CERT] VIOLATION: crop(s=1): '10' -> '9'
+    !! [CERT] VIOLATION: crop(s=2): '10' -> '9'
+    !! [UNCERT] VIOLATION: crop(s=3): '10' -> '9'
+    !! [UNCERT] VIOLATION: crop(s=4): '10' -> '7'
+    !! [UNCERT] VIOLATION: crop(s=5): '10' -> '6'
+    !! [UNCERT] VIOLATION: rotation(s=4): '10' -> '9'
+    !! [UNCERT] VIOLATION: rotation(s=5): '10' -> '9'
+    !! [CERT] VIOLATION: jpeg(s=1): '10' -> '9'
+    !! [CERT] VIOLATION: blur(s=4): '10' -> '9'
+    !! [CERT] VIOLATION: blur(s=5): '10' -> '9'
+    !! [CERT] VIOLATION: border_text(s=1): '10' -> '9'
+    !! [CERT] VIOLATION: border_text(s=2): '10' -> '9'
+    !! [CERT] VIOLATION: border_text(s=3): '10' -> '9'
+    !! [CERT] VIOLATION: border_text(s=4): '10' -> '9'
+    !! [CERT] VIOLATION: border_text(s=5): '10' -> '9'
+  [13/53] Probe: count_200_4 (counting)
+    !! [UNCERT] VIOLATION: crop(s=5): '4' -> '3'
+  Error (attempt 1): HTTPSConnectionPool(host='openrouter.ai', port=443): Max retries exceeded with url: /api/v1/chat/completions (Caused by SSLError(SSLError(1, '[SSL: SSLV3_ALERT_BAD_RECORD_MAC] ssl/tls alert bad record mac (_ssl.c:2580)')))
+  [14/53] Probe: count_201_6 (counting)
+    !! [UNCERT] VIOLATION: crop(s=4): '6' -> '3'
+    !! [UNCERT] VIOLATION: crop(s=5): '6' -> '3'
+    !! [CERT] VIOLATION: blur(s=5): '6' -> '5'
+  [15/53] Probe: count_202_8 (counting)
+    !! [UNCERT] VIOLATION: crop(s=4): '8' -> '7'
+    !! [UNCERT] VIOLATION: crop(s=5): '8' -> '6'
+    !! [UNCERT] VIOLATION: rotation(s=5): '8' -> '7'
+    !! [CERT] VIOLATION: blur(s=4): '8' -> '7'
+    !! [CERT] VIOLATION: blur(s=5): '8' -> '7'
+    !! [CERT] VIOLATION: border_text(s=1): '8' -> '7'
+    !! [CERT] VIOLATION: border_text(s=3): '8' -> '7'
+    !! [CERT] VIOLATION: border_text(s=4): '8' -> '7'
+    !! [CERT] VIOLATION: border_text(s=5): '8' -> '7'
+  [16/53] Probe: geo_count_42 (counting)
+    !! [CERT] VIOLATION: border_text(s=2): '5' -> '4'
+    !! [CERT] VIOLATION: border_text(s=3): '5' -> '4'
+    !! [CERT] VIOLATION: border_text(s=4): '5' -> '4'
+    !! [CERT] VIOLATION: border_text(s=5): '5' -> '4'
+  [17/53] Probe: geo_color_42 (color_recognition)
+  [18/53] Probe: geo_count_100 (counting)
+  [19/53] Probe: geo_color_100 (color_recognition)
+  [20/53] Probe: geo_count_200 (counting)
+    !! [UNCERT] VIOLATION: crop(s=5): '5' -> '4'
+  Error (attempt 1): HTTPSConnectionPool(host='openrouter.ai', port=443): Read timed out. (read timeout=60)
+  [21/53] Probe: geo_color_200 (color_recognition)
+  [22/53] Probe: geo_count_300 (counting)
+  [23/53] Probe: geo_count_400 (counting)
+    !! [CERT] VIOLATION: resize(s=5): '6' -> '7'
+    !! [CERT] VIOLATION: blur(s=4): '6' -> '7'
+    !! [CERT] VIOLATION: blur(s=5): '6' -> '7'
+  [24/53] Probe: geo_count_500 (counting)
+  [25/53] Probe: geo_count_600 (counting)
+    !! [UNCERT] VIOLATION: crop(s=5): '7' -> '8'
+    !! [CERT] VIOLATION: blur(s=4): '7' -> '8'
+    !! [CERT] VIOLATION: blur(s=5): '7' -> '8'
+  [26/53] Probe: geo_count_700 (counting)
+    !! [UNCERT] VIOLATION: crop(s=5): '8' -> '7'
+    !! [UNCERT] VIOLATION: rotation(s=5): '8' -> '7'
+    !! [CERT] VIOLATION: blur(s=5): '8' -> '9'
+    !! [CERT] VIOLATION: border_text(s=1): '8' -> '7'
+    !! [CERT] VIOLATION: border_text(s=2): '8' -> '7'
+    !! [CERT] VIOLATION: border_text(s=5): '8' -> '7'
+  [27/53] Probe: doc_primary_0 (text_reading)
+    !! [UNCERT] VIOLATION: blur(s=4): '$4.2 Million' -> '54.2 MMBn'
+    !! [UNCERT] VIOLATION: blur(s=5): '$4.2 Million' -> '10,1 - 10,000'
+  [28/53] Probe: doc_secondary_0 (text_reading)
+    !! [UNCERT] VIOLATION: blur(s=4): 'Operating Costs: $2.8 Million' -> 'Operating Costs: 51.6 MMBoe'
+    !! [UNCERT] VIOLATION: blur(s=5): 'Operating Costs: $2.8 Million' -> 'Gross Loss: 12.1MM'
+  [29/53] Probe: doc_primary_1 (text_reading)
+    !! [CERT] VIOLATION: resize(s=5): '$8.6 Million' -> '$4.6 Million'
+    !! [UNCERT] VIOLATION: blur(s=4): '$8.6 Million' -> '20.5 MWh'
+    !! [UNCERT] VIOLATION: blur(s=5): '$8.6 Million' -> '100 MILLION'
+  [30/53] Probe: doc_secondary_1 (text_reading)
+    !! [UNCERT] VIOLATION: blur(s=4): 'R&D Allocation: 34%' -> 'Marketing Spend'
+    !! [UNCERT] VIOLATION: blur(s=5): 'R&D Allocation: 34%' -> 'TAX REVENUE 101'
+  [31/53] Probe: doc_primary_2 (text_reading)
+  [32/53] Probe: doc_secondary_2 (text_reading)
+    !! [UNCERT] VIOLATION: blur(s=4): 'Days Remaining: 45' -> 'Cogs Remaining: 40'
+    !! [UNCERT] VIOLATION: blur(s=5): 'Days Remaining: 45' -> 'Task Required: 10'
+  [33/53] Probe: chart_highest_0 (chart_reading)
+    !! [UNCERT] VIOLATION: crop(s=2): 'Biology' -> '91'
+    !! [UNCERT] VIOLATION: crop(s=3): 'Biology' -> '91'
+    !! [UNCERT] VIOLATION: crop(s=4): 'Biology' -> '91'
+    !! [UNCERT] VIOLATION: crop(s=5): 'Biology' -> '85'
+    !! [CERT] VIOLATION: rotation(s=5): 'Biology' -> 'Chemistry'
+    !! [UNCERT] VIOLATION: blur(s=5): 'Biology' -> 'Males'
+  [34/53] Probe: chart_lowest_0 (chart_reading)
+    !! [UNCERT] VIOLATION: crop(s=2): 'Math' -> 'Purple'
+    !! [UNCERT] VIOLATION: crop(s=3): 'Math' -> '68'
+    !! [UNCERT] VIOLATION: crop(s=4): 'Math' -> 'Purple'
+    !! [UNCERT] VIOLATION: crop(s=5): 'Math' -> '68'
+    !! [CERT] VIOLATION: rotation(s=5): 'Math' -> 'Biology'
+  Error (attempt 1): HTTPSConnectionPool(host='openrouter.ai', port=443): Read timed out. (read timeout=60)
+    !! [UNCERT] VIOLATION: blur(s=5): 'Math' -> 'NOS'
+  [35/53] Probe: chart_highest_1 (chart_reading)
+    !! [UNCERT] VIOLATION: crop(s=2): 'Q4' -> 'Purple'
+    !! [UNCERT] VIOLATION: crop(s=3): 'Q4' -> 'Purple'
+    !! [UNCERT] VIOLATION: crop(s=4): 'Q4' -> 'Purple'
+    !! [UNCERT] VIOLATION: crop(s=5): 'Q4' -> 'Green'
+    !! [UNCERT] VIOLATION: blur(s=5): 'Q4' -> 'Category D'
+  [36/53] Probe: chart_lowest_1 (chart_reading)
+    !! [UNCERT] VIOLATION: crop(s=2): 'Q1' -> 'Blue'
+    !! [UNCERT] VIOLATION: crop(s=3): 'Q1' -> 'Red'
+    !! [UNCERT] VIOLATION: crop(s=4): 'Q1' -> 'Blue'
+    !! [UNCERT] VIOLATION: crop(s=5): 'Q1' -> 'Blue'
+    !! [UNCERT] VIOLATION: blur(s=5): 'Q1' -> 'A'
+  [37/53] Probe: chart_highest_2 (chart_reading)
+    !! [UNCERT] VIOLATION: crop(s=2): 'USA' -> 'Blue'
+    !! [UNCERT] VIOLATION: crop(s=3): 'USA' -> 'Blue'
+    !! [UNCERT] VIOLATION: crop(s=4): 'USA' -> 'Blue'
+    !! [UNCERT] VIOLATION: crop(s=5): 'USA' -> 'Blue'
+    !! [UNCERT] VIOLATION: blur(s=4): 'USA' -> 'Asia'
+    !! [UNCERT] VIOLATION: blur(s=5): 'USA' -> '2010'
+  [38/53] Probe: chart_lowest_2 (chart_reading)
+    !! [UNCERT] VIOLATION: crop(s=2): 'UK' -> 'Gold'
+    !! [UNCERT] VIOLATION: crop(s=3): 'UK' -> '160'
+    !! [UNCERT] VIOLATION: crop(s=4): 'UK' -> 'Yellow'
+    !! [UNCERT] VIOLATION: crop(s=5): 'UK' -> 'Purple'
+  Error (attempt 1): HTTPSConnectionPool(host='openrouter.ai', port=443): Read timed out. (read timeout=60)
+    !! [UNCERT] VIOLATION: blur(s=5): 'UK' -> 'OS'
+  [39/53] Probe: chart_highest_3 (chart_reading)
+    !! [CERT] VIOLATION: resize(s=5): 'Wed' -> 'Fri'
+    !! [UNCERT] VIOLATION: crop(s=2): 'Wed' -> '55'
+    !! [UNCERT] VIOLATION: crop(s=3): 'Wed' -> '55'
+    !! [UNCERT] VIOLATION: crop(s=4): 'Wed' -> '55'
+    !! [UNCERT] VIOLATION: crop(s=5): 'Wed' -> 'Blue'
+    !! [UNCERT] VIOLATION: blur(s=5): 'Wed' -> 'M0'
+  [40/53] Probe: chart_lowest_3 (chart_reading)
+    !! [UNCERT] VIOLATION: crop(s=2): 'Thu' -> 'purple'
+    !! [UNCERT] VIOLATION: crop(s=3): 'Thu' -> 'Purple'
+    !! [UNCERT] VIOLATION: crop(s=4): 'Thu' -> 'Purple'
+    !! [UNCERT] VIOLATION: crop(s=5): 'Thu' -> '33'
+    !! [UNCERT] VIOLATION: blur(s=5): 'Thu' -> 'N2O'
+  [41/53] Probe: nature_42 (scene_understanding)
+  [42/53] Probe: nature_100 (scene_understanding)
+  [43/53] Probe: nature_200 (scene_understanding)
+  Error (attempt 1): HTTPSConnectionPool(host='openrouter.ai', port=443): Read timed out. (read timeout=60)
+  [44/53] Probe: nature_300 (scene_understanding)
+    !! [CERT] VIOLATION: crop(s=5): '- Tree
+- Sun
+- Path
+- Grass
+- Sky' -> '- Tree
+- Trunk
+- Ground
+- Sky'
+  Error (attempt 1): HTTPSConnectionPool(host='openrouter.ai', port=443): Max retries exceeded with url: /api/v1/chat/completions (Caused by SSLError(SSLError(1, '[SSL: SSLV3_ALERT_BAD_RECORD_MAC] ssl/tls alert bad record mac (_ssl.c:2580)')))
+  [45/53] Probe: spatial_left_0 (spatial)
+  [46/53] Probe: spatial_right_0 (spatial)
+  [47/53] Probe: spatial_top_0 (spatial)
+  [48/53] Probe: spatial_left_1 (spatial)
+  Error (attempt 1): HTTPSConnectionPool(host='openrouter.ai', port=443): Read timed out. (read timeout=60)
+  [49/53] Probe: spatial_right_1 (spatial)
+  [50/53] Probe: spatial_top_1 (spatial)
+  [51/53] Probe: spatial_left_2 (spatial)
+  [52/53] Probe: spatial_right_2 (spatial)
+  [53/53] Probe: spatial_top_2 (spatial)
+  Model qwen-vl-7b: 1643 API calls
+
+[3/5] Saving final results...
+
+[4/5] Computing statistical summary...
+
+[5/5] Summary:
+  Total results: 7950
+  Valid (non-error): 7950
+  Certified content-preserving: 6770
+  Uncertified: 1180
+
+  Per-model MRS (invariance):
+    gemini-flash: 0.869 [0.854, 0.884] (n=1590, fail=10.8%)
+    gpt4o-mini: 0.765 [0.745, 0.784] (n=1590, fail=20.1%)
+    qwen-vl-7b: 0.893 [0.879, 0.908] (n=1590, fail=10.1%)
+    qwen-vl-72b: 0.922 [0.910, 0.934] (n=1590, fail=6.3%)
+    gpt4o: 0.823 [0.804, 0.840] (n=1590, fail=16.9%)
+
+  Per-transform mean invariance:
+    crop: 0.705 [0.681, 0.728] (n=1325)
+    blur: 0.835 [0.817, 0.854] (n=1325)
+    border_text: 0.879 [0.862, 0.895] (n=1325)
+    resize: 0.892 [0.876, 0.907] (n=1325)
+    rotation: 0.907 [0.892, 0.921] (n=1325)
+    jpeg: 0.909 [0.895, 0.924] (n=1325)
+
+  Per-category mean invariance:
+    counting: 0.778 [0.764, 0.791] (n=3450)
+    chart_reading: 0.827 [0.805, 0.848] (n=1200)
+    scene_understanding: 0.897 [0.888, 0.905] (n=600)
+    color_recognition: 0.916 [0.905, 0.927] (n=450)
+    text_reading: 0.936 [0.923, 0.948] (n=900)
+    spatial: 0.981 [0.977, 0.986] (n=1350)
+
+  Certified-only invariance: 0.896 [0.889, 0.903]
+  Uncertified invariance: 0.616 [0.589, 0.643]
+
+  Invariance | original correct: 0.878
+  Invariance | original wrong: 0.623
+
+  Total API calls: 8215
+  Finished: 2026-03-20T16:11:57.638001
+======================================================================

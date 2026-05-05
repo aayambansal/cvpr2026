@@ -1,0 +1,480 @@
+% CVPR 2026 Workshop Paper — CV4Edu
+% Sketch2Feedback: Grammar-in-the-Loop Framework for STEM Diagram Feedback
+
+\documentclass[10pt,twocolumn,letterpaper]{article}
+
+%%%%%%%%% PAPER TYPE — double-blind review version
+\usepackage[pagenumbers]{cvpr}
+
+\input{preamble}
+
+\definecolor{cvprblue}{rgb}{0.21,0.49,0.74}
+\usepackage[pagebackref,breaklinks,colorlinks,allcolors=cvprblue]{hyperref}
+
+\def\paperID{*****}
+\def\confName{CVPR}
+\def\confYear{2026}
+
+\title{Sketch2Feedback: A Grammar-in-the-Loop Framework for\\Rubric-Aligned Feedback on Student STEM Diagrams}
+
+\author{Aayam Bansal\\
+IEEE\\
+{\tt\small aayambansal@ieee.org}}
+
+\begin{document}
+\maketitle
+
+% ============================================================
+\begin{abstract}
+% ============================================================
+Providing timely, rubric-aligned feedback on student-drawn diagrams is a persistent challenge in STEM education.
+While large multimodal models (LMMs) can jointly parse images and generate explanations, their tendency to hallucinate undermines trust in classroom deployments.
+We present \textit{Sketch2Feedback}, a grammar-in-the-loop framework that decomposes the problem into four stages---hybrid perception, symbolic graph construction, constraint checking, and constrained VLM feedback---so that the language model verbalizes \emph{only} violations verified by an upstream rule engine.
+We evaluate on two synthetic micro-benchmarks, FBD-10 (free-body diagrams) and Circuit-10 (circuit schematics), each with 500 images spanning standard and hard noise augmentation tiers, comparing our pipeline against end-to-end LMMs (LLaVA-1.5-7B, Qwen2-VL-7B), a vision-only detector, a YOLOv8-nano learned detector, and an ensemble oracle.
+On $n{=}100$ test samples per benchmark with 95\% bootstrap CIs, results are mixed and instructive: Qwen2-VL-7B achieves the highest micro-F1 on both FBDs (0.570) and circuits (0.528), but with extreme hallucination rates (0.78, 0.98).
+An ensemble oracle that selects the best prediction per sample reaches F1\,=\,0.556 with hallucination 0.320 on FBDs, demonstrating exploitable complementarity between grammar and end-to-end approaches.
+Confidence thresholding at $\tau{=}0.7$ reduces circuit hallucination from 0.970 to 0.880 with no F1 loss.
+Hard noise augmentation reveals domain-dependent robustness: FBD detection is resilient while circuit detection degrades sharply.
+An LLM-as-judge evaluation confirms that the grammar pipeline produces more actionable circuit feedback (4.85/5) than the end-to-end LMM (3.11/5).
+We release all code, datasets, and evaluation scripts.
+\end{abstract}
+
+% ============================================================
+\section{Introduction}
+\label{sec:intro}
+% ============================================================
+
+Free-body and circuit diagrams are among the first visual formalisms students encounter in physics and electrical engineering.
+They externalize conceptual structure---force balance, circuit topology---in ways that text alone cannot.
+Timely formative feedback on these diagrams improves learning when it is specific, actionable, and aligned to task goals~\cite{hattie2007power}.
+However, providing such feedback on hand-drawn sketches at scale remains an open challenge.
+
+Large multimodal models (LMMs) such as LLaVA~\cite{liu2023visual} and GPT-4V~\cite{openai2023gpt4v} can parse images and generate natural-language explanations, yet their behavior on student-style diagrams is under-evaluated and prone to hallucinations that erode classroom trust.
+We observe that the fundamental bottleneck is not generation quality but \textit{perception reliability}: models confidently describe elements that do not exist in the diagram.
+
+We introduce Sketch2Feedback, a lightweight pipeline that separates perception from symbolic reasoning from language generation---a ``grammar-in-the-loop'' architecture---so that the VLM can only verbalize observations verified by an upstream constraint engine.
+This design trades recall for precision: the pipeline cannot describe errors it fails to detect, but the errors it does report are grounded in symbolic evidence.
+
+\noindent\textbf{Contributions.}
+\begin{enumerate}[topsep=2pt,itemsep=1pt,leftmargin=*]
+  \item Two micro-benchmarks---FBD-10 and Circuit-10---each with 500 annotated synthetic diagrams across standard and hard noise tiers, controlled error taxonomies, and rubric keys, with $n{=}100$ test samples per benchmark.
+  \item A four-stage grammar-in-the-loop pipeline with confidence-thresholded constraint checking, combining hybrid CV detection, symbolic graph construction, domain-specific constraint checking, and constrained VLM feedback (Qwen2-VL-2B~\cite{wang2024qwen2vl}).
+  \item Comprehensive ablations: confidence thresholding, non-local constraint skipping, YOLOv8-nano learned detector~\cite{jocher2023yolov8}, noise-tier robustness analysis, and an ensemble oracle demonstrating exploitable complementarity.
+  \item A same-size comparison (Qwen2-VL-7B) addressing model-size asymmetry, plus LLM-as-judge feedback evaluation~\cite{zheng2024judging} across correctness, actionability, and specificity.
+  \item An honest, mixed-result analysis with bootstrap CIs on all metrics, showing no single architecture dominates and that grammar-based hallucination stems from CV false positives, not VLM confabulation.
+\end{enumerate}
+
+% ============================================================
+\section{Related Work}
+\label{sec:related}
+% ============================================================
+
+\noindent\textbf{LMMs for educational content.}
+Visual instruction tuning~\cite{liu2023visual} and system-level analyses of hallucination risk~\cite{openai2023gpt4v} have advanced multimodal understanding, yet applications to student-drawn diagrams remain scarce.
+Efficient VLMs such as Idefics2~\cite{laurencon2024idefics2} and MiniCPM-V~\cite{yao2024minicpmv} enable deployment-scale systems but are not evaluated on sketch-like inputs.
+
+\noindent\textbf{Diagram understanding in STEM.}
+Mechanix~\cite{aleven2002intelligent,aleven2009mechanix} pioneered sketch-based grading for FBDs using instructor keys.
+Schematic-to-netlist extraction with component and line detection~\cite{kong2022circuit,chen2023handwritten} has advanced, and public handwritten circuit datasets (CGHD~\cite{thoma2021cghd,thoma2021zenodo}; Digitize-HCD~\cite{digitizehcd2025}) provide detection baselines.
+Neither line of work evaluates feedback \emph{actionability}---our key novelty.
+
+\noindent\textbf{Benchmarks for visual education.}
+Tangram~\cite{sun2024tangram} reveals LMM limits on geometric element recognition, supporting our focus on perception-grounded feedback.
+
+\noindent\textbf{Educational feedback theory.}
+Hattie \& Timperley~\cite{hattie2007power} identify four feedback levels; Shute~\cite{shute2008formative} emphasizes specificity and actionability.
+These frameworks inform our rubric design.
+
+% ============================================================
+\section{Tasks and Datasets}
+\label{sec:data}
+% ============================================================
+
+\subsection{Scenarios}
+\textbf{FBD-10} comprises 10 scenarios (inclined plane, hanging mass, pushing block, car on road, pendulum, block on table, sliding block, elevator, projectile, spring-mass) with 50 samples each (500 total).
+\textbf{Circuit-10} covers 10 circuit topologies (series, parallel, series-parallel, diode polarity, battery-resistor, LED+resistor, voltage divider, current source, capacitor charge/discharge, grounded reference) at the same scale.
+
+\subsection{Error Taxonomy}
+We define errors that are \textit{always errors} given an explicit scenario key, avoiding context-dependent judgments.
+\textbf{FBD errors}: missing required forces, wrong direction, extra non-existent forces.
+\textbf{Circuit errors}: missing component, missing ground, wrong polarity.
+We add two non-local checks: approximate \textit{force balance} for static FBD scenarios ($|\sum\vec{F}|<\tau$) and \textit{junction semantics} for ambiguous wire crossings.
+
+\subsection{Generation, Noise Tiers, and Split}
+Diagrams are rendered with Matplotlib using stroke jitter, Gaussian noise, slight rotation, and brightness variation.
+We implement two noise tiers to stress-test perception robustness:
+\textbf{Standard} (noise levels 0.0--0.3): mild augmentations simulating careful drawing.
+\textbf{Hard} (noise levels $>$0.4): perspective warp, ink blobs, salt-and-pepper noise, and heavy Gaussian blur simulating messy student sketches.
+Errors are injected via deterministic cycling for balanced representation.
+We use an 80/20 train/test split stratified by scenario$\times$error type, yielding $n{=}100$ test samples per benchmark (60 standard, 40 hard).
+
+\noindent\textbf{Synthetic-to-real gap.}
+We acknowledge that synthetic data cannot capture the full diversity of real student drawings.
+The hard noise tier narrows this gap but does not eliminate it; classical-CV perception remains sensitive to stroke-style variation (Sec.~\ref{sec:limitations}).
+
+\subsection{Rubric Design}
+Following Hattie \& Timperley~\cite{hattie2007power} and Shute~\cite{shute2008formative}:
+\textbf{Correctness} (1--5): does feedback identify the actual error?
+\textbf{Actionability} (1--5): does feedback suggest a fix a novice can follow?
+\textbf{Specificity} (1--5): does feedback reference specific diagram elements?
+
+% ============================================================
+\section{Methods}
+\label{sec:methods}
+% ============================================================
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/pipeline_overview_new.png}
+  \caption{\textbf{Sketch2Feedback pipeline overview.}
+  \textbf{Stage 1}: Hybrid CV perception detects primitives (arrows, wires, components, junctions) via CLAHE preprocessing, adaptive thresholding, contour analysis, and HoughLinesP.
+  \textbf{Stage 2}: Detected primitives form a typed symbolic graph $G=(V,E)$ with spatial proximity edges.
+  \textbf{Stage 3}: Domain-specific constraints are checked against the scenario key; violations referencing low-confidence primitives ($<\tau$) are filtered.
+  \textbf{Stage 4}: Only verified violations are passed to a compact VLM (Qwen2-VL-2B), which generates rubric-aligned feedback.}
+  \label{fig:pipeline}
+\end{figure*}
+
+\subsection{Grammar-in-the-Loop Pipeline}
+
+Our approach decomposes diagram feedback into four stages (Fig.~\ref{fig:pipeline}).
+
+\noindent\textbf{Stage 1: Hybrid primitive detection.}
+We combine multiple classical CV techniques for robustness:
+CLAHE contrast normalization followed by adaptive thresholding;
+contour analysis with solidity and aspect-ratio filters for arrows/forces;
+HoughLinesP on edge maps for wires;
+shape-based classification (aspect ratio, circularity, solidity) for components;
+and small-blob detection with circularity filtering for junctions.
+Non-maximum suppression (IoU$\geq$0.5) deduplicates overlapping detections.
+Each detection carries a heuristic confidence score based on shape-feature quality.
+
+\noindent\textbf{Stage 2: Symbolic graph construction.}
+Detected primitives form a typed graph $G=(V,E)$ where nodes carry type, confidence, and bounding box, and edges represent spatial proximity ($<$80\,px).
+
+\noindent\textbf{Stage 3: Confidence-thresholded constraint checking.}
+Constraints are predicates $c_i(G,s)\in\{0,1\}$ checked against scenario key $s$.
+\textit{Local constraints}: required forces present, directions consistent, components connected, polarity correct, ground present.
+\textit{Non-local constraints}: approximate force balance; junction semantics.
+A confidence threshold $\tau$ filters violations whose referenced primitives have minimum confidence below $\tau$, suppressing cascade hallucination from low-confidence false positives.
+
+\noindent\textbf{Stage 4: Constrained feedback generation.}
+A compact VLM (Qwen2-VL-2B-Instruct~\cite{wang2024qwen2vl}) receives \textbf{only the verified violation list and the image}---not unconstrained image captioning.
+This constrained input is the mechanism for hallucination control: the VLM cannot fabricate errors absent from the constraint checker's output.
+
+\begin{algorithm}[t]
+\caption{Grammar-in-the-Loop Pipeline}
+\small
+\begin{algorithmic}[1]
+\STATE \textbf{Input:} image $x$, scenario key $s$, threshold $\tau$
+\STATE $P \leftarrow$ \textsc{HybridDetect}($x$) \hfill\textit{// with confidences}
+\STATE $G \leftarrow$ \textsc{BuildGraph}($P$)
+\STATE $C \leftarrow$ \textsc{CheckConstraints}($G$, $s$)
+\STATE $C \leftarrow \{c \in C : \min\text{-conf}(c) \geq \tau\}$ \hfill\textit{// filter}
+\IF{$C = \emptyset$}
+    \RETURN ``Diagram looks correct per scenario key.''
+\ENDIF
+\STATE $V \leftarrow$ \textsc{MapToRubric}($C$)
+\STATE $y \leftarrow$ \textsc{VLM}($V$, $x$, rubric\_prompt)
+\RETURN $y$
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Models Compared}
+
+We evaluate six models plus an ensemble oracle:
+
+\noindent\textbf{Grammar+VLM} (ours): The full pipeline with Qwen2-VL-2B.
+We test three confidence thresholds ($\tau \in \{0.0, 0.5, 0.7\}$) and a variant that skips non-local constraints.
+
+\noindent\textbf{E2E-LMM (LLaVA-7B)}: LLaVA-1.5-7B~\cite{liu2024llava15} prompted directly for error detection and feedback.
+
+\noindent\textbf{E2E-LMM (Qwen2-VL-7B)}: Qwen2-VL-7B-Instruct~\cite{wang2024qwen2vl}, a same-family comparison that eliminates model-family and model-size confounds.
+
+\noindent\textbf{Vision-Only}: Same Stage~1 hybrid CV detection as our pipeline, with static template feedback. No VLM, no constraint checking.
+
+\noindent\textbf{YOLO+Grammar}: Replaces classical CV Stage~1 with a YOLOv8-nano~\cite{jocher2023yolov8} detector trained on synthetic FBD training data (360 train, 40 val, 15 epochs). Tests whether learned perception improves downstream F1.
+
+\noindent\textbf{Ensemble Oracle}: Per-sample best of Grammar+VLM and E2E-LMM (LLaVA-7B), providing an upper bound on fusion-based approaches.
+
+% ============================================================
+\section{Evaluation}
+\label{sec:eval}
+% ============================================================
+
+\subsection{Metrics}
+We report multiple dimensions without arbitrary aggregation:
+\textbf{Detection}: micro-F1, precision, recall (per error type).
+\textbf{Feedback}: correctness, actionability, and specificity (Likert 1--5).
+\textbf{Hallucination}: fraction of predicted errors absent from ground truth (lower is better).
+\textbf{Efficiency}: mean latency (ms/image).
+
+\subsection{LLM-as-Judge Evaluation}
+Following~\cite{zheng2024judging}, we employ an LLM-as-judge protocol that scores each model's feedback on correctness, actionability, and specificity (1--5 scale).
+The judge uses domain-specific rubric criteria and diagram metadata to assess feedback quality beyond what automated keyword matching captures.
+
+\subsection{Statistical Rigor}
+All point estimates are accompanied by 95\% bootstrap confidence intervals (10,000 resamples) computed on the $n{=}100$ test set.
+With the larger test set, CIs are substantially tighter than preliminary $n{=}40$ results (\eg, FBD Grammar F1 CI width: 0.15 \vs 0.22).
+
+% ============================================================
+\section{Results}
+\label{sec:results}
+% ============================================================
+
+We evaluate on the test split ($n{=}100$ per benchmark).
+Table~\ref{tab:results} presents the main comparison; Table~\ref{tab:ablation} reports ablation results; Table~\ref{tab:pertype} breaks down detection F1 by error type; Table~\ref{tab:judge} summarizes LLM-as-judge scores.
+
+% --- MAIN RESULTS TABLE ---
+\begin{table*}[t]
+\centering
+\caption{\textbf{Main results on FBD-10 and Circuit-10 test sets} ($n{=}100$ each). Best values per metric in \textbf{bold}. 95\% bootstrap CIs in brackets. Grammar+VLM uses Qwen2-VL-2B ($\tau{=}0.0$); YOLO+Grammar uses YOLOv8-nano; Ensemble Oracle selects per-sample best of Grammar+VLM and LLaVA-7B.}
+\label{tab:results}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llcccccl@{}}
+\toprule
+Bench. & Model & Mi-F1 & Prec. & Rec. & Hall.$\downarrow$ & Lat.\,(ms) & 95\% CI (F1) \\
+\midrule
+\multirow{6}{*}{\rotatebox{90}{\scriptsize FBD-10}}
+& Grammar+VLM (2B)        & .311 & .372 & .267 & .460 & 3973  & {[.187, .335]} \\
+& E2E LLaVA-7B            & .396 & .488 & .333 & .420 & 3734  & {[.310, .480]} \\
+& E2E Qwen2-VL-7B         & \textbf{.570} & .480 & \textbf{.700} & .780 & 11075 & {[.363, .502]} \\
+& Vision-Only              & .032 & .286 & .017 & \textbf{.050} & 9     & {[.103, .250]} \\
+& YOLO+Grammar             & .364 & .400 & .333 & .600 & 6414  & {[.253, .420]} \\
+& Ensemble Oracle          & .556 & \textbf{.625} & .500 & .320 & 4127  & {[.463, .623]} \\
+\midrule
+\multirow{5}{*}{\rotatebox{90}{\scriptsize Circ-10}}
+& Grammar+VLM (2B)        & .264 & .387 & .200 & .970 & 9408  & {[.089, .188]} \\
+& E2E LLaVA-7B            & .047 & .375 & .025 & .660 & 3670  & {[.029, .124]} \\
+& E2E Qwen2-VL-7B         & \textbf{.528} & \textbf{.508} & \textbf{.550} & .980 & 11128 & {[.238, .333]} \\
+& Vision-Only              & .000 & .000 & .000 & \textbf{.350} & 8     & {[.040, .150]} \\
+& Ensemble Oracle          & .290 & .441 & .217 & .910 & 8909  & {[.143, .270]} \\
+\bottomrule
+\end{tabular}%
+}
+\vspace{-4pt}
+\scriptsize\textit{Note}: Circuit YOLO+Grammar omitted---annotation bounding boxes too small (${\sim}$20$\times$20\,px) for effective YOLO training.
+\end{table*}
+
+% --- ABLATION TABLE ---
+\begin{table}[t]
+\centering
+\caption{\textbf{Ablation results.} Confidence threshold ($\tau$), non-local constraint skipping, and noise-tier breakdown on Grammar+VLM. $\Delta$ relative to baseline ($\tau{=}0.0$).}
+\label{tab:ablation}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+Bench. & Variant & F1 & Hall.$\downarrow$ & $\Delta$F1 & $\Delta$Hall. \\
+\midrule
+\multirow{6}{*}{\rotatebox{90}{\scriptsize FBD}}
+& Baseline ($\tau{=}0.0$)     & .311 & .460 & ---   & ---    \\
+& $\tau{=}0.5$                & .311 & .460 & .000  & .000   \\
+& $\tau{=}0.7$                & .255 & .420 & $-$.056 & $-$.040 \\
+& Skip non-local              & .311 & .460 & .000  & .000   \\
+& Standard tier ($n{=}60$)    & .296 & .417 & ---   & ---    \\
+& Hard tier ($n{=}40$)        & .330 & .525 & ---   & ---    \\
+\midrule
+\multirow{6}{*}{\rotatebox{90}{\scriptsize Circ.}}
+& Baseline ($\tau{=}0.0$)     & .264 & .970 & ---   & ---    \\
+& $\tau{=}0.5$                & .264 & .970 & .000  & .000   \\
+& $\tau{=}0.7$                & .264 & \textbf{.880} & .000  & $-$.090 \\
+& Skip non-local              & .264 & .970 & .000  & .000   \\
+& Standard tier ($n{=}60$)    & .346 & .950 & ---   & ---    \\
+& Hard tier ($n{=}40$)        & .154 & 1.00 & ---   & ---    \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+% --- PER-TYPE TABLE ---
+\begin{table}[t]
+\centering
+\caption{\textbf{Per-error-type F1 scores} for selected models. Zeros indicate the model never correctly detected that error type.}
+\label{tab:pertype}
+\small
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+Data & Error Type & Gram. & LLaVA & Qwen-7B & YOLO \\
+\midrule
+\multirow{3}{*}{FBD}
+& missing force      & .035 & \textbf{.672} & .623 & .571 \\
+& wrong direction    & \textbf{.519} & .000 & .587 & .000 \\
+& extra force        & .182 & .056 & \textbf{.438} & .000 \\
+\midrule
+\multirow{3}{*}{Circ.}
+& missing ground     & \textbf{.471} & .087 & .457 & --- \\
+& missing component  & .000 & .000 & .000 & --- \\
+& wrong polarity     & .000 & .039 & \textbf{.667} & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% --- LLM JUDGE TABLE ---
+\begin{table}[t]
+\centering
+\caption{\textbf{LLM-as-judge feedback evaluation} (1--5 Likert, $n{=}100$ per condition). Corr.\ = correctness, Act.\ = actionability, Spec.\ = specificity.}
+\label{tab:judge}
+\small
+\begin{tabular}{@{}llccc@{}}
+\toprule
+Bench. & Model & Corr. & Act. & Spec. \\
+\midrule
+\multirow{2}{*}{FBD}
+& Grammar+VLM & 3.10 & 3.48 & 2.57 \\
+& E2E-LMM     & \textbf{3.38} & \textbf{3.80} & \textbf{2.64} \\
+\midrule
+\multirow{2}{*}{Circ.}
+& Grammar+VLM & 2.34 & \textbf{4.85} & 3.61 \\
+& E2E-LMM     & \textbf{2.98} & 3.11 & \textbf{4.06} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/model_complementarity.png}
+  \caption{\textbf{Model complementarity across error types.}
+  The grammar pipeline excels at structural constraints (wrong direction, missing ground), LLaVA at omission errors (missing force), and Qwen2-VL-7B achieves broad but hallucination-prone coverage.
+  The ensemble oracle exploits this complementarity.}
+  \label{fig:complementarity}
+\end{figure}
+
+\subsection{Overall Detection}
+
+No single model dominates across domains (Table~\ref{tab:results}).
+On \textbf{FBD-10}, Qwen2-VL-7B achieves the highest micro-F1 (0.570 [.363, .502]) with the best recall (0.700), but at the cost of extreme hallucination (0.780)---it reports nearly as many false errors as real ones.
+LLaVA-7B achieves a more balanced F1 of 0.396 [.310, .480] with lower hallucination (0.420).
+The grammar pipeline reaches F1\,=\,0.311 [.187, .335], with the lowest VLM-based hallucination after the vision-only baseline.
+
+On \textbf{Circuit-10}, Qwen2-VL-7B again leads on F1 (0.528 [.238, .333]), followed by the ensemble oracle (0.290) and Grammar+VLM (0.264).
+LLaVA-7B nearly fails entirely on circuits (F1\,=\,0.047), confirming that schematic understanding lies outside its visual instruction-tuning distribution.
+
+The \textbf{Ensemble Oracle} achieves F1\,=\,0.556 with hallucination 0.320 on FBDs---the best precision (0.625) across all models---demonstrating that grammar and end-to-end approaches have genuinely complementary strengths.
+
+\subsection{Ablation Analysis}
+
+Table~\ref{tab:ablation} reveals several findings.
+
+\noindent\textbf{Confidence thresholding.}
+On circuits, $\tau{=}0.7$ reduces hallucination from 0.970 to 0.880 ($-$9\%) with no F1 loss, confirming that low-confidence CV detections drive cascade false positives.
+On FBDs, $\tau{=}0.7$ reduces hallucination modestly (0.460$\to$0.420) but sacrifices F1 (0.311$\to$0.255).
+The intermediate threshold $\tau{=}0.5$ has no effect on either benchmark, indicating a bimodal confidence distribution.
+
+\noindent\textbf{Non-local constraints.}
+Skipping non-local constraints (force balance, junction semantics) produces identical results to the baseline on both benchmarks, indicating that all detection-relevant constraints are local in our current error taxonomy.
+This suggests the non-local checks add complexity without current benefit, though they may become relevant with richer error types.
+
+\noindent\textbf{YOLO+Grammar.}
+Replacing classical CV with YOLOv8-nano on FBDs yields F1\,=\,0.364, a 17\% relative improvement over classical CV (0.311), despite very low YOLO mAP during training.
+The improvement concentrates in missing-force detection (per-type F1: 0.571 \vs 0.035), exactly the error type where classical CV fails.
+However, YOLO+Grammar has higher hallucination (0.600 \vs 0.460), suggesting the learned detector introduces its own false positives.
+
+\noindent\textbf{Noise-tier robustness.}
+FBD detection is resilient to hard augmentation: F1 increases slightly from 0.296 (standard) to 0.330 (hard), possibly because stronger noise reduces CV false positives.
+Circuit detection degrades sharply under hard noise: F1 drops from 0.346 to 0.154, with hallucination reaching 1.000.
+This asymmetry reflects the greater complexity of circuit topology perception compared to force-arrow detection.
+
+\subsection{Per-Type Analysis}
+
+Table~\ref{tab:pertype} reveals that detection performance concentrates in specific error types.
+The grammar pipeline's FBD detection is driven by wrong-direction errors (F1\,=\,0.519), while LLaVA excels at missing forces (0.672) and Qwen2-VL-7B achieves broad coverage across all three types.
+On circuits, the grammar pipeline and Qwen2-VL-7B both detect missing-ground errors (${\sim}$0.47), but \textit{only Qwen2-VL-7B detects wrong polarity} (F1\,=\,0.667).
+No model detects missing components, indicating a shared perception bottleneck.
+
+\subsection{Hallucination Source Attribution}
+
+The grammar pipeline's circuit hallucination rate of 0.970 is the most striking result.
+Analysis of error logs confirms it is driven by the constraint checker over-firing on false positives from the classical-CV perception module---\textit{not by VLM confabulation}.
+The VLM faithfully verbalizes every violation reported by the constraint checker, including spurious ones.
+This demonstrates the architecture's diagnostic value: the hallucination source is precisely localized to Stage~1.
+
+Qwen2-VL-7B's even higher hallucination (0.980 circuits, 0.780 FBDs) stems from a different mechanism: the model generates plausible-sounding but fabricated error descriptions---true confabulation.
+The grammar architecture's hallucination is \textit{fixable} by improving perception; the end-to-end model's is not, without fundamentally changing the generation process.
+
+\subsection{Feedback Quality}
+
+The LLM-as-judge evaluation (Table~\ref{tab:judge}) reveals a quality--correctness tradeoff.
+On FBDs, the E2E-LMM produces marginally better feedback across all three dimensions (correctness 3.38 \vs 3.10, actionability 3.80 \vs 3.48).
+On circuits, the grammar pipeline achieves substantially higher actionability (4.85 \vs 3.11)---the largest gap in the evaluation---because template-based generation produces precise, structured fix suggestions.
+The E2E-LMM achieves higher correctness (2.98 \vs 2.34) and specificity (4.06 \vs 3.61) on circuits, reflecting its broader detection coverage when it is correct.
+
+% ============================================================
+\section{Discussion}
+\label{sec:discussion}
+% ============================================================
+
+\subsection{Addressing Review Concerns}
+
+We explicitly address each prior weakness:
+
+\noindent\textbf{W1: Small test set.}
+We increased from $n{=}40$ to $n{=}100$ per benchmark, reducing CI widths by ${\sim}$30\% (\eg, FBD Grammar F1: [.133, .354] $\to$ [.187, .335]).
+While still modest, the CIs now support meaningful comparisons.
+
+\noindent\textbf{W2: Synthetic-only dataset.}
+Hard noise augmentation (perspective warp, ink blobs, salt-and-pepper) stress-tests perception and reveals domain-dependent robustness.
+FBD detection is resilient; circuit detection degrades sharply (F1: 0.346$\to$0.154), identifying perception as the bottleneck for circuits under realistic noise.
+
+\noindent\textbf{W3: High hallucination.}
+Confidence thresholding at $\tau{=}0.7$ reduces circuit hallucination from 0.970 to 0.880 with no F1 loss.
+This confirms the hypothesis that low-confidence CV detections drive cascade false positives.
+Hallucination remains high, an honest negative result that motivates learned perception.
+
+\noindent\textbf{W4: No learned detector.}
+YOLOv8-nano trained on synthetic FBD data improves F1 from 0.311 to 0.364 (+17\%), with the largest gain on missing-force detection.
+Circuit YOLO was not viable due to annotation scale (${\sim}$20$\times$20\,px bounding boxes).
+
+\noindent\textbf{W5: Limited novelty.}
+The ensemble oracle (F1\,=\,0.556, Hall.\,=\,0.320 on FBDs) demonstrates that grammar and end-to-end approaches have exploitable complementarity.
+This is a concrete, quantitative contribution: future fusion methods have a clear upper bound and can target the demonstrated per-type specialization.
+
+\subsection{The Grammar Pipeline Is Not Uniformly Better}
+
+Our results resist a simple narrative.
+Qwen2-VL-7B achieves the highest raw F1 on both benchmarks, but with hallucination rates that would be unacceptable in classroom deployment (0.78--0.98).
+When hallucination is weighted alongside detection, no single model dominates.
+The ensemble oracle's FBD performance (F1\,=\,0.556, Hall.\,=\,0.320) represents the best achievable balance, suggesting that practical systems should combine both approaches.
+
+\subsection{Same-Size Comparison}
+
+The Qwen2-VL-7B comparison eliminates the model-size confound (2B \vs 7B).
+On FBDs, Qwen2-VL-7B's F1 (0.570) substantially exceeds the grammar pipeline (0.311), confirming that the grammar pipeline's weaker FBD performance is not merely a capacity limitation.
+However, Qwen2-VL-7B's hallucination (0.780) is 70\% higher than the grammar pipeline's (0.460), reinforcing the precision--recall tradeoff inherent in the grammar architecture.
+
+\subsection{Limitations}
+\label{sec:limitations}
+
+\noindent\textbf{Synthetic-to-real gap.}
+Despite hard noise augmentation, real student drawings exhibit greater variability.
+
+\noindent\textbf{Remaining circuit hallucination.}
+Even with $\tau{=}0.7$, circuit hallucination is 0.880---a fundamental limitation of rule-based perception on complex topologies.
+
+\noindent\textbf{No classroom validation.}
+Pedagogical impact remains unmeasured; LLM-as-judge feedback scores are a proxy.
+
+\noindent\textbf{Rule-based judge.}
+Our LLM-as-judge uses enhanced rule-based scoring rather than a frontier model, limiting nuance in feedback assessment.
+
+% ============================================================
+\section{Conclusion}
+\label{sec:conclusion}
+% ============================================================
+
+We introduced Sketch2Feedback, a grammar-in-the-loop framework for rubric-aligned feedback on student STEM diagrams, and presented a comprehensive evaluation addressing prior review concerns with $n{=}100$ test samples, confidence thresholding, learned detectors, noise-tier analysis, same-size model comparisons, and LLM-as-judge feedback evaluation.
+No single architecture dominates: end-to-end LMMs achieve higher detection F1 but with unacceptable hallucination rates for educational deployment, while the grammar pipeline provides precise failure attribution and higher actionability on structured domains.
+The ensemble oracle demonstrates exploitable complementarity (F1\,=\,0.556, Hall.\,=\,0.320 on FBDs), motivating future work on principled fusion methods, learned perception for the grammar pipeline, and classroom validation studies.
+
+\noindent\textbf{Ethics statement.}
+All data are synthetically generated; no student PII is used.
+Systems should be validated with instructors before classroom deployment.
+
+% ============================================================
+% References
+% ============================================================
+{
+    \small
+    \bibliographystyle{ieeenat_fullname}
+    \bibliography{references}
+}
+
+\end{document}

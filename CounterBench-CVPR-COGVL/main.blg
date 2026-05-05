@@ -1,0 +1,48 @@
+This is BibTeX, Version 0.99d (TeX Live 2025)
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: main.aux
+The style file: ieeenat_fullname.bst
+Database file #1: references.bib
+Warning--empty journal in pearl2009causality
+You've used 23 entries,
+            2708 wiz_defined-function locations,
+            680 strings with 8888 characters,
+and the built_in function-call counts, 11948 in all, are:
+= -- 916
+> -- 1049
+< -- 6
++ -- 353
+- -- 330
+* -- 1023
+:= -- 1934
+add.period$ -- 69
+call.type$ -- 23
+change.case$ -- 175
+chr.to.int$ -- 23
+cite$ -- 47
+duplicate$ -- 504
+empty$ -- 828
+format.name$ -- 357
+if$ -- 2419
+int.to.chr$ -- 1
+int.to.str$ -- 1
+missing$ -- 23
+newline$ -- 123
+num.names$ -- 92
+pop$ -- 401
+preamble$ -- 1
+purify$ -- 152
+quote$ -- 0
+skip$ -- 368
+stack$ -- 0
+substring$ -- 81
+swap$ -- 38
+text.length$ -- 0
+text.prefix$ -- 0
+top$ -- 0
+type$ -- 253
+warning$ -- 1
+while$ -- 73
+width$ -- 0
+write$ -- 284
+(There was 1 warning)

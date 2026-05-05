@@ -1,0 +1,33 @@
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Multi-robot exploration and coordination.}
+Frontier-based exploration, introduced by Yamauchi~\cite{yamauchi1997frontier}, assigns robots to boundaries between known and unknown space.
+Subsequent work has extended this to multi-robot settings with utility-based frontier assignment~\cite{burgard2005coordinated}, information-theoretic criteria~\cite{corah2019communication}, and deep reinforcement learning~\cite{hu2020voronoi}.
+Hierarchical decomposition methods partition the environment into zones~\cite{zhou2021fuel}, while auction-based systems use market mechanisms for task allocation~\cite{dias2006market}.
+\method differs by maintaining a persistent shared memory that captures observation recency, confidence, and observer identity, augmented with a goal-broadcast protocol that enables exclusion-based coordination.
+
+\paragraph{Communication-constrained multi-agent systems.}
+Several works address limited communication in multi-robot teams.
+Liu \etal~\cite{liu2020when2com} learn \emph{when} and \emph{what} to communicate for collaborative perception, while Jiang \etal~\cite{jiang2020graph} propose graph-based communication for multi-agent reinforcement learning.
+Kim \etal~\cite{kim2019message} drop low-value messages via scheduling mechanisms.
+Tian \etal~\cite{tian2020learning} use gated communication in cooperative multi-agent tasks.
+These methods typically learn communication policies end-to-end, requiring substantial training data.
+\method takes a complementary, structured approach: the memory map itself determines what is novel and worth sharing, requiring no learned communication policy.
+
+\paragraph{Delta and submap communication.}
+A common strategy for reducing bandwidth in multi-robot mapping is to transmit only newly observed or changed cells rather than full maps.
+Such delta-encoded approaches achieve large compression ratios relative to full-state sharing but provide no mechanism for coordinating future exploration.
+\method adopts delta encoding for cell updates but additionally broadcasts each agent's current navigation goal, enabling exclusion-based coordination that pure delta methods lack.
+Our experiments include delta-encoded baselines to isolate the contribution of this goal-broadcast coordination layer.
+
+\paragraph{Ground-air heterogeneous teams.}
+UAV-UGV cooperation has been studied for surveillance~\cite{drew2021multiagent}, SLAM~\cite{tian2022kimera}, and exploration~\cite{queralta2020collaborative}.
+Drones provide broad situational awareness while ground robots perform detailed inspection.
+Prior work typically assumes reliable full-bandwidth communication or focuses on mapping accuracy rather than communication efficiency.
+\method explicitly models the communication channel through compact, goal-augmented memory updates that add only 8 bytes per agent per message.
+
+\paragraph{Shared memory in multi-agent AI.}
+Memory-augmented multi-agent systems have appeared in embodied AI~\cite{das2019tarmac,park2023generative} and cooperative language agents~\cite{zhang2024building}.
+Scene graphs~\cite{chang2023goat}, topological maps~\cite{chaplot2020learning}, and spatial memories~\cite{ramrakhya2022habitat} provide structured representations for navigation.
+\method extends these ideas to the multi-agent SAR setting with an explicit focus on memory \emph{exchange} protocols, goal-broadcast coordination, conflict resolution under partial observability, and decentralized peer-to-peer synchronization.

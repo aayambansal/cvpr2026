@@ -1,0 +1,26 @@
+**Several academic papers explicitly connect Kahneman's dual-process theory (System 1: fast/intuitive; System 2: slow/deliberate, from *Thinking, Fast and Slow*) to AI, machine learning, neural networks, LLMs, and deep learning by proposing hybrid architectures, analyzing biases, or applying it to agent frameworks. [1][2][3][1][2]**
+
+## Applications to LLMs and Deep Learning
+Andrés Sarrazola-Alzate. "Cognitive Dual-Process Theories Applied to Artificial Intelligence." *Revista EIA*, 2025. DOI or URL: https://revista.eia.edu.co/index.php/reveia/article/view/1854 [1].
+
+This paper applies Kahneman's framework to explain hallucinations and inference failures in large language models, proposing postulates for implementing System 2 in AI and a mathematical model of cognitive processing in neural systems [1].
+
+Mahammed Kamruzzaman and Gene Louis Kim. "Prompting Techniques for Reducing Social Bias in LLMs through System 1 and System 2 Cognitive Processes." arXiv:2404.17218 [cs.CL], 2024 (accepted at RANLP 2025). https://doi.org/10.48550/arXiv.2404.17218 [6][2].
+
+It uses dual-process prompting (System 1 intuitive, System 2 deliberate) to mitigate social biases in LLMs, comparing it to chain-of-thought and testing with human/machine personas, achieving up to 33% bias reduction [2].
+
+## Applications to Language Agents and Neural Models
+Shao Zhang, Xihuai Wang, Wenhao Zhang, Chaoran Li, Junru Song, Tingyu Li, Lin Qiu, Xuezhi Cao, Xunliang Cai, Wen Yao, Weinan Zhang, Xinbing Wang, Ying Wen. "Leveraging Dual Process Theory in Language Agent Framework for Real-time Simultaneous Human-AI Collaboration." arXiv:2502.11882v5 [cs.AI], 2025 (accepted at ACL 2025). https://doi.org/10.48550/arXiv.2502.11882 [3][1].
+
+DPT-Agent integrates System 1 (fast FSM/code-as-policy) and System 2 (ToM/reflection) for LLMs in real-time tasks, outperforming baselines in human-AI collaboration [1].
+
+Jinjie Wei, Jiyao Liu, Lihao Liu, Ming Hu, Junzhi Ning, Mingcheng Li, Weijie Yin, Junjun He, Xiao Liang, Chao Feng, Dingkang Yang. "Learning, Reasoning, Refinement: A Framework for Kahneman's Dual-System Intelligence in GUI Agents." arXiv:2506.17913 [cs.AI], 2025. https://doi.org/10.48550/arXiv.2506.17913 [10].
+
+CogniGUI uses dual-process for GUI agents: System 1 for quick visual parsing, System 2 for reasoning/optimization in deep learning-based vision-language models [10].
+
+## Broader AI and Cognition Models
+Brendan Conway-Smith and Robert L. West. "System-1 and System-2 realized within the Common Model of Cognition." Proceedings of AAAI 2022 Fall Symposium: Thinking Fast & Slow and Other Cognitive Theories in AI, volume 3332, 2022. arXiv:2305.09091v2 [cs.AI]. https://doi.org/10.48550/arXiv.2305.09091 [2][3].
+
+This unifies System 1/2 as a spectrum in computational cognition models relevant to AI, with implications for learning and metacognition in neural architectures [3].
+
+**These represent key recent works; for exhaustive lists, search arXiv or Google Scholar with terms like "Kahneman dual process LLMs." **

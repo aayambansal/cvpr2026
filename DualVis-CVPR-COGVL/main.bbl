@@ -1,0 +1,173 @@
+\begin{thebibliography}{10}\itemsep=-1pt
+
+\bibitem{anthony2017thinking}
+Thomas Anthony, Zheng Tian, and David Barber.
+\newblock Thinking fast and slow with deep learning and tree search.
+\newblock In {\em NeurIPS}, 2017.
+
+\bibitem{bellinileite2024dual}
+Samuel~C. Bellini-Leite.
+\newblock Dual process theory for large language models.
+\newblock {\em Adaptive Behavior}, 2024.
+
+\bibitem{chinchure2025blackswan}
+Aditya Chinchure, Sahithya Ravi, Raymond Ng, Vered Shwartz, Boyang Li, and
+  Leonid Sigal.
+\newblock Black swan: Abductive and defeasible video reasoning in unpredictable
+  events.
+\newblock In {\em CVPR}, 2025.
+
+\bibitem{evans2008dual}
+Jonathan St. B.~T. Evans.
+\newblock Dual-processing accounts of reasoning, judgment, and social
+  cognition.
+\newblock {\em Annual Review of Psychology}, 59:255--278, 2008.
+
+\bibitem{evans2013dual}
+Jonathan St. B.~T. Evans and Keith~E. Stanovich.
+\newblock Dual-process theories of higher cognition: Advancing the debate.
+\newblock {\em Perspectives on Psychological Science}, 8(3):223--241, 2013.
+
+\bibitem{groot2024overconfidence}
+Tobias Groot and Matias Valdenegro-Toro.
+\newblock Overconfidence is key: Verbalized uncertainty evaluation in large
+  language and vision-language models.
+\newblock In {\em TrustNLP Workshop, NAACL}, 2024.
+
+\bibitem{guo2017calibration}
+Chuan Guo, Geoff Pleiss, Yu Sun, and Kilian~Q. Weinberger.
+\newblock On calibration of modern neural networks.
+\newblock In {\em ICML}, 2017.
+
+\bibitem{kadavath2022language}
+Saurav Kadavath, Tom Conerly, Amanda Askell, Tom Henighan, Dawn Drain, Ethan
+  Perez, et~al.
+\newblock Language models (mostly) know what they know.
+\newblock {\em arXiv preprint arXiv:2207.05221}, 2022.
+
+\bibitem{kahneman2011thinking}
+Daniel Kahneman.
+\newblock {\em Thinking, Fast and Slow}.
+\newblock Farrar, Straus and Giroux, 2011.
+
+\bibitem{kojima2022large}
+Takeshi Kojima, Shixiang~Shane Gu, Machel Reid, Yutaka Matsuo, and Yusuke
+  Iwasawa.
+\newblock Large language models are zero-shot reasoners.
+\newblock In {\em NeurIPS}, 2022.
+
+\bibitem{lin2022teaching}
+Stephanie Lin, Jacob Hilton, and Owain Evans.
+\newblock Teaching models to express their uncertainty in words.
+\newblock {\em TMLR}, 2022.
+
+\bibitem{liu2023visual}
+Haotian Liu, Chunyuan Li, Qingyang Wu, and Yong~Jae Lee.
+\newblock Visual instruction tuning.
+\newblock In {\em NeurIPS}, 2023.
+
+\bibitem{lu2022learn}
+Pan Lu, Swaroop Mishra, Tony Xia, Liang Qiu, Kai-Wei Chang, Song-Chun Zhu,
+  Oyvind Tafjord, Peter Clark, and Ashwin Kalyan.
+\newblock Learn to explain: Multimodal reasoning via thought chains for science
+  question answering.
+\newblock {\em NeurIPS}, 2022.
+
+\bibitem{naeini2015obtaining}
+Mahdi~Pakdaman Naeini, Gregory~F. Cooper, and Milos Hauskrecht.
+\newblock Obtaining well calibrated probabilities using {Bayesian} binning into
+  quantiles.
+\newblock In {\em AAAI}, 2015.
+
+\bibitem{sloman1996empirical}
+Steven~A. Sloman.
+\newblock The empirical case for two systems of reasoning.
+\newblock {\em Psychological Bulletin}, 119(1):3--22, 1996.
+
+\bibitem{snell2024scaling}
+Charlie Snell, Jaehoon Lee, Kelvin Xu, and Aviral Kumar.
+\newblock Scaling {LLM} test-time compute optimally can be more effective than
+  scaling model parameters.
+\newblock {\em arXiv preprint arXiv:2408.03314}, 2024.
+
+\bibitem{stanovich2000individual}
+Keith~E. Stanovich and Richard~F. West.
+\newblock Individual differences in reasoning: Implications for the rationality
+  debate?
+\newblock {\em Behavioral and Brain Sciences}, 23(5):645--665, 2000.
+
+\bibitem{wang2023cogvlm}
+Weihan Wang, Qingsong Lv, Wenmeng Yu, Wenyi Hong, Ji Qi, Yan Wang, Junhui Ji,
+  Zhuoyi Yang, Lei Zhao, et~al.
+\newblock {CogVLM}: Visual expert for pretrained language models.
+\newblock {\em arXiv preprint arXiv:2311.03079}, 2023.
+
+\bibitem{wang2023selfconsistency}
+Xuezhi Wang, Jason Wei, Dale Schuurmans, Quoc Le, Ed Chi, Sharan Narang,
+  Aakanksha Chowdhery, and Denny Zhou.
+\newblock Self-consistency improves chain of thought reasoning in language
+  models.
+\newblock In {\em ICLR}, 2023.
+
+\bibitem{wang2024metacognitive}
+Yuqing Wang and Yun Zhao.
+\newblock Metacognitive prompting improves understanding in large language
+  models.
+\newblock In {\em NAACL}, 2024.
+
+\bibitem{wei2022chain}
+Jason Wei, Xuezhi Wang, Dale Schuurmans, Maarten Bosma, Brian Ichter, Fei Xia,
+  Ed Chi, Quoc Le, and Denny Zhou.
+\newblock Chain-of-thought prompting elicits reasoning in large language
+  models.
+\newblock In {\em NeurIPS}, 2022.
+
+\bibitem{weston2023system2attention}
+Jason Weston and Sainbayar Sukhbaatar.
+\newblock System 2 attention (is something you might need too).
+\newblock {\em arXiv preprint arXiv:2311.11829}, 2023.
+
+\bibitem{whitehead2022reliable}
+Spencer Whitehead, Suzanne Petryk, Vedaad Shakib, Joseph Gonzalez, Trevor
+  Darrell, Anna Rohrbach, and Marcus Rohrbach.
+\newblock Reliable visual question answering: Abstain rather than answer
+  incorrectly.
+\newblock In {\em ECCV}, 2022.
+
+\bibitem{xiong2024can}
+Miao Xiong, Zhiyuan Hu, Xinyang Lu, Yifei Li, Jie Fu, Junxian He, and Bryan
+  Hooi.
+\newblock Can {LLMs} express their uncertainty? {An} empirical evaluation of
+  confidence elicitation in {LLMs}.
+\newblock In {\em ICLR}, 2024.
+
+\bibitem{yao2023tree}
+Shunyu Yao, Dian Yu, Jeffrey Zhao, Izhak Shafran, Thomas~L. Griffiths, Yuan
+  Cao, and Karthik Narasimhan.
+\newblock Tree of thoughts: Deliberate problem solving with large language
+  models.
+\newblock In {\em NeurIPS}, 2023.
+
+\bibitem{yue2023mmmu}
+Xiang Yue, Yuansheng Ni, Kai Zhang, Tianyu Zheng, et~al.
+\newblock {MMMU}: A massive multi-discipline multimodal understanding and
+  reasoning benchmark.
+\newblock In {\em CVPR}, 2024.
+
+\bibitem{zellers2019vcr}
+Rowan Zellers, Yonatan Bisk, Ali Farhadi, and Yejin Choi.
+\newblock From recognition to cognition: Visual commonsense reasoning.
+\newblock In {\em CVPR}, 2019.
+
+\bibitem{zhang2023multimodal}
+Zhuosheng Zhang, Aston Zhang, Mu Li, Hai Zhao, George Karypis, and Alex Smola.
+\newblock Multimodal chain-of-thought reasoning in language models.
+\newblock {\em TMLR}, 2023.
+
+\bibitem{zheng2023ddcot}
+Ge Zheng, Bin Yang, Jiajin Tang, Hong-Yu Zhou, and Sibei Yang.
+\newblock {DDCoT}: Duty-distinct chain-of-thought prompting for multimodal
+  reasoning.
+\newblock In {\em NeurIPS}, 2023.
+
+\end{thebibliography}

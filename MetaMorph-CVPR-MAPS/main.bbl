@@ -1,0 +1,158 @@
+\begin{thebibliography}{21}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Chen et~al.(2018)Chen, Kuo, Liu, Poon, Towey, Tse, and
+  Zhou]{chen2018metamorphic}
+Tsong~Yueh Chen, Fei-Ching Kuo, Huai Liu, Pak-Lok Poon, Dave Towey, T.H. Tse,
+  and Zhi~Quan Zhou.
+\newblock Metamorphic testing: A review of challenges and opportunities.
+\newblock In \emph{ACM Computing Surveys}, pages 1--27, 2018.
+
+\bibitem[Chen et~al.(2024)Chen, Wu, Wang, Su, Chen, Xing, Zhong, Zhang, Zhu,
+  Lu, et~al.]{chen2024internvl}
+Zhe Chen, Jiannan Wu, Wenhai Wang, Weijie Su, Guo Chen, Sen Xing, Muyan Zhong,
+  Qinglong Zhang, Xizhou Zhu, Lewei Lu, et~al.
+\newblock {InternVL}: Scaling up vision foundation models and aligning for
+  generic visual-linguistic tasks.
+\newblock In \emph{Computer Vision and Pattern Recognition}, pages
+  24185--24198, 2024.
+
+\bibitem[Dong et~al.(2023)Dong, Chen, Chen, Fang, Yang, Zhang, Tian, Su, and
+  Zhu]{dong2023robust}
+Yinpeng Dong, Huanran Chen, Jiawei Chen, Zhengwei Fang, Xiao Yang, Yichi Zhang,
+  Yu Tian, Hang Su, and Jun Zhu.
+\newblock How robust is {Google's Bard} to adversarial image attacks?
+\newblock \emph{arXiv preprint arXiv:2309.11751}, 2023.
+
+\bibitem[Fu et~al.(2024)Fu, Hu, Li, Feng, Wang, Lin, Roth, Smith, Ma, and
+  Krishna]{fu2024blink}
+Xingyu Fu, Yushi Hu, Bangzheng Li, Yu Feng, Haoyu Wang, Xudong Lin, Dan Roth,
+  Noah~A Smith, Wei-Chiu Ma, and Ranjay Krishna.
+\newblock {BLINK}: Multimodal large language models can see but not perceive.
+\newblock \emph{arXiv preprint arXiv:2404.12390}, 2024.
+
+\bibitem[Geirhos et~al.(2019)Geirhos, Rubisch, Michaelis, Bethge, Wichmann, and
+  Brendel]{geirhos2019imagenet}
+Robert Geirhos, Patricia Rubisch, Claudio Michaelis, Matthias Bethge, Felix~A
+  Wichmann, and Wieland Brendel.
+\newblock {ImageNet-trained CNNs} are biased towards textures; increasing shape
+  bias improves accuracy and robustness.
+\newblock In \emph{International Conference on Learning Representations}, 2019.
+
+\bibitem[{Google DeepMind}(2024)]{team2024gemini}
+{Google DeepMind}.
+\newblock Gemini: A family of highly capable multimodal models.
+\newblock \emph{arXiv preprint arXiv:2312.11805}, 2024.
+
+\bibitem[Goyal et~al.(2017)Goyal, Khot, Summers-Stay, Batra, and
+  Parikh]{goyal2017vqav2}
+Yash Goyal, Tejas Khot, Douglas Summers-Stay, Dhruv Batra, and Devi Parikh.
+\newblock Making the {V in VQA} matter: Elevating the role of image
+  understanding in visual question answering.
+\newblock In \emph{Computer Vision and Pattern Recognition}, pages 6904--6913,
+  2017.
+
+\bibitem[Hendrycks and Dietterich(2019)]{hendrycks2019benchmarking}
+Dan Hendrycks and Thomas Dietterich.
+\newblock Benchmarking neural network robustness to common corruptions and
+  perturbations.
+\newblock \emph{arXiv preprint arXiv:1903.12261}, 2019.
+
+\bibitem[Li et~al.(2023)Li, Li, Savarese, and Hoi]{li2023blip2}
+Junnan Li, Dongxu Li, Silvio Savarese, and Steven Hoi.
+\newblock {BLIP-2}: Bootstrapping language-image pre-training with frozen image
+  encoders and large language models.
+\newblock In \emph{International Conference on Machine Learning}, pages
+  19730--19742, 2023.
+
+\bibitem[Liu et~al.(2024)Liu, Li, Wu, and Lee]{liu2024visual}
+Haotian Liu, Chunyuan Li, Qingyang Wu, and Yong~Jae Lee.
+\newblock Visual instruction tuning.
+\newblock In \emph{Advances in Neural Information Processing Systems}, 2024.
+
+\bibitem[Liu et~al.(2023)Liu, Duan, Zhang, Li, Zhang, Zhao, Yuan, Wang, He,
+  Liu, et~al.]{liu2023mmbench}
+Yuan Liu, Haodong Duan, Yuanhan Zhang, Bo Li, Songyang Zhang, Wangbo Zhao, Yike
+  Yuan, Jiaqi Wang, Conghui He, Ziwei Liu, et~al.
+\newblock {MMBench}: Is your multi-modal model an all-around player?
+\newblock \emph{arXiv preprint arXiv:2307.06281}, 2023.
+
+\bibitem[{OpenAI}(2024)]{openai2024gpt4o}
+{OpenAI}.
+\newblock {GPT-4o} system card.
+\newblock \emph{arXiv preprint arXiv:2410.21276}, 2024.
+
+\bibitem[Radford et~al.(2021)Radford, Kim, Hallacy, Ramesh, Goh, Agarwal,
+  Sastry, Askell, Mishkin, Clark, et~al.]{radford2021learning}
+Alec Radford, Jong~Wook Kim, Chris Hallacy, Aditya Ramesh, Gabriel Goh,
+  Sandhini Agarwal, Girish Sastry, Amanda Askell, Pamela Mishkin, Jack Clark,
+  et~al.
+\newblock Learning transferable visual models from natural language
+  supervision.
+\newblock In \emph{International Conference on Machine Learning}, pages
+  8748--8763, 2021.
+
+\bibitem[Segura et~al.(2016)Segura, Fraser, Sanchez, and
+  Ruiz-Cort{\'e}s]{segura2016survey}
+Sergio Segura, Gordon Fraser, Ana~B Sanchez, and Antonio Ruiz-Cort{\'e}s.
+\newblock A survey on metamorphic testing.
+\newblock \emph{IEEE Transactions on Software Engineering}, 42\penalty0
+  (9):\penalty0 805--824, 2016.
+
+\bibitem[Shah et~al.(2019)Shah, Chen, Rohrbach, and Parikh]{shah2019cycle}
+Meet Shah, Xinlei Chen, Marcus Rohrbach, and Devi Parikh.
+\newblock Cycle-consistency for robust visual question answering.
+\newblock In \emph{Computer Vision and Pattern Recognition}, pages 6649--6658,
+  2019.
+
+\bibitem[Tian et~al.(2018)Tian, Pei, Jana, and Ray]{tian2018deeptest}
+Yuchi Tian, Kexin Pei, Suman Jana, and Baishakhi Ray.
+\newblock {DeepTest}: Automated testing of {DNN}-driven autonomous cars.
+\newblock In \emph{International Conference on Software Engineering}, pages
+  303--314, 2018.
+
+\bibitem[Tu et~al.(2024)Tu, Cui, Wang, Zhou, Zhao, Han, Zhou, Yao, and
+  Xie]{tu2024many}
+Haoqin Tu, Chenhang Cui, Zijun Wang, Yiyang Zhou, Bingchen Zhao, Junlin Han,
+  Wangchunshu Zhou, Huaxiu Yao, and Cihang Xie.
+\newblock How many unicorns are in this image? a safety evaluation benchmark
+  for vision {LLMs}.
+\newblock \emph{arXiv preprint arXiv:2311.16101}, 2024.
+
+\bibitem[Wang et~al.(2024{\natexlab{a}})Wang, Bai, Tan, Wang, Fan, Bai, Chen,
+  Liu, Wang, Ge, et~al.]{wang2024qwen2vl}
+Peng Wang, Shuai Bai, Sinan Tan, Shijie Wang, Zhihao Fan, Jinze Bai, Keqin
+  Chen, Xuejing Liu, Jialin Wang, Wenbin Ge, et~al.
+\newblock {Qwen2-VL}: Enhancing vision-language model's perception of the world
+  at any resolution.
+\newblock \emph{arXiv preprint arXiv:2409.12191}, 2024{\natexlab{a}}.
+
+\bibitem[Wang et~al.(2024{\natexlab{b}})Wang, Yu, Chen, Zhu, Lin, Bardes,
+  Dernoncourt, Mahajan, Fung, Wang, et~al.]{wang2024exploring}
+Zhengyuan Wang, Linjie Yu, Jianfeng Chen, Wanrong Zhu, Xi~Victoria Lin, Adrien
+  Bardes, Franck Dernoncourt, Dhruv Mahajan, Pascale Fung, William~Yang Wang,
+  et~al.
+\newblock Exploring the reasoning abilities of multimodal large language
+  models.
+\newblock \emph{arXiv preprint arXiv:2401.06209}, 2024{\natexlab{b}}.
+
+\bibitem[Yue et~al.(2024)Yue, Ni, Zhang, Zheng, Liu, Zhang, Stevens, Jiang,
+  Ren, Sun, et~al.]{yue2024mmmu}
+Xiang Yue, Yuansheng Ni, Kai Zhang, Tianyu Zheng, Ruoqi Liu, Ge Zhang, Samuel
+  Stevens, Dongfu Jiang, Weiming Ren, Yuxuan Sun, et~al.
+\newblock {MMMU}: A massive multi-discipline multimodal understanding and
+  reasoning benchmark for expert agi.
+\newblock \emph{arXiv preprint arXiv:2311.16502}, 2024.
+
+\bibitem[Zhao et~al.(2024)Zhao, Chen, Gao, Du, Guo, Li, Ding, and
+  Wang]{zhao2024evaluating}
+Yunrui Zhao, Zhuo Chen, Lichen Gao, Liang Du, Qianyu Guo, Shuicheng Li, Errui
+  Ding, and Jingdong Wang.
+\newblock Evaluating the robustness of large vision-language models.
+\newblock \emph{arXiv preprint arXiv:2407.10889}, 2024.
+
+\end{thebibliography}

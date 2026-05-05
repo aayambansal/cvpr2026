@@ -1,0 +1,22 @@
+**Key papers on metacognitive prompting, self-reflection prompting, and deliberation in LLMs and VLMs focus on techniques that enable models to introspect, refine reasoning, and improve performance through structured self-evaluation and iterative processes.** [1][4]
+
+## Metacognitive Prompting
+Wang and Zhao introduced metacognitive prompting (MP), a method where LLMs perform structured self-evaluations inspired by human introspection to enhance natural language understanding on benchmarks like GLUE and SuperGLUE. Their work demonstrates MP outperforms chain-of-thought prompting across models like GPT-4 and Llama2. The paper was first posted on arXiv in 2023 and later published at NAACL 2024.
+
+**Full citation:** Wang, Yuqing, and Yun Zhao. "Metacognitive Prompting Improves Understanding in Large Language Models." arXiv preprint arXiv:2308.05342 (2023). Also in Proceedings of the 2024 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers), pp. 1205-1221. DOI: 10.18653/v1/2024.naacl-long.106 (via ACL Anthology ID: 2024.naacl-long.106). [1][2][4]
+
+## Self-Reflection Prompting in LLMs
+Self-reflection prompting allows LLMs to critique and revise their outputs, improving reasoning, safety, and reducing biases, as shown in experiments where it cuts toxic responses by 75.8% while preserving non-toxic ones. Yao et al.'s Reflexion framework uses verbal reinforcement from past experiences to boost agent performance. Renze and Guven tested eight self-reflection variants, finding significant problem-solving gains (p < 0.001) via mistake analysis and guidance generation.
+
+**Key citations:**
+- Pan, Shirui, et al. "Self-Reflection Makes Large Language Models Safer, Less Biased, and More Ideologically Neutral." arXiv preprint arXiv:2406.10400 (2024). 
+- Shinn, Noah, et al. "Reflexion: Language Agents with Verbal Reinforcement Learning." arXiv preprint arXiv:2303.11366 (2023).  (Note: Referenced in multiple self-reflection contexts )
+- Renze, Matthew, and Erhan Guven. "Self-Reflection in LLM Agents: Effects on Problem-Solving Performance." arXiv preprint arXiv:2405.06682 (2024). 
+
+## Deliberation in LLMs and VLMs
+Deliberation involves LLMs exploring multiple reasoning paths and self-evaluating, as in Tree of Thoughts (ToT), which excels on planning tasks like Game of 24. Karanam et al. evaluated LLMs in policy debates using the LLM-Deliberation Quality Index, revealing strengths in justification but weaknesses in social dynamics like questioning. For VLMs, self-reflection via rationale bootstrapping in R3V improves multimodal reasoning by 23-60% over baselines on tasks like MMMU.
+
+**Key citations:**
+- Yao, Shunyu, et al. "Tree of Thoughts: Deliberate Problem Solving with Large Language Models." arXiv preprint arXiv:2305.10601 (2023). 
+- Karanam, Arjun, Farnaz Jahanbakhsh, and Sanmi Koyejo. "Towards Deliberating Agents: Evaluating the Ability of Large Language Models to Deliberate." NeurIPS 2024. 
+- Unnamed authors (R3V framework). "Vision-Language Models Can Self-Improve Reasoning via Reflection." arXiv (2025 NAACL Long Paper). 

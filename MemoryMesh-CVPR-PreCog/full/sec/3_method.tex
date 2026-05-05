@@ -1,0 +1,164 @@
+\section{Method}
+\label{sec:method}
+
+We consider a search-and-rescue task in a 2D grid environment $\mathcal{E} \in \{0,1\}^{H \times W}$ with two heterogeneous agents: an aerial drone $a_d$ and a ground robot $a_g$.
+Hidden targets $\mathcal{T} = \{t_1, \ldots, t_K\}$ are scattered throughout the environment.
+The goal is to discover all targets as quickly as possible while minimizing communication cost.
+
+\subsection{Agent Models}
+\label{sec:agents}
+
+Each agent $a_i$ has position $\mathbf{p}_i \in \mathbb{Z}^2$, a field-of-view (FOV) function $\mathcal{V}_i(\mathbf{p}_i, \mathcal{E})$ returning visible cells, and movement speed $s_i$.
+
+\paragraph{Aerial agent.} The drone has a large square FOV of radius $r_d = 8$ cells, representing a downward-looking camera.
+It can see over walls (aerial perspective) and moves at speed $s_d = 2$ cells per timestep.
+Formally, $\mathcal{V}_d(\mathbf{p}) = \{(y,x) : |y - p_y| \leq r_d \wedge |x - p_x| \leq r_d\}$.
+
+\paragraph{Ground agent.} The ground robot has a circular FOV of radius $r_g = 5$ cells with wall occlusion via raycasting.
+It moves at speed $s_g = 1$ cell per timestep.
+Its visibility is blocked by walls, making it effective for detailed inspection of rooms but limited in open areas.
+
+\subsection{Shared Spatial Memory Map}
+\label{sec:memory}
+
+The core of \method is a spatial memory map $\mathcal{M} = \{\mathcal{N}, \mathcal{F}\}$ where $\mathcal{N}$ is a keyed map from cell coordinates to metadata records and $\mathcal{F}$ is a set of frontier cells.
+Each agent maintains its own local copy of $\mathcal{M}$; copies are kept consistent through the peer-to-peer update protocol described in \cref{sec:communication}.
+There is no central server or shared data store.
+
+\paragraph{Memory entries.} Each entry $n_c \in \mathcal{N}$ for cell $c = (y,x)$ stores:
+\begin{equation}
+    n_c = (\text{cell}, \text{state}, \text{conf}, \text{time}, \text{observer})
+\end{equation}
+where $\text{state} \in \{\texttt{free}, \texttt{wall}, \texttt{target}, \texttt{unknown}\}$, $\text{conf} \in [0,1]$ is observation confidence, $\text{time}$ is the last observation timestamp, and $\text{observer}$ identifies which agent made the observation.
+
+\paragraph{Write operation.} When agent $a_i$ observes cells $\mathcal{V}_i$ at time $t$, the write rule for cell $c$ with state $s$ and confidence $\gamma$ is:
+\begin{equation}
+    \mathcal{N}[c] \!\leftarrow\!
+    \begin{cases}
+        (s, \gamma, t, a_i) & \text{if } c \notin \mathcal{N} \\
+        (s, \gamma, t, a_i) & \text{if } \gamma > \mathcal{N}[c].\gamma \\
+        (s, \gamma, t, a_i) & \text{if } \gamma \!=\! \mathcal{N}[c].\gamma, t \!>\! \mathcal{N}[c].t \\
+        \mathcal{N}[c] & \text{otherwise}
+    \end{cases}
+    \label{eq:write}
+\end{equation}
+
+This implements \textbf{confidence-weighted conflict resolution}: higher-confidence observations always win; ties are broken by recency.
+This mechanism is exercised whenever agents observe the same cell with different sensor modalities or under noisy conditions (see \cref{sec:robustness}).
+
+\paragraph{Read operation.} $\text{Read}(c) = \mathcal{N}[c]$ if $c \in \mathcal{N}$, else $\texttt{unknown}$.
+
+\paragraph{Frontier detection.} A free cell $c$ is a frontier if it has at least one unknown 4-connected neighbor $c'$:
+\begin{equation}
+    \mathcal{F} \!=\! \bigl\{c \!\in\! \mathcal{N} : n_c.s \!=\! \texttt{free},\; \exists c' \!\in\! N_4(c),\; c' \!\notin\! \mathcal{N}\bigr\}
+    \label{eq:frontier}
+\end{equation}
+
+\subsection{Peer-to-Peer Communication Protocol}
+\label{sec:communication}
+
+\method uses a fully decentralized, peer-to-peer communication architecture.
+Each agent broadcasts updates to all other agents at every timestep; each receiving agent merges updates into its own local copy of $\mathcal{M}$.
+There is no central server or coordinator.
+
+Rather than transmitting the full memory map, each agent sends a compact \textbf{memory update message} consisting of delta-encoded cell observations and its current navigation goal:
+\begin{equation}
+    m_i^t = (\text{sender}, t, \Delta\mathcal{N}_i^t, \mathbf{g}_i^t)
+\end{equation}
+where $\Delta\mathcal{N}_i^t$ contains only cells newly observed since the last broadcast, and $\mathbf{g}_i^t \in \mathbb{Z}^2$ is agent $a_i$'s current frontier goal coordinate.
+The goal coordinate requires only 8 bytes yet provides the critical coordination signal: by announcing where it intends to explore, each agent enables others to avoid that region through the exclusion mechanism described in \cref{sec:allocation}.
+
+\paragraph{Message size.} Each cell update requires 12 bytes (coordinates + state + confidence), and the goal coordinate requires 8 bytes.
+The total message size is:
+\begin{equation}
+    |\,m_i^t\,| = |\Delta\mathcal{N}_i^t| \times 12 + 8 + 16 \text{ bytes}
+    \label{eq:msgsize}
+\end{equation}
+where the 16-byte header encodes sender identity and timestamp.
+Because agents transmit only newly observed cells (delta encoding) plus a single goal coordinate, the per-step communication overhead is comparable to pure delta-encoded sharing: approximately 100\,KB total over a 200-step episode on 80$\times$80 maps, versus 99\,KB for DeltaMapShare which omits the goal.
+
+\paragraph{Merge operation.} Upon receiving update $m_j^t$ from agent $a_j$, agent $a_i$ applies:
+\begin{equation}
+    \textsc{Merge}(\mathcal{M}_i, m_j^t) : \forall u \in \Delta\mathcal{N}_j^t, \textsc{Write}(u.c, u.s, u.\gamma, t, a_j)
+\end{equation}
+followed by frontier re-computation via \cref{eq:frontier} and storage of $\mathbf{g}_j^t$ in a goal registry $\mathcal{G} = \{\mathbf{g}_j^t : j \neq i\}$ accessible to the task allocator.
+The confidence-weighted write rule (\cref{eq:write}) ensures that conflicts between observations from different agents are resolved deterministically, regardless of message arrival order.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.9\linewidth]{figures/memory_graph.pdf}
+    \caption{\textbf{Spatial memory map illustration.} Known free cells (light gray), walls (dark gray), unknown cells (medium gray), target (red), and frontier cells (orange borders).
+    Drone (D, orange square) and ground robot (G, blue circle) maintain complementary coverage.
+    Each agent holds its own local copy of this map, synchronized via peer-to-peer updates.}
+    \label{fig:memory_graph}
+\end{figure}
+
+\subsection{Role-Aware Task Allocation with Goal Exclusion}
+\label{sec:allocation}
+
+Given the updated spatial memory map and the goal registry $\mathcal{G}$, each agent selects a frontier goal using a scoring function that balances information gain, travel distance, separation from other agents' goals, role suitability, and goal exclusion.
+
+For frontier $f \in \mathcal{F}$ and agent $a_i$ at position $\mathbf{p}_i$:
+\begin{equation}
+\begin{aligned}
+    \text{score}(f, a_i) ={}& \alpha \cdot U(f) - \beta \cdot d(\mathbf{p}_i, f) \\
+        & {} + \delta \cdot S(f, \mathcal{G}) + \rho_i(f) - E(f, \mathcal{G})
+\end{aligned}
+    \label{eq:score}
+\end{equation}
+where:
+\begin{itemize}
+    \item $U(f) = |\{c \in B_3(f) : c \notin \mathcal{N}\}|$ is the number of unknown cells within a 3-cell radius (information gain);
+    \item $d(\mathbf{p}_i, f)$ is the Manhattan distance (travel cost);
+    \item $S(f, \mathcal{G}) = \min_{g \in \mathcal{G}} d(f, g) / 15$ is a separation bonus that encourages agents to select frontiers far from other agents' announced goals, capped at 1.5;
+    \item $\rho_i(f)$ is a role-specific bonus described below;
+    \item $E(f, \mathcal{G})$ is a goal exclusion penalty described below.
+\end{itemize}
+We use $\alpha = 2$, $\beta = 0.5$, $\delta = 5$ in all experiments unless noted otherwise.
+
+\paragraph{Goal exclusion.}
+The exclusion penalty discourages agents from selecting frontiers that lie within an exclusion radius $R$ of any other agent's announced goal:
+\begin{equation}
+    E(f, \mathcal{G}) = \sum_{g \in \mathcal{G}} \max\!\bigl(0,\; 20 \cdot (1 - d(f, g) / R)\bigr)
+    \label{eq:exclusion}
+\end{equation}
+where $R$ is the exclusion radius (default $R = 8$).
+Frontiers at distance $d \geq R$ from all goals receive zero penalty; those closer receive a penalty that increases linearly up to a maximum of 20 at $d = 0$.
+This soft exclusion zone is the primary coordination mechanism, producing a 25\% reduction in path overlap relative to no exclusion (see \cref{sec:ablation}).
+
+\paragraph{Wall density.}
+We define the wall density around a frontier $f$ as:
+\begin{equation}
+    W(f) = |\{c \in B_3(f) : n_c.\text{state} = \texttt{wall}\}|
+    \label{eq:walldensity}
+\end{equation}
+counting the number of wall cells within a 3-cell radius of $f$.
+
+\paragraph{Role-aware scoring.}
+The role bonus biases each agent type toward frontiers matching its sensing capabilities:
+\begin{equation}
+    \rho_i(f) =
+    \begin{cases}
+        0.3 \cdot U(f) & \text{if } a_i = a_d \text{ (drone)} \\
+        0.5 \cdot W(f) & \text{if } a_i = a_g \text{ (ground)}
+    \end{cases}
+    \label{eq:role}
+\end{equation}
+The drone bonus scales with information gain $U(f)$, biasing it toward large open frontiers where its wide FOV is most effective.
+The ground robot bonus scales with wall density $W(f)$, biasing it toward room interiors where raycasting provides detailed inspection.
+These bonuses are intentionally mild ($\rho_d = 0.3$, $\rho_g = 0.5$) to avoid overriding the information gain and exclusion signals; ablations in \cref{sec:ablation} confirm that stronger role bonuses can hurt target discovery.
+
+\paragraph{Persistent goal pursuit.}
+To reduce frontier oscillation, each agent pursues its selected goal for $T_\text{replan}$ timesteps before re-evaluating.
+At each replanning step, the agent re-scores all frontiers using \cref{eq:score} and selects the highest-scoring frontier as its new goal.
+Between replanning steps, the agent navigates toward its current goal via A* pathfinding.
+We use $T_\text{replan} = 3$ by default; \cref{sec:ablation} shows that replanning every step ($T_\text{replan} = 1$) increases overlap by 54\% due to oscillation between competing frontiers.
+
+\paragraph{Stale region re-visitation.} If no frontiers remain but the spatial memory map contains cells not observed for more than $\tau_\text{stale}=15$ timesteps, agents re-visit the closest stale cell, ensuring robustness to transient observations.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\linewidth]{figures/timeline.pdf}
+    \caption{\textbf{Cross-agent memory update timeline.} Triangles indicate observation events; arrows show compact memory update transmissions (delta cells + goal coordinate) between the drone (top lane) and ground robot (bottom lane). Stars mark target discovery events. Each agent's local spatial memory map (center band) is updated continuously via peer-to-peer broadcasts.}
+    \label{fig:timeline}
+\end{figure}

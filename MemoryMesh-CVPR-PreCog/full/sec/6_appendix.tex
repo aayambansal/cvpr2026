@@ -1,0 +1,129 @@
+
+\section{Supplementary Material}
+\label{sec:appendix}
+
+\subsection{Scaling Analysis}
+\label{sec:scaling_appendix}
+
+\paragraph{Agent scaling.}
+Increasing from 2 to 3 to 4 agents (adding ground robots) improves both targets found and discovery speed: 19.2 targets in 67.1 steps (2 agents), 20.0 in 56.0 steps (3 agents), 20.0 in 48.7 steps (4 agents).
+Coverage grows from 97.2\% to 99.2\% to 99.8\%, confirming that \method scales effectively with additional agents.
+Path overlap increases from 1.1\% to 2.9\% to 3.7\%, as the pairwise exclusion mechanism becomes less effective with more agents competing for frontier space.
+Communication grows sublinearly: 101\,KB (2 agents), 119\,KB (3), 139\,KB (4).
+
+\paragraph{Map scaling.}
+On progressively larger maps (all using 200 steps except 150$\times$150 which uses 300 steps): 60$\times$60 achieves 99.6\% coverage with 10.8/11 targets, 80$\times$80 achieves 97.2\% coverage with 19.2/20 targets, 100$\times$100 achieves 94.3\% with 28.0/31 targets, and 120$\times$120 achieves 87.2\% with 37.4/45 targets.
+Coverage scales sublinearly with map area, as the fixed step budget becomes increasingly constraining.
+The 150$\times$150 results in \cref{tab:main150} (with extended 300-step budget) confirm that \method maintains its coordination advantages at larger scales.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\linewidth]{figures/scaling_v3.pdf}
+    \caption{\textbf{Scaling:} agents (left) and map size (right). Discovery time improves with more agents but overlap grows; target percentage decreases with map area under fixed time budgets.}
+    \label{fig:scaling}
+\end{figure}
+
+\subsection{Qualitative Analysis and Failure Modes}
+\label{sec:qualitative}
+
+\cref{fig:trajectory} shows a representative run: the drone sweeps broad areas while the ground robot concentrates on room interiors, confirming complementary exploration patterns induced by the role-aware scoring.
+Two failure modes persist:
+(1) targets deep inside narrow-entrance rooms delay discovery, as the ground robot must navigate through doorways (accounting for variance across seeds);
+(2) on compact maps (80$\times$80), the role bonus can steer the drone away from productive frontiers near walls, explaining why the no\_role variant achieves faster discovery in the component ablation (\cref{tab:ablation_components}).
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\linewidth]{figures/trajectory_heatmap.pdf}
+    \caption{\textbf{Trajectory heatmaps.} Left: environment. Center: drone (orange). Right: ground robot (blue). Goal exclusion zones produce spatially separated exploration patterns.}
+    \label{fig:trajectory}
+\end{figure}
+
+\subsection{Scoring Weight Sensitivity}
+\label{sec:weight_sensitivity}
+
+We vary each scoring weight individually while keeping others at default values ($\alpha{=}2$, $\beta{=}0.5$, $\delta{=}5$, $\rho_d{=}0.3$, $\rho_g{=}0.5$) on the 80$\times$80 environment.
+
+\begin{table}[t]
+    \centering
+    \caption{\textbf{Scoring weight sensitivity} on 80$\times$80 (5 seeds). ``Low'' and ``High'' denote halved and doubled values for the named weight.}
+    \label{tab:weight_sensitivity}
+    \footnotesize
+    \setlength{\tabcolsep}{3pt}
+    \begin{tabular}{@{}lcccc@{}}
+        \toprule
+        Variant & Tgt. & Disc.\,$\downarrow$ & Ovlp.\,$\downarrow$ & Sep.\,$\uparrow$ \\
+        \midrule
+        Default                 & 19.2 & 67.1 & .011 & 48.9 \\
+        Low info ($\alpha{=}1$) & 19.6 & 63.7 & .012 & 55.9 \\
+        High info ($\alpha{=}4$)& 19.8 & 67.1 & .015 & 47.2 \\
+        Low dist ($\beta{=}0.25$)& 18.8 & 61.1 & .015 & 62.0 \\
+        High dist ($\beta{=}1$) & 20.0 & 62.8 & .013 & 54.6 \\
+        Low sep ($\delta{=}2.5$)& 19.4 & 63.0 & .022 & 49.5 \\
+        High sep ($\delta{=}10$)& 20.0 & 61.7 & .006 & 57.4 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+The system is moderately sensitive to the separation weight $\delta$: halving it roughly doubles overlap (from 1.1\% to 2.2\%), while doubling it nearly halves overlap (to 0.6\%) and improves separation from 48.9 to 57.4 cells.
+The distance weight $\beta$ has a strong effect on separation: low distance penalty ($\beta{=}0.25$) increases separation to 62.0 cells but reduces targets found.
+The information gain weight $\alpha$ has moderate effects.
+Overall, the system is robust to 2$\times$ parameter perturbations across all weights.
+
+\subsection{Per-Step Bandwidth Analysis}
+\label{sec:bandwidth}
+
+\cref{tab:bandwidth} reports per-step communication statistics for each method on 80$\times$80 maps (200 steps).
+
+\begin{table}[t]
+    \centering
+    \caption{\textbf{Per-step bandwidth} on 80$\times$80. Total bandwidth divided by 200 steps.}
+    \label{tab:bandwidth}
+    \footnotesize
+    \setlength{\tabcolsep}{4pt}
+    \begin{tabular}{@{}lrr@{}}
+        \toprule
+        Method & Total KB & KB/step \\
+        \midrule
+        Independent         & 0      & 0 \\
+        RawMapShare         & 20,621 & 103.1 \\
+        DeltaMapShare       & 99     & 0.49 \\
+        PeriodicSync        & 1,924  & 9.6 \\
+        DeltaPeriodicSync   & 150    & 0.75 \\
+        Heur.\ Frontier     & 2,503  & 12.5 \\
+        DeltaMapShareGoals  & 100    & 0.50 \\
+        \textbf{\method}    & 101    & 0.50 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\method and DeltaMapShareGoals consume approximately 0.5\,KB/step, well within typical wireless link budgets even in degraded environments.
+The goal coordinate adds only 8 bytes per message (4\% overhead over DeltaMapShare's per-step cost).
+At 150$\times$150, per-step cost increases to approximately 0.69\,KB/step (208\,KB / 300 steps), remaining practical for low-bandwidth radio links.
+
+\subsection{Full 150$\times$150 Comparison}
+\label{sec:full150}
+
+\cref{tab:full150} extends \cref{tab:main150} with all seven baselines on 150$\times$150 maps.
+
+\begin{table}[t]
+    \centering
+    \caption{\textbf{Full comparison on 150$\times$150} (5 seeds, 40 targets, 300 steps).}
+    \label{tab:full150}
+    \footnotesize
+    \setlength{\tabcolsep}{2pt}
+    \begin{tabular}{@{}lcccccc@{}}
+        \toprule
+        Method & Cov. & Tgt. & Disc.\,$\downarrow$ & KB\,$\downarrow$ & Ovlp.\,$\downarrow$ & Sep.\,$\uparrow$ \\
+        \midrule
+        Independent         & .625 & 24.8 & 132.4 & 0       & .015 & 100.5 \\
+        RawMapShare         & .682 & 27.4 & 144.7 & 61,247  & .003 & 105.6 \\
+        DeltaMapShare       & .682 & 27.4 & 144.7 & 200     & .003 & 105.6 \\
+        PeriodicSync        & .664 & 24.0 & 131.4 & 5,982   & .006 & 100.5 \\
+        DeltaPeriodSync     & .664 & 24.0 & 131.4 & 354     & .006 & 100.5 \\
+        Heur.\ Frontier     & .507 & 18.6 & 149.7 & 7,191   & .000 & 150.9 \\
+        DeltaMapShareGoals  & .695 & 25.4 & 131.0 & 205     & .000 & 128.1 \\
+        \midrule
+        \textbf{\method}    & \textbf{.698} & 25.6 & 136.8 & 208 & .002 & 118.2 \\
+        \bottomrule
+    \end{tabular}
+\end{table}

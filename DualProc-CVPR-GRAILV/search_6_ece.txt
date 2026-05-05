@@ -1,0 +1,25 @@
+**Expected Calibration Error (ECE) is a key metric for assessing probability calibration in machine learning models, particularly neural networks, by measuring the difference between predicted confidences and actual accuracies across binned probabilities [1].**
+
+### ECE Definition Papers
+These foundational works introduce and formalize ECE as a binned estimator of calibration error.
+
+- Chuan Guo, Geoff Pleiss, Yu Sun, Kilian Q. Weinberger, "On Calibration of Modern Neural Networks," 2017, International Conference on Machine Learning (ICML), arXiv:1706.04599, DOI: 10.48550/arXiv.1706.04599 .
+- Chuan Guo, Geoff Pleiss, Yu Sun, Kilian Q. Weinberger (also cited as introducing ECE in practice for deep learning) [1][7].
+
+### Calibration Measurement in LLMs
+Papers evaluating or improving ECE for large language models' token-level predictions.
+
+- Han Liu, Yupeng Zhang, Bingning Wang, Weipeng Chen, Xiaolin Hu, "Full-ECE: A Metric For Token-level Calibration on Large Language Models," 2024, arXiv preprint, arXiv:2406.11345, DOI: 10.48550/arXiv.2406.11345 [1].
+- Authors unspecified in snippet (likely Xiao et al.), "Restoring Calibration for Aligned Large Language Models," 2025, ICML (as per context), arXiv:2505.01997 [2].
+
+### Vision-Language Models Papers
+Studies measuring ECE or related calibration in VLMs.
+
+- Authors unspecified (ACL Findings), "Bridging the Gap in Vision-Language Model Safety Calibration," 2025, Findings of the Association for Computational Linguistics (ACL), available at https://aclanthology.org/2025.findings-acl.158 [3].
+- Authors unspecified, "Seeing is Believing, but How Much? A Comprehensive Analysis of Verbalized Calibration in Vision-Language Models," 2025, arXiv preprint, arXiv:2505.20236 [6].
+
+### Calibration Benchmarks
+These introduce benchmarks incorporating ECE for LLMs or VLMs.
+
+- VSCBench: Introduced in "Bridging the Gap in Vision-Language Model Safety Calibration" for fine-grained safety calibration evaluation using ECE variants across VLMs like GPT-4o and LLaVA [3].
+- Additional LLM calibration benchmarks referenced in uncertainty quantification papers, e.g., token-level in Full-ECE evaluations [5].

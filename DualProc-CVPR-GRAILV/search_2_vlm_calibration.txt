@@ -1,0 +1,37 @@
+**Key papers on calibration, confidence calibration, uncertainty estimation, and reliability in vision-language models (VLMs) like GPT-4V, Gemini, LLaVA, and CogVLM include empirical studies on temperature scaling, conformal prediction, and training-free trust frameworks.** [1][2][1]
+
+These works evaluate models across datasets and tasks, revealing miscalibration issues and proposing solutions for better reliability. [2][5]
+
+## Calibration Studies
+
+**An Empirical Study Into What Matters for Calibrating Vision-Language Models**  
+Weijie Tu, Weijian Deng, Dylan Campbell, Stephen Gould, Tom Gedeon  
+2024, ICML  
+arXiv:2402.07417, https://doi.org/10.48550/arXiv.2402.07417 [1]
+
+This paper analyzes VLM calibration across architectures, datasets, and strategies, showing temperature scaling improves uncertainty estimation even under distribution shifts, using few examples. VLMs like those similar to LLaVA are tested for risk-sensitive applications. [5][1]
+
+## Uncertainty Estimation
+
+**Uncertainty-Aware Evaluation for Vision-Language Models**  
+Vasily Kostumov, Bulat Nutfullin, Oleg Pilipenko, Eugene Ilyushin  
+2024, arXiv preprint  
+arXiv:2402.14418, https://doi.org/10.48550/arXiv.2402.14418 [2]
+
+The study benchmarks 20+ VLMs including GPT-4, LLaVA, and CogVLM on VQA tasks across 5 datasets using conformal prediction and ECE. It finds uncertainty not aligned with accuracy, with higher LLM size reducing uncertainty. [2][2]
+
+## Reliability and Confidence
+
+**To Trust Or Not To Trust Your Vision-Language Model's Prediction**  
+Hao Dong, Moru Liu, Jian Liang, Eleni Chatzi, Olga Fink  
+2025, arXiv preprint  
+arXiv:2505.23745, https://doi.org/10.48550/arXiv.2505.23745 [3]
+
+TrustVLM is a training-free method using image embeddings for confidence scoring to detect misclassifications in VLMs, evaluated on 17 datasets with 4 architectures and 2 VLMs, improving metrics like AUROC by up to 9.14%. It addresses overconfidence in safety-critical uses. [3][3]
+
+**Seeing is Believing, but How Much? A Comprehensive Analysis of Verbalized Calibration in Vision-Language Models**  
+Weihao Xuan, Qingcheng Zeng, Heli Qi, Junjue Wang, Naoto Yokoya  
+2025, arXiv preprint  
+arXiv:2505.20236, https://doi.org/10.48550/arXiv.2505.20236 [4]
+
+This evaluates verbalized confidence in VLMs across tasks and scenarios, finding miscalibration but better performance in visual reasoning models. It proposes Visual Confidence-Aware Prompting to align confidence in multimodal settings. [4]

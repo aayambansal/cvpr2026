@@ -1,0 +1,31 @@
+\section{Conclusion}
+\label{sec:conclusion}
+
+We presented \method, a shared spatial memory for ground-air cooperative search-and-rescue that combines delta-encoded map sharing with a goal-broadcast coordination protocol.
+By augmenting compact cell updates with a single goal coordinate per agent (8 bytes), \method enables exclusion-based coordination at communication costs comparable to pure delta-encoded sharing (approximately 100\,KB on 80$\times$80 maps, a $>$99.5\% reduction relative to full-map sharing).
+
+Our experiments reveal that goal broadcasting with exclusion (the DeltaMapShareGoals variant) is the strongest coordination mechanism, finding all 20 targets on 80$\times$80 maps with the fastest discovery time (62.6 steps) and the best inter-agent separation (59.4 cells).
+The full \method system, which additionally incorporates role-aware scoring and persistent goal pursuit, achieves the lowest path overlap (1.1\%) on 80$\times$80 maps and the highest coverage (0.698) on the harder 150$\times$150 environment.
+However, the role bonus provides mixed benefits: on compact maps it can steer agents away from productive frontiers, and the no\_role ablation achieves faster discovery (58.8 vs.\ 67.1 steps).
+We report these findings transparently, as they suggest that role-aware scoring is most beneficial when environments are large enough to require genuine spatial specialization.
+
+The confidence-weighted conflict resolution handles sensor noise gracefully, with target discovery degrading from 19.2 to 17.0 only at 20\% noise.
+The system is robust to 40\% packet loss with zero impact on target discovery, a direct consequence of the peer-to-peer architecture where each agent's local map serves as a persistent backup.
+
+\paragraph{Limitations.}
+Our evaluation uses a 2D grid-world simulator that simplifies real-world challenges such as continuous motion planning and 3D environments.
+The role bonus parameters ($\rho_d = 0.3$, $\rho_g = 0.5$) were tuned on 80$\times$80 maps and may require adjustment for different environment scales, as the component ablation suggests these values can hurt target discovery on compact maps.
+The pairwise exclusion mechanism degrades with 4+ agents, as overlap increases from 1.1\% (2 agents) to 3.7\% (4 agents).
+The conflict resolution policy is a simple confidence-then-recency rule; more sophisticated Bayesian fusion could improve accuracy under heavy noise.
+
+\paragraph{From perception to precognition.}
+\method currently treats the information gain $U(f)$ as a simple count of unknown cells.
+A natural next step toward predictive coordination is to reformulate $U(f)$ as a probabilistic measure of uncertainty---e.g., the expected entropy reduction over a learned occupancy or target distribution---so that broadcast goals encode \emph{predicted} future observations rather than merely announced destinations.
+Combined with a short-horizon model of each agent's likely trajectory, this would let exclusion zones reflect anticipated coverage, moving the protocol from reactive map-merging toward genuinely precognitive coordination.
+
+\paragraph{Future work.}
+Natural extensions include: (1) scaling to 3D simulators such as Habitat~\cite{savva2019habitat} for embodied SAR evaluation; (2) learning the frontier scoring weights and exclusion radius via multi-agent reinforcement learning, potentially adapting role bonuses to environment characteristics; (3) extending the exclusion mechanism to handle larger teams through hierarchical territory negotiation; and (4) incorporating semantic object hypotheses into memory entries for richer scene understanding.
+
+\paragraph{Broader impact.}
+Efficient multi-robot coordination has direct applications in disaster response, reducing the time to locate survivors.
+The goal-broadcast protocol's minimal bandwidth requirement (8 bytes per agent per step) makes it particularly suitable for scenarios with degraded communication infrastructure where coordination quality is critical but bandwidth is scarce.

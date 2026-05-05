@@ -1,0 +1,31 @@
+\section{Introduction}
+\label{sec:intro}
+
+Search-and-rescue (SAR) operations demand rapid, thorough coverage of disaster-affected environments.
+Heterogeneous multi-robot teams combining unmanned aerial vehicles (UAVs) and unmanned ground vehicles (UGVs) offer complementary capabilities: drones provide broad aerial overviews while ground robots navigate confined spaces and interact with objects~\cite{drew2021multiagent,queralta2020collaborative}.
+However, deploying such teams in real-world scenarios faces a fundamental tension between \emph{coordination quality} and \emph{communication cost}.
+
+Full state sharing, transmitting complete occupancy maps at every timestep, achieves maximal situational awareness but requires bandwidth that is often unavailable in disaster environments with degraded infrastructure~\cite{murphy2016disaster}.
+At the opposite extreme, independent exploration avoids communication entirely but leads to redundant coverage and missed coordination opportunities.
+A natural middle ground is delta-encoded sharing, where agents transmit only newly observed cells.
+While this dramatically cuts bandwidth, it provides no mechanism for coordinating \emph{where} agents should explore next, and agents frequently converge on the same frontiers.
+
+We draw inspiration from episodic memory in cognitive science~\cite{tulving1972episodic}, where agents store structured records of experiences indexed by space and time, and share only \emph{relevant changes} together with lightweight coordination signals.
+This insight leads to \method, a shared spatial memory map in which each entry represents a grid cell annotated with its state (free, wall, target, unknown), observation confidence, timestamp, and observer identity.
+Unlike pure delta-encoded approaches, \method augments cell updates with a goal-broadcast coordination protocol: each agent announces its current navigation goal (a single frontier coordinate), and receivers use exclusion zones around announced goals to avoid redundant exploration.
+This design adds only 8 bytes per agent per message yet produces measurable reductions in path overlap and improvements in spatial separation.
+
+\method contributes the following:
+\begin{enumerate}
+    \item A \textbf{shared spatial memory map} representation with formal write, read, and merge operations and confidence-weighted conflict resolution (\cref{sec:memory}).
+    \item A \textbf{goal-broadcast coordination protocol} in which each agent transmits newly observed cells together with its current navigation goal, enabling exclusion-based coordination at negligible additional bandwidth (\cref{sec:communication}). Communication is peer-to-peer: each agent broadcasts updates to all others without a central server.
+    \item A \textbf{role-aware frontier scoring} scheme with goal exclusion penalties, persistent goal pursuit, and role-specific biases that assign aerial and ground agents to frontier types matching their sensing capabilities (\cref{sec:allocation}).
+    \item Comprehensive empirical evaluation against \textbf{seven baselines} (including delta-encoded and goal-broadcast variants) on both 80$\times$80 and 150$\times$150 environments, \textbf{ablation studies} over goal exclusion radius, replanning interval, and component contributions, and \textbf{robustness tests} under sensor noise, partial occlusion, packet loss, and scaling to larger teams and maps (\cref{sec:experiments}).
+\end{enumerate}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\linewidth]{figures/architecture.pdf}
+    \caption{\textbf{\method system architecture.} Each agent observes its local environment and broadcasts compact updates (delta-encoded cell observations + current navigation goal) to all peers via peer-to-peer communication. The task allocator reads each agent's local spatial memory map and the set of announced goals to assign frontier targets using role-aware scoring with goal exclusion zones. Dashed arrows indicate goal assignments; solid arrows indicate memory updates.}
+    \label{fig:architecture}
+\end{figure}

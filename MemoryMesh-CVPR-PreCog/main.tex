@@ -1,0 +1,55 @@
+% Workshop submission (full paper track): <= 8 pages of main content
+% Extra details can appear after references as an appendix.
+\documentclass[10pt,twocolumn,letterpaper]{article}
+
+\usepackage{cvpr}
+
+\usepackage{microtype}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{multirow}
+\usepackage{xspace}
+\usepackage{booktabs}
+
+\DeclareMathOperator*{\argmin}{arg\,min}
+\DeclareMathOperator*{\argmax}{arg\,max}
+\newcommand{\method}{MemoryMesh\xspace}
+
+\definecolor{cvprblue}{rgb}{0.21,0.49,0.74}
+\usepackage[pagebackref,breaklinks,colorlinks,allcolors=cvprblue]{hyperref}
+
+\def\paperID{1}
+\def\confName{CVPR Workshop on Precognition}
+\def\confYear{2026}
+
+\title{MemoryMesh: Shared Episodic Spatial Memory for\\Ground-Air Cooperative Search}
+
+\author{%
+Aayam Bansal\quad Ishaan Gangwani\\
+Synthetic Sciences\\
+{\tt\small \{aayam, ishaan\}@syntheticsciences.ai}
+}
+
+\begin{document}
+\maketitle
+
+% Main content (aim: <= 8 pages)
+\input{full/sec/0_abstract}
+\input{full/sec/1_intro}
+\input{full/sec/3_method}
+\input{full/sec/4_experiments}
+\input{full/sec/5_conclusion}
+
+{\small
+\bibliographystyle{ieeenat_fullname}
+\bibliography{main}
+}
+
+% Appendix (unlimited; includes everything not in main content)
+\clearpage
+\appendix
+\section{Additional Material}
+\input{full/sec/2_related}
+\input{full/sec/6_appendix}
+
+\end{document}

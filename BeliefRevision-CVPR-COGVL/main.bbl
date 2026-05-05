@@ -1,0 +1,157 @@
+\begin{thebibliography}{21}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Bhagavatula et~al.(2020)Bhagavatula, Le~Bras, Malaviya, Sakaguchi,
+  Holtzman, Rashkin, Downey, Yih, and Choi]{bhagavatula2020abductive}
+Chandra Bhagavatula, Ronan Le~Bras, Chaitanya Malaviya, Keisuke Sakaguchi, Ari
+  Holtzman, Hannah Rashkin, Doug Downey, Scott Wen-tau Yih, and Yejin Choi.
+\newblock Abductive commonsense reasoning.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2020.
+
+\bibitem[Cheng et~al.(2025)Cheng, Li, et~al.]{cheng2025reflection}
+Kanzhi Cheng, Yantao Li, et~al.
+\newblock Vision-language models can self-improve reasoning via reflection.
+\newblock In \emph{Proceedings of the Conference of the North American Chapter
+  of the Association for Computational Linguistics (NAACL)}, 2025.
+
+\bibitem[Chinchure et~al.(2025)Chinchure, Ravi, Ng, Shwartz, Li, and
+  Sigal]{chinchure2025blackswan}
+Aditya Chinchure, Sahithya Ravi, Raymond Ng, Vered Shwartz, Boyang Li, and
+  Leonid Sigal.
+\newblock Black swan: Abductive and defeasible video reasoning in unpredictable
+  events.
+\newblock In \emph{Proceedings of the IEEE/CVF Conference on Computer Vision
+  and Pattern Recognition (CVPR)}, pages 24201--24210, 2025.
+
+\bibitem[Chou et~al.(2025)Chou, Chandhok, Little, and Sigal]{chou2025mmr3}
+Shih-Han Chou, Shivam Chandhok, James~J. Little, and Leonid Sigal.
+\newblock {MM-R3}: On (in-)consistency of vision-language models.
+\newblock In \emph{Findings of the Association for Computational Linguistics:
+  ACL}, 2025.
+
+\bibitem[Coda-Forno et~al.(2024)Coda-Forno, Binz, Wang, and
+  Schulz]{codaforno2024cogbench}
+Julian Coda-Forno, Marcel Binz, Jane~X. Wang, and Eric Schulz.
+\newblock {CogBench}: A large language model walks into a psychology lab.
+\newblock In \emph{Proceedings of the International Conference on Machine
+  Learning (ICML)}, 2024.
+
+\bibitem[Hessel et~al.(2022)Hessel, Hwang, Park, Zellers, Bhagavatula,
+  Rohrbach, Saenko, and Choi]{hessel2022sherlock}
+Jack Hessel, Jena~D. Hwang, Jae~Sung Park, Rowan Zellers, Chandra Bhagavatula,
+  Anna Rohrbach, Kate Saenko, and Yejin Choi.
+\newblock The abduction of sherlock holmes: A dataset for visual abductive
+  reasoning.
+\newblock In \emph{European Conference on Computer Vision (ECCV)}, 2022.
+
+\bibitem[Jung et~al.(2022)Jung, Qin, Welleck, Brahman, Bhagavatula, Le~Bras,
+  and Choi]{jung2022maieutic}
+Jaehun Jung, Lianhui Qin, Sean Welleck, Faeze Brahman, Chandra Bhagavatula,
+  Ronan Le~Bras, and Yejin Choi.
+\newblock Maieutic prompting: Logically consistent reasoning with recursive
+  explanations.
+\newblock In \emph{Proceedings of the Conference on Empirical Methods in
+  Natural Language Processing (EMNLP)}, pages 1266--1279, 2022.
+
+\bibitem[Liang et~al.(2022)Liang, Wang, Zhou, and Yang]{liang2022visual}
+Chen Liang, Wenguan Wang, Tianfei Zhou, and Yi Yang.
+\newblock Visual abductive reasoning.
+\newblock In \emph{IEEE/CVF Conference on Computer Vision and Pattern
+  Recognition (CVPR)}, 2022.
+
+\bibitem[Lou and Sun(2024)]{lou2024anchoring}
+Jiaxu Lou and Yifan Sun.
+\newblock Anchoring bias in large language models: An experimental study.
+\newblock \emph{arXiv preprint arXiv:2412.06593}, 2024.
+
+\bibitem[McCarthy(1980)]{mccarthy1980circumscription}
+John McCarthy.
+\newblock Circumscription---a form of non-monotonic reasoning.
+\newblock \emph{Artificial Intelligence}, 13\penalty0 (1-2):\penalty0 27--39,
+  1980.
+
+\bibitem[Niu et~al.(2021)Niu, Tang, Zhang, and Wen]{niu2021counterfactual}
+Yulei Niu, Kaihua Tang, Hanwang Zhang, and Ji-Rong Wen.
+\newblock Counterfactual {VQA}: A cause-effect look at language bias.
+\newblock In \emph{IEEE/CVF Conference on Computer Vision and Pattern
+  Recognition (CVPR)}, 2021.
+
+\bibitem[Pollock(1987)]{pollock1987defeasible}
+John~L. Pollock.
+\newblock Defeasible reasoning.
+\newblock \emph{Cognitive Science}, 11\penalty0 (4):\penalty0 481--518, 1987.
+
+\bibitem[Reiter(1980)]{reiter1980logic}
+Raymond Reiter.
+\newblock A logic for default reasoning.
+\newblock \emph{Artificial Intelligence}, 13\penalty0 (1-2):\penalty0 81--137,
+  1980.
+
+\bibitem[Rudinger et~al.(2020)Rudinger, Shwartz, Hwang, Bhagavatula, Forbes,
+  Le~Bras, Smith, and Choi]{rudinger2020thinking}
+Rachel Rudinger, Vered Shwartz, Jena~D. Hwang, Chandra Bhagavatula, Maxwell
+  Forbes, Ronan Le~Bras, Noah~A. Smith, and Yejin Choi.
+\newblock Thinking like a skeptic: Defeasible inference in natural language.
+\newblock In \emph{Findings of the Association for Computational Linguistics:
+  EMNLP}, pages 4661--4675, 2020.
+
+\bibitem[Sharma et~al.(2024)Sharma, Tong, Korbak, Rein,
+  et~al.]{sharma2024sycophancy}
+Mrinank Sharma, Meg Tong, Tomasz Korbak, David Rein, et~al.
+\newblock Towards understanding sycophancy in language models.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2024.
+
+\bibitem[Tong et~al.(2024)Tong, Liu, Zhai, Ma, LeCun, and
+  Xie]{tong2024eyeswideshut}
+Shengbang Tong, Zhuang Liu, Yuexiang Zhai, Yi Ma, Yann LeCun, and Saining Xie.
+\newblock Eyes wide shut? exploring the visual shortcomings of multimodal
+  {LLMs}.
+\newblock In \emph{IEEE/CVF Conference on Computer Vision and Pattern
+  Recognition (CVPR)}, 2024.
+
+\bibitem[Turpin et~al.(2024)Turpin, Michael, Perez, and
+  Bowman]{turpin2024unfaithful}
+Miles Turpin, Julian Michael, Ethan Perez, and Samuel~R. Bowman.
+\newblock Language models don't always say what they think: Unfaithful
+  explanations in chain-of-thought prompting.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2024.
+
+\bibitem[Wang et~al.(2023)Wang, Wei, Schuurmans, Le, Chi, Narang, Chowdhery,
+  and Zhou]{wang2023selfconsistency}
+Xuezhi Wang, Jason Wei, Dale Schuurmans, Quoc~V. Le, Ed~H. Chi, Sharan Narang,
+  Aakanksha Chowdhery, and Denny Zhou.
+\newblock Self-consistency improves chain of thought reasoning in language
+  models.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2023.
+
+\bibitem[Wei et~al.(2022)Wei, Wang, Schuurmans, Bosma, Ichter, Xia, Chi, Le,
+  and Zhou]{wei2022chain}
+Jason Wei, Xuezhi Wang, Dale Schuurmans, Maarten Bosma, Brian Ichter, Fei Xia,
+  Ed~H. Chi, Quoc~V. Le, and Denny Zhou.
+\newblock Chain-of-thought prompting elicits reasoning in large language
+  models.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, 2022.
+
+\bibitem[Wilie et~al.(2024)Wilie, Cahyawijaya, Ishii, He, and
+  Fung]{wilie2024belief}
+Bryan Wilie, Samuel Cahyawijaya, Etsuko Ishii, Junxian He, and Pascale Fung.
+\newblock Belief revision: The adaptability of large language models reasoning.
+\newblock In \emph{Proceedings of the Conference on Empirical Methods in
+  Natural Language Processing (EMNLP)}, pages 10480--10496, 2024.
+
+\bibitem[Zheng et~al.(2024)Zheng, Zhou, Meng, Zhou, and Huang]{zheng2024robust}
+Chujie Zheng, Hao Zhou, Fandong Meng, Jie Zhou, and Minlie Huang.
+\newblock Large language models are not robust multiple choice selectors.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2024.
+
+\end{thebibliography}

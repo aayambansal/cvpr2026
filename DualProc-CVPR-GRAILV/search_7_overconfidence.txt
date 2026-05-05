@@ -1,0 +1,13 @@
+**Key papers on overconfidence, confident errors, and hallucination confidence in vision-language models (VLMs) include studies evaluating GPT-4V, Gemini Pro Vision, and LLaVA on uncertainty estimation and image reasoning failures.[1]**
+
+### Overconfidence in Uncertainty Estimation
+Tobias Groot and Matias Valdenegro-Toro. 2024. **Overconfidence is Key: Verbalized Uncertainty Evaluation in Large Language and Vision-Language Models**. In *Proceedings of the 4th Workshop on Trustworthy Natural Language Processing (TrustNLP 2024)*, pages 145–171, Mexico City, Mexico. Association for Computational Linguistics. DOI: 10.18653/v1/2024.trustnlp-1.13. (arXiv:2405.02917) [1]  
+This paper evaluates VLMs like GPT-4V and Gemini Pro Vision on verbalized uncertainty in image recognition using the new Japanese Uncertain Scenes (JUS) dataset, finding both models exhibit high calibration errors and predominant overconfidence, with GPT-4V showing better but still limited self-awareness.[1][4]
+
+### Hallucination in Image-Context Reasoning
+Tianyi Tang, Hanrong Chen, Jiacheng Liu, et al. 2023. **HallusionBench: You See What You Think? Or You Think What You See? An Image-Context Reasoning Benchmark Challenging for GPT-4V, LLaVA-1.5, and Other Multi-modality Models**. arXiv:2310.14525. [2]  
+HallusionBench tests VLMs including GPT-4V and LLaVA-1.5 on language hallucination (relying on priors over image evidence) and visual illusion (misleading visual representations leading to confident errors), revealing persistent failure modes even in state-of-the-art models.
+
+### Reducing Hallucinations via Self-Reflection
+Mingfei Han, Haihong Hao, Jinxing Zhou, Zhihui Li, Yuhui Zheng, Xueqing Deng, Linjie Yang, and Xiaojun Chang. 2025. **Self-Consistency as a Free Lunch: Reducing Hallucinations in Vision-Language Models via Self-Reflection**. arXiv:2509.23236. [3]  
+This work addresses confident hallucinations in VLMs like LLaVA by using self-consistency between detailed captions and short binary questions to generate training data, improving factual grounding on benchmarks like Object-HalBench without external supervision.

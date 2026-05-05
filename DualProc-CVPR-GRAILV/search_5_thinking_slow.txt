@@ -1,0 +1,21 @@
+**Key papers explore 'thinking slow' or deliberate reasoning in neural networks and LLMs by drawing parallels to Kahneman's fast intuitive (System 1) versus slow deliberate (System 2) processing, often through iterative refinement, planning, or combined neural-logic frameworks.** [1][2][1][2]
+
+These works contrast rapid neural pattern-matching with structured, multi-step deliberation to improve AI reasoning on complex tasks like puzzles, math, and decision-making. 
+
+## Fast vs. Slow in Neural Networks
+
+- **Deep Reasoning Networks: Thinking Fast and Slow**. Di Chen, Yiwei Bai, Wenting Zhao, Sebastian Ament, John M. Gregoire, Carla P. Gomes. 2019. arXiv preprint arXiv:1906.00855. DOI: 10.48550/arXiv.1906.00855. [1][1]
+  - Combines fast generative decoding with slow logic/constraint reasoning for tasks like Sudoku de-mixing and crystal structure inference.
+
+- **Thinking Fast and Slow with Deep Learning and Tree Search**. Thomas Anthony, Zheng Tian, David Barber. 2017. arXiv preprint arXiv:1705.08439. DOI: 10.48550/arXiv.1705.08439. [3]
+  - Uses neural networks for fast policy generalization and tree search for slow planning in reinforcement learning, outperforming baselines on Hex.
+
+## Deliberate Reasoning in LLMs
+
+- **Deliberate Reasoning in Language Models as Structure-Aware Planning with an Accurate World Model**. Siheng Xiong, Ali Payani, Yuan Yang, Faramarz Fekri. 2024 (revised 2025). arXiv preprint arXiv:2410.03136. DOI: 10.48550/arXiv.2410.03136. (Accepted to ACL 2025). [2][8]
+  - Introduces SWAP framework for multi-step planning with world models, contrasting CoT by using entailment graphs and verification for math/logic tasks.
+
+## Iterative Refinement
+
+- **Self-Refine: Iterative Refinement with Self-Feedback**. Aman Madaan, Niket Tandon, Prakhar Gupta, Skyler Hallinan, Luyu Gao, Sarah Wiegreffe, Uri Alon, Nouha Dziri, Shrimai Prabhumoye, Yiming Yang, Shashank Gupta, Bodhisattwa Prasad Majumder, Katherine Hermann, Sean Welleck, Amir Yazdanbakhsh, Peter Clark. 2023. arXiv preprint arXiv:2303.17651. DOI: 10.48550/arXiv.2303.17651. [4]
+  - LLMs iteratively generate, self-feedback, and refine outputs without training, boosting performance ~20% on reasoning and generation tasks. [3]
